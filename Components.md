@@ -14,6 +14,7 @@ Components represent the fundamental building blocks of the system's interface. 
 * [Tabs](#4-tabs)
 * [Lists](#5-lists)
 * [Instant Feedback (Toast)](#6-instant-feedback-toast)
+* [Modals](#7-modals)
 
 ---
 
@@ -60,6 +61,7 @@ Components intended for visualization, searching, and management of multiple rec
 * **Row Actions:** Quick shortcuts for Edit, View Details, or Delete.
 * **Filters and Search:** Dedicated upper space for dynamic filtering according to the main characteristics of the list.
 * **Pagination/Scroll:** Treatment for large volumes of data, ensuring application performance.
+* **Create action:**It has an action button in the top right corner to add more records to the list.
 
 ---
 
@@ -67,3 +69,17 @@ Components intended for visualization, searching, and management of multiple rec
 After any persistence or confirmation action, the system must emit a temporary visual feedback:
 * **Success (Green):** E.g., "Record saved successfully."
 * **Error (Red):** Details validation failures or server errors.
+
+
+## <a name="7-modals"></a> 7. Modals
+**Description:** Windows overlaid on the main interface (overlays) that interrupt the user flow to focus on a specific task or information without leaving the current context.
+
+* **Usage:** Used for critical confirmations (e.g., deletion), quick data entries, or displaying detailed information (e.g., the [Feedback](#34-actions-and-feedbacks) component).
+* **Behavior:**
+    * **Backdrop:** Should darken the screen background to highlight the modal.
+    * **Closing:** Can be closed via an "X" button at the top, by clicking outside the modal area, or by pressing the `Esc` key.
+    * **Focus:** Upon opening, the keyboard focus must automatically move to the first interactive element inside the modal.
+* **Types:**
+    * **Informational:** Merely presents a message and an acknowledgment button.
+    * **Confirmation:** Presents a question and two clear actions (e.g., "Confirm" and "Cancel").
+    * **Form:** Contains input fields for quick data entry.
