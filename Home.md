@@ -11,4 +11,4 @@
 * [Software Arquicture](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/SoftwareArquicture)
 * [Class Diagram](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ClassDiagram)
 * [ER Model](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ERModel)
-* [Componentes](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Componentes)
+* [Components](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Components)
