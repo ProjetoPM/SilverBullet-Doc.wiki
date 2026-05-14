@@ -23,7 +23,7 @@ Forms are the primary interaction points for data entry. They must be organized 
 
 ### <a name="31-field-types"></a> 3.1 Field Types
 Each form consists of various types of data input. To avoid redundancy in this documentation, the technical details of each field (such as validations and masks) are centralized in the specialization file.
-* **Reference:** [See the Field Dictionary here](Fields.md).
+* **Reference:** [See the Field Dictionary here](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Fields).
 
 ### <a name="32-hints-and-placeholders"></a> 3.2 Hints and Placeholders
 To ensure the quality of the entered data, every field must follow the visual aid standard:
