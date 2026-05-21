@@ -12,4 +12,10 @@
 * [Class Diagram](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ClassDiagram)
 * [ER Model](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ERModel)
 * [Components](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Components)
-* [Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Automated-Testing-Framework)
+
+## Automated Test Suite
+* [Automated Testing Framework](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Automated-Testing-Framework)
+  * [UC01 - Authentication Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC01-Tests)
+  * [UC02 - Workspace Management Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC02-Tests)
+  * [UC03 - Project Management Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC03-Tests)
+  * [UC11 - Project Charter Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC11-Tests)
