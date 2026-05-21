@@ -138,4 +138,4 @@ These elements are defined in `files/repository.yaml`:
 
 ## 🔗 Related Resources
 * [Return to Functional Requirements](FunctionRequirements)
-* [Testing Framework Overview](Tests)
+* [Testing Framework Overview](AutomatedTestingFramework)
