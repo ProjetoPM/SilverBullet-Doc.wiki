@@ -15,7 +15,7 @@
 
 ## Automated Test Suite
 * [Automated Testing Framework](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework)
-  * [UC01 - Authentication Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC01%E2%80%90AuthenticationTests)
+  * [UC01 - Authentication Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC01‐AuthenticationTests)
   * [UC02 - Workspace Management Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC02‐WorkspaceManagementTests)
-  * [UC03 - Project Management Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC03%E2%80%90ProjectManagementTests)
-  * [UC11 - Project Charter Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC11%E2%80%90ProjectCharterTests)
+  * [UC03 - Project Management Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC03‐ProjectManagementTests)
+  * [UC11 - Project Charter Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC11‐ProjectCharterTests)
