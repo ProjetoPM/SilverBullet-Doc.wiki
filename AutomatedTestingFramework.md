@@ -73,7 +73,7 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 ---
 
-🔙[Home](Home)
+* 🔙[Home](Home)
 
 ## 📝 Documented Test Cases
 
