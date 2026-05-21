@@ -12,3 +12,4 @@
 * [Class Diagram](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ClassDiagram)
 * [ER Model](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/ERModel)
 * [Components](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Components)
+* [Tests](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/Automated-Testing-Framework)
