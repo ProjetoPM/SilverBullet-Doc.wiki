@@ -156,3 +156,4 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 ## 🔗 Related Resources
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
