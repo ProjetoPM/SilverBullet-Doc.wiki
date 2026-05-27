@@ -1,4 +1,4 @@
-# UC11 - Project Charter Tests
+# RF11 - Project Charter Tests
 
 This page documents the automated test scenarios implemented for **UC11 — Project Charter (Termo de Abertura do Projeto)**.
 
