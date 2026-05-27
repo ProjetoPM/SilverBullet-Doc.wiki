@@ -1,4 +1,4 @@
-# UC02 - Workspace Management Tests
+# RF02 - Workspace Management Tests
 
 This page documents the automated test scenarios implemented for **UC02 — Workspace Management**.
 
