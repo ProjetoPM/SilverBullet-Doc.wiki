@@ -1,4 +1,4 @@
-# UC01 - Authentication Tests
+# RF01 - Authentication Tests
 
 This page documents the automated test scenarios implemented for **UC01 — Authentication**. 
 
