@@ -151,7 +151,7 @@ Opens the opportunity list modal and edits an existing opportunity, saving chang
 ### 8. Cancel Deleting an Opportunity Leaves the List Unchanged
 Verifies that canceling the opportunity deletion modal closes the dialog and keeps the opportunity in the list.
 
-* **Scenario Code:** `@BusinessCaseScenery07b`
+* **Scenario Code:** `@BusinessCaseScenery06c`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Cancel deleting an Opportunity leaves the list unchanged
