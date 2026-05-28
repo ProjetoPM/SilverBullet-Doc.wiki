@@ -154,6 +154,7 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 ---
 
 ## 🔗 Related Resources
+* [UC02 - Manage Workspaces](UC02)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
