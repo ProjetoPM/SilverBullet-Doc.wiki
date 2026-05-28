@@ -276,7 +276,7 @@ These elements must be mapped in `files/repository.yaml` under `BusinessCasePage
 ---
 
 ## 🔗 Related Resources
-* [RF12 — Business Case](RF12)
+* [UC12 — Business Case](UC12)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
