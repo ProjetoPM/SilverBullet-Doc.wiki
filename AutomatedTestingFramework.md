@@ -77,7 +77,7 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 ## 📝 Documented Test Cases
 
-* [UC01 - Authentication Tests](UC01‐AuthenticationTests)
-* [UC02 - Workspace Management Tests](UC02‐WorkspaceManagementTests)
-* [UC03 - Project Management Tests](UC03‐ProjectManagementTests)
-* [UC11 - Project Charter Tests](UC11‐ProjectCharterTests)
+* [RF01 - Authentication Tests](RF01‐AuthenticationTests)
+* [RF02 - Workspace Management Tests](RF02‐WorkspaceManagementTests)
+* [RF03 - Project Management Tests](RF03‐ProjectManagementTests)
+* [RF11 - Project Charter Tests](RF11‐ProjectCharterTests)
