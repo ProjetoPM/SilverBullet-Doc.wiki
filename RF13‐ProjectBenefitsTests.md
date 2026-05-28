@@ -160,7 +160,7 @@ These elements must be mapped in `files/repository.yaml` under `ProjectBenefitsP
 ---
 
 ## 🔗 Related Resources
-* [UC13 — Project Benefits](UC13)
+* [UC13 — Maintain Project Benefits](UC13)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
