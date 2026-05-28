@@ -81,3 +81,6 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 * [RF02 - Workspace Management Tests](RF02‐WorkspaceManagementTests)
 * [RF03 - Project Management Tests](RF03‐ProjectManagementTests)
 * [RF11 - Project Charter Tests](RF11‐ProjectCharterTests)
+* [RF12 - Business Case Tests](RF12‐BusinessCaseTests)
+* [RF13 - Project Benefits Tests](RF13‐ProjectBenefitsTests)
+* [RF14 - Assumptions Tests](RF14‐AssumptionsTests)
