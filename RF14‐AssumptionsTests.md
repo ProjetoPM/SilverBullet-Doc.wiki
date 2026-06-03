@@ -2,64 +2,62 @@
 
 This page documents the automated test scenarios implemented for **RF14 — Assumptions and Constraints (Premissas e Restrições)**.
 
-These scenarios test the full CRUD lifecycle of assumption/constraint records, covering both accepted type options, mandatory field validation, unsaved changes resetting, and read-only access for non-manager roles.
+These scenarios test the full CRUD lifecycle of assumption/constraint records — covering both type options (Premissa and Restrição), mandatory field validation, the "Keep Modal Open" multi-add flow, reset behavior, and read-only access for non-manager roles.
 
 ---
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 1. Create and then Delete an Assumption Record
-Selects the "Assumption" type, fills in the Description field, saves, and deletes the record immediately to keep a clean state.
+### 1. Create and Delete a Premissa Record
+Type starts pre-selected as "Premissa". Fills in the Description, saves, and immediately deletes to keep state clean.
 
 * **Scenario Code:** `@AssumptionsScenery01`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: Create and then Delete an Assumption record
+  Scenario: Create and delete a Premissa record
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Assumptions phase
     And the user clicks on "AssumptionsPage.btnCreate"
-    And the user confirms the toolbox if present
-    # Create
-    And the user selects "Assumption" on dropdown "AssumptionsPage.ddlType"
+    # Type is pre-selected as "Premissa" — no selection needed
     And the user types "The new technology to be implemented will be compatible with existing systems." on rich editor "AssumptionsPage.txtDescription"
     And the user clicks on "AssumptionsPage.btnSave"
-    Then the system verifies that the text "criado com sucesso" is visible
-    # Delete (Clean up state immediately)
-    And the user clicks on "AssumptionsPage.btnDeleteLastRecord"
+    Then the system verifies that the text "criada com sucesso" is visible
+    # Clean up — delete the record that was just added
+    When the user clicks on "AssumptionsPage.btnDeleteLastRecord"
     And the user clicks on "AssumptionsPage.btnConfirmDelete"
-    Then the system verifies that the text "excluído com sucesso" is visible
+    Then the system verifies that the text "excluída com sucesso" is visible
     And the user closes the browser
   ```
 
 ---
 
-### 2. Create and then Delete a Constraint Record
-Selects the "Constraint" type, fills in the Description, saves, and deletes the record to keep a clean state.
+### 2. Create and Delete a Restrição Record
+Covers the alternative type option by clicking the dropdown and selecting "Restrição", then self-cleans.
 
 * **Scenario Code:** `@AssumptionsScenery02`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: Create and then Delete a Constraint record
+  Scenario: Create and delete a Restrição record
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Assumptions phase
     And the user clicks on "AssumptionsPage.btnCreate"
-    And the user confirms the toolbox if present
-    # Create
-    And the user selects "Constraint" on dropdown "AssumptionsPage.ddlType"
+    # Select the alternative type option: Restrição
+    And the user clicks on "AssumptionsPage.ddlType"
+    And the user clicks on "AssumptionsPage.optRestriction"
     And the user types "The project budget must not exceed R$ 150,000.00 under any circumstances." on rich editor "AssumptionsPage.txtDescription"
     And the user clicks on "AssumptionsPage.btnSave"
-    Then the system verifies that the text "criado com sucesso" is visible
-    # Delete (Clean up state immediately)
-    And the user clicks on "AssumptionsPage.btnDeleteLastRecord"
+    Then the system verifies that the text "criada com sucesso" is visible
+    # Clean up
+    When the user clicks on "AssumptionsPage.btnDeleteLastRecord"
     And the user clicks on "AssumptionsPage.btnConfirmDelete"
-    Then the system verifies that the text "excluído com sucesso" is visible
+    Then the system verifies that the text "excluída com sucesso" is visible
     And the user closes the browser
   ```
 
 ---
 
 ### 3. Edit an Existing Record and Save Changes
-Opens the first record in the list, changes the Description with a timestamped value, and saves to verify subsequent editing.
+Opens the first record, replaces the Description with a timestamped value to guarantee uniqueness, and saves.
 
 * **Scenario Code:** `@AssumptionsScenery03`
 * **Gherkin Syntax:**
@@ -68,17 +66,16 @@ Opens the first record in the list, changes the Description with a timestamped v
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Assumptions phase
     And the user clicks on "AssumptionsPage.btnEditFirstRecord"
-    And the user confirms the toolbox if present
     And the user types timestamped text "Updated: team will have full access to all required resources and tools." on rich editor "AssumptionsPage.txtDescription"
     And the user clicks on "AssumptionsPage.btnSave"
-    Then the system verifies that the text "atualizado com sucesso" is visible
+    Then the system verifies that the text "atualizada com sucesso" is visible
     And the user closes the browser
   ```
 
 ---
 
 ### 4. Cancel Deleting a Record Leaves the List Unchanged
-Triggers the deletion confirmation modal but cancels it, verifying that the list remains unchanged.
+Triggers the deletion modal then cancels it — verifies the record is still present in the list.
 
 * **Scenario Code:** `@AssumptionsScenery04`
 * **Gherkin Syntax:**
@@ -93,58 +90,89 @@ Triggers the deletion confirmation modal but cancels it, verifying that the list
 
     Examples:
       | visible_text |
-      | Premissas |
+      | Premissa     |
   ```
 
 ---
 
-### 5. Fail to Save a Record with Mandatory Fields Empty
-Attempts to save a new record without selecting a type or filling in the description, verifying that validation errors are shown.
+### 5. Add Two Records Consecutively Using the Keep Modal Open Checkbox
+Enables "Manter modal aberto" so the modal stays open after each save, allowing two records to be added without reopening it. Both records are deleted at the end to restore state.
 
 * **Scenario Code:** `@AssumptionsScenery05`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: Fail to save a record with mandatory fields empty
+  Scenario: Add two records consecutively using the Keep Modal Open checkbox
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Assumptions phase
     And the user clicks on "AssumptionsPage.btnCreate"
-    And the user confirms the toolbox if present
-    # Type and Description fields open empty/unselected by default
+    And the user clicks on "AssumptionsPage.chkKeepModalOpen"
+    # Add First Record
+    And the user types "Assumption 1: infrastructure will be available from the project start date." on rich editor "AssumptionsPage.txtDescription"
     And the user clicks on "AssumptionsPage.btnSave"
-    Then the system verifies that the text "Obrigatório" is visible
-    And the system verifies that the text "Este campo deve conter pelo menos 1 caracter(es)" is visible
+    Then the system verifies that the text "criada com sucesso" is visible
+    # Add Second Record (modal stays open)
+    When the user types "Assumption 2: all stakeholders will be available for scheduled meetings." on rich editor "AssumptionsPage.txtDescription"
+    And the user clicks on "AssumptionsPage.btnSave"
+    Then the system verifies that the text "criada com sucesso" is visible
+    # Clean up both records
+    And the user clicks on "AssumptionsPage.btnCloseModal"
+    When the user clicks on "AssumptionsPage.btnDeleteLastRecord"
+    And the user clicks on "AssumptionsPage.btnConfirmDelete"
+    Then the system verifies that the text "excluída com sucesso" is visible
+    When the user clicks on "AssumptionsPage.btnDeleteLastRecord"
+    And the user clicks on "AssumptionsPage.btnConfirmDelete"
+    Then the system verifies that the text "excluída com sucesso" is visible
     And the user closes the browser
   ```
 
 ---
 
-### 6. Reset Form Restores Last Saved Values
-Opens an existing record, clears the description, and clicks Reset to restore the previously persisted content.
+### 6. Fail to Save a Record with the Description Field Empty
+Submits the modal without filling in the Description to verify inline validation.
 
-* **Scenario Code:** `@AssumptionsScenery06`
+> ⚠️ **Known Bug:** An empty record appears briefly in the list before the validation error is shown. The save is ultimately blocked by the frontend validator, but the list is momentarily polluted.
+
+* **Scenario Code:** `@AssumptionsScenery06 @KnownBug`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: Reset form restores last saved values
+  Scenario: Fail to save a record with the Description field empty
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Assumptions phase
-    And the user clicks on "AssumptionsPage.btnEditFirstRecord"
-    And the user confirms the toolbox if present
-    And the user clears rich editor "AssumptionsPage.txtDescription"
-    And the user clicks on "AssumptionsPage.btnReset"
-    And the user clicks on "AssumptionsPage.btnConfirmReset"
-    Then the system verifies that the text "sucesso" is visible
+    And the user clicks on "AssumptionsPage.btnCreate"
+    # Description is empty by default — save immediately to trigger validation
+    And the user clicks on "AssumptionsPage.btnSave"
+    Then the system verifies that the text "Este campo deve conter pelo menos 1 caracter(es)" is visible
     And the user closes the browser
   ```
 
 ---
 
-### 7. View Assumptions as a Read-Only Stakeholder — List and Form are Locked
-Validates that stakeholder `testesec` cannot edit form fields or click creation/save buttons.
+### 7. Reset Modal Restores the Last Saved Description Value
+Clears the Description and clicks Reset. Reset has no confirmation modal or toast — the field is immediately restored to the value last saved by SC03.
 
 * **Scenario Code:** `@AssumptionsScenery07`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: View Assumptions as a read-only stakeholder — list and form are locked
+  Scenario: Reset modal restores the last saved Description value
+    Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Assumptions phase
+    And the user clicks on "AssumptionsPage.btnEditFirstRecord"
+    And the user clears rich editor "AssumptionsPage.txtDescription"
+    And the user clicks on "AssumptionsPage.btnReset"
+    # Reset has no confirmation modal or toast — the field is immediately restored
+    Then the system verifies that the text "Updated: team will have full access to all required resources and tools." is visible
+    And the user closes the browser
+  ```
+
+---
+
+### 8. View Assumptions as a Read-Only Stakeholder
+Validates that stakeholder `testesec` sees the Create button disabled on the list screen and cannot interact with records.
+
+* **Scenario Code:** `@AssumptionsScenery08`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario: View Assumptions as a read-only stakeholder
     When the user logs out
     And the user puts credentials for user "testesec" with password "testesec"
     And the user clicks on "LoginPage.btnLogin"
@@ -169,16 +197,18 @@ These elements must be mapped in `files/repository.yaml` under `AssumptionsPage:
 | `AssumptionsPage.btnDeleteLastRecord` | Delete (trash) action on the last row of the list |
 | `AssumptionsPage.btnConfirmDelete` | Confirm deletion button inside the modal |
 | `AssumptionsPage.btnCancelDelete` | Cancel deletion button inside the modal |
-| `AssumptionsPage.ddlType` | Dropdown — Type (Assumption \| Constraint) |
+| `AssumptionsPage.ddlType` | Dropdown — Type (Premissa \| Restrição) |
+| `AssumptionsPage.optRestriction` | "Restrição" option inside the Type dropdown |
 | `AssumptionsPage.txtDescription` | RichEditor — Description (mandatory) |
 | `AssumptionsPage.btnSave` | Save button on the record form |
 | `AssumptionsPage.btnReset` | Reset button on the record form |
-| `AssumptionsPage.btnConfirmReset` | Confirm Reset button inside the modal |
+| `AssumptionsPage.chkKeepModalOpen` | "Manter modal aberto" checkbox |
+| `AssumptionsPage.btnCloseModal` | Close button to dismiss the modal without saving |
 
 ---
 
 ## 🔗 Related Resources
-* [UC14 — Maintain Assumptions](UC14)
+* [RF14 — Assumptions](RF14)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
