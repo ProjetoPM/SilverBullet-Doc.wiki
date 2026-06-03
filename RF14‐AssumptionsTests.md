@@ -130,7 +130,7 @@ Enables "Manter modal aberto" so the modal stays open after each save, allowing 
 ### 6. Fail to Save a Record with the Description Field Empty
 Submits the modal without filling in the Description to verify inline validation.
 
-> ⚠️ **Known Bug:** An empty record appears briefly in the list before the validation error is shown. The save is ultimately blocked by the frontend validator, but the list is momentarily polluted.
+> ⚠️ **Known Bug:** Despite the validation error appearing in the UI, an empty record is **permanently created** in the list. The save is not blocked — the backend accepts the record even with an empty Description, and the empty entry persists until manually deleted.
 
 * **Scenario Code:** `@AssumptionsScenery06 @KnownBug`
 * **Gherkin Syntax:**
