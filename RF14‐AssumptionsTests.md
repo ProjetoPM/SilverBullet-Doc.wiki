@@ -180,7 +180,8 @@ Validates that stakeholder `testesec` sees the Create button disabled on the lis
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Assumptions phase
-    Then the system verifies that the element "AssumptionsPage.btnCreate" is disabled
+    And the user clicks on "AssumptionsPage.btnCreate"
+    Then the system verifies that the element "AssumptionsPage.btnSave" is disabled
     And the user closes the browser
   ```
 
