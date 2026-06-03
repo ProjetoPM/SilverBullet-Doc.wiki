@@ -77,11 +77,13 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 ## 📝 Documented Test Cases
 
+✅ = test page created and documented
+
 | RF | Test Page |
 | :--- | :--- |
-| RF01 — Authentication | [RF01 - Authentication Tests](RF01‐AuthenticationTests) |
-| RF02 — Manage Workspaces | [RF02 - Manage Workspaces Tests](RF02‐WorkspaceManagementTests) |
-| RF03 — Manage Projects | [RF03 - Manage Projects Tests](RF03‐ProjectManagementTests) |
+| ✅ RF01 — Authentication | [RF01 - Authentication Tests](RF01‐AuthenticationTests) |
+| ✅ RF02 — Manage Workspaces | [RF02 - Manage Workspaces Tests](RF02‐WorkspaceManagementTests) |
+| ✅ RF03 — Manage Projects | [RF03 - Manage Projects Tests](RF03‐ProjectManagementTests) |
 | RF04 — Access Documents | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
 | RF05 — Submit Report | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
 | RF06 — Evaluate Student | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
@@ -89,11 +91,11 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF08 — Synchronous Editing | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
 | RF09 — Field Selection — ToolBox | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
 | RF10 — Field Description | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
-| RF11 — Project Charter | [RF11 - Project Charter Tests](RF11‐ProjectCharterTests) |
-| RF12 — Business Case | [RF12 - Business Case Tests](RF12‐BusinessCaseTests) |
-| RF13 — Project Benefits | [RF13 - Project Benefits Tests](RF13‐ProjectBenefitsTests) |
-| RF14 — Assumptions | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
-| RF15 — Stakeholder Register | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
+| ✅ RF11 — Project Charter | [RF11 - Project Charter Tests](RF11‐ProjectCharterTests) |
+| ✅ RF12 — Business Case | [RF12 - Business Case Tests](RF12‐BusinessCaseTests) |
+| ✅ RF13 — Project Benefits | [RF13 - Project Benefits Tests](RF13‐ProjectBenefitsTests) |
+| ✅ RF14 — Assumptions | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
+| ✅ RF15 — Stakeholder Register | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
 | RF16 — Project Management Plan | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
 | RF17 — Requirements Management Plan | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
 | RF18 — Requirements Documentation | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
@@ -149,3 +151,4 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF68 — GitHub Integration | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
 | RF69 — Stakeholder Costs | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | RF70 — Feedback | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
+
