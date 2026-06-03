@@ -186,6 +186,28 @@ Fills the Nome field partially, then clicks "Voltar" to navigate back. Verifies 
 
 ---
 
+### 9. View Stakeholder Register as a Read-Only Stakeholder
+Validates that stakeholder `testesec` can open the new stakeholder form but the save button is disabled, preventing them from creating records.
+
+* **Scenario Code:** `@StakeholderScenery09`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario: View Stakeholder Register as a read-only stakeholder
+    When the user logs out
+    And the user puts credentials for user "testesec" with password "testesec"
+    And the user clicks on "LoginPage.btnLogin"
+    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Stakeholder Register phase
+    And the user confirms the toolbox if present
+    And the user clicks on "StakeholderPage.btnNewStakeholder"
+    Then the system verifies that the element "StakeholderPage.btnSave" is disabled
+    And the user closes the browser
+  ```
+
+---
+
 ## 🔍 Selectors Used
 
 These elements must be mapped in `files/repository.yaml` under `StakeholderPage:`:
