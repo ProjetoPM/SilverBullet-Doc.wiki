@@ -105,7 +105,7 @@ Verifies that users with restricted permission levels (like "testesec") see a di
 ---
 
 ## 🔗 Related Resources
-* [UC16 - Project Management Plan](UC16.md)
-* [Return to Functional Requirements](FunctionRequirements.md)
-* [Testing Framework Overview](AutomatedTestingFramework.md)
-* [Home](Home.md)
+* [UC16 - Project Management Plan](UC16)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
