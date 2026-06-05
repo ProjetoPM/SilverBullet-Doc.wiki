@@ -195,7 +195,7 @@ Validates the removal of a member from a project.
 ---
 
 ## 🔗 Related Resources
-* [UC03 - Manage Projects](UC03.md)
-* [Return to Functional Requirements](FunctionRequirements.md)
-* [Testing Framework Overview](AutomatedTestingFramework.md)
-* [Home](Home.md)
+* [UC03 - Manage Projects](UC03)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
