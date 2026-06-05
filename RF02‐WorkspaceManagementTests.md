@@ -17,10 +17,10 @@ Validates the standard workspace creation flow and uses self-cleaning commands t
   Scenario Outline: Create and delete a new Workspace successfully (<locale>)
     Given the user switches the application language to "<locale>"
     When the user clicks on "WorkspacePage.btnNewWorkspace"
-    And the user puts "WorkspaceForTests" on "WorkspacePage.txtWorkspaceName"
+    And the user puts "My Test Workspace" on "WorkspacePage.txtWorkspaceName"
     And the user clicks on "WorkspacePage.btnSave"
     Then the system verifies that the text "<success_toast>" is visible
-    When the user clicks on "WorkspacePage.btnDeleteByName" replacing with "WorkspaceForTests"
+    When the user clicks on "WorkspacePage.btnDeleteByName" replacing with "My Test Workspace"
     And the user clicks on "WorkspacePage.btnConfirmDelete"
     Then the system verifies that the text "<delete_toast>" is visible
     And the user closes the browser
@@ -40,6 +40,10 @@ Ensures that dismissing the confirmation modal does not alter the data.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario: Cancel deleting a Workspace leaves the list unchanged
+    When the user clicks on "WorkspacePage.btnDeleteByName" replacing with "WorkspaceForTests"
+    And the user clicks on "WorkspacePage.btnCancelDelete"
+    Then the system verifies that the text "WorkspaceForTests" is visible
+    And the user closes the browser
   ```
 
 ---
@@ -51,6 +55,17 @@ Ensures that empty names trigger the expected character-limit error message.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Fail to create new Workspace without required fields (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user clicks on "WorkspacePage.btnNewWorkspace"
+    And the user puts "<workspace_name>" on "WorkspacePage.txtWorkspaceName"
+    And the user clicks on "WorkspacePage.btnSave"
+    Then the system verifies that the text "<error>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | workspace_name | error                                            |
+      | Portuguese |                | Este campo deve conter pelo menos 1 caracter(es) |
+      | English    |                | This field must contain at least 1 character(s)  |
   ```
 
 ---
@@ -62,6 +77,21 @@ Checks the happy-path invitation flow to a newly created workspace using an emai
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Invite a registered user to the Workspace successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "InviteTest"
+    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
+    And the user clicks on "WorkspacePage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
+    And the user clicks on "WorkspacePage.btnAddEmailToList"
+    And the user clicks on "WorkspacePage.btnSendInvite"
+    Then the system verifies that the text "<message>" is visible
+    And the user deletes the last created workspace
+    And the user closes the browser
+
+    Examples:
+      | locale     | message                           |
+      | Portuguese | Convite(s) enviado(s) com sucesso |
+      | English    | Invite(s) sent successfully       |
   ```
 
 ---
@@ -76,6 +106,21 @@ Checks if the system correctly rejects self-invitation attempts.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Fail to invite oneself to the Workspace (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "SelfInvite"
+    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
+    And the user clicks on "WorkspacePage.btnAddMember"
+    And the user puts "teste@teste.com" on "WorkspacePage.txtInviteEmail"
+    And the user clicks on "WorkspacePage.btnAddEmailToList"
+    And the user clicks on "WorkspacePage.btnSendInvite"
+    Then the system verifies that the text "<error_message>" is visible
+    And the user deletes the last created workspace
+    And the user closes the browser
+
+    Examples:
+      | locale     | error_message                      |
+      | Portuguese | Você não pode adicionar a si mesmo |
+      | English    | You cannot add yourself            |
   ```
 
 ---
@@ -87,6 +132,21 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Invite an unregistered user creates a pending invite (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "GhostInvite"
+    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
+    And the user clicks on "WorkspacePage.btnAddMember"
+    And the user puts "nonexistent@nowhere.com" on "WorkspacePage.txtInviteEmail"
+    And the user clicks on "WorkspacePage.btnAddEmailToList"
+    And the user clicks on "WorkspacePage.btnSendInvite"
+    Then the system verifies that the text "<message>" is visible
+    And the user deletes the last created workspace
+    And the user closes the browser
+
+    Examples:
+      | locale     | message                      |
+      | Portuguese | Esperando criação de conta   |
+      | English    | Waiting for account creation |
   ```
 
 ---
@@ -98,6 +158,25 @@ Validates the removal of a member from a workspace.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Remove a member from the Workspace (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "RemoveMemberWorkspace"
+    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
+    And the user clicks on "WorkspacePage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
+    And the user clicks on "WorkspacePage.btnAddEmailToList"
+    And the user clicks on "WorkspacePage.btnSendInvite"
+    Then the system verifies that the text "<invite_toast>" is visible
+    When the user clicks on "WorkspacePage.btnMemberActions" replacing with "testesec"
+    And the user clicks on "WorkspacePage.btnRemoveMember"
+    And the user clicks on "WorkspacePage.btnConfirmRemoveMember"
+    Then the system verifies that the text "testesec" is not visible
+    And the user deletes the last created workspace
+    And the user closes the browser
+
+    Examples:
+      | locale     | invite_toast                      |
+      | Portuguese | Convite(s) enviado(s) com sucesso |
+      | English    | Invite(s) sent successfully       |
   ```
 
 ---
