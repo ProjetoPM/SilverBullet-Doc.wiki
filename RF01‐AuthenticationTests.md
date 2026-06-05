@@ -85,7 +85,7 @@ These elements are defined in `files/repository.yaml`:
 ---
 
 ## 🔗 Related Resources
-* [UC01 - Authentication](UC01.md)
-* [Return to Functional Requirements](FunctionRequirements.md)
-* [Testing Framework Overview](AutomatedTestingFramework.md)
-* [Home](Home.md)
+* [UC01 - Authentication](UC01)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
