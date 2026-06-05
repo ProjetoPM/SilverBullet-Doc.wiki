@@ -31,9 +31,16 @@ java-and-cucumber/
 │   │   │   ├── runner/          # RunCucumberTest JUnit runner
 │   │   │   └── steps/           # Reusable Step Definitions
 │   │   │       ├── general/     # Shared interaction, browser, and assertion steps
+│   │   │       ├── initiation/  # Domain-driven step packages for the Initiating Phase
+│   │   │       │   ├── businesscase/
+│   │   │       │   ├── stakeholders/
+│   │   │       │   └── ...
+│   │   │       ├── planning/    # Step packages for the Planning Phase (can be subdivided)
+│   │   │       ├── execution/   # Step packages for the Executing Phase (can be subdivided)
+│   │   │       ├── monitoring/  # Step packages for the Monitoring & Controlling Phase
+│   │   │       ├── closing/     # Step packages for the Closing Phase
 │   │   │       ├── project/     # Project-specific steps
-│   │   │       ├── workspace/   # Workspace-specific steps
-│   │   │       └── ...
+│   │   │       └── workspace/   # Workspace-specific steps
 │   │   └── resources/
 │   │       ├── features/        # Gherkin .feature files (UC01, UC02, UC03, UC11)
 │   │       └── project.properties
@@ -50,13 +57,22 @@ Instead of hardcoding CSS or XPath selectors in Java Step Definitions, we use a 
 
 ### 2. Isolated and Self-Cleaning Tests
 To ensure test reliability and prevent database clutter:
-* Every test scenario is independent.
-* Scenarios that create entities (like workspaces or projects) are designed to **delete** them during the execution (e.g. at the end of the scenario), restoring the platform's state.
+* Every test scenario is strictly independent. No scenario assumes a previous scenario left a record.
+* **Self-Cleaning / State Reset:** Scenarios that create entities (like workspaces or projects) are designed to **delete** them via teardown steps before closing the browser, ensuring a pristine environment for subsequent runs.
 * Timestamps are appended to created entity names to prevent naming collisions during concurrent or back-to-back runs.
 
 ### 3. Smart Browser Lifecycle Management
 The `environment.Browser` class manages the driver instance. 
 * To prevent Chrome's security alert popups (such as the "Change your password" or "Save password" bubbles) from intercepting and blocking clicks on the UI, Chrome is initialized with custom `ChromeOptions` that disable credential managers and leak detection alerts.
+
+### 4. Multi-Locale (I18n) Testing
+To guarantee localization works correctly across the platform:
+* Scenarios that assert visible text (toasts, generic validation messages, modals) are structured as `Scenario Outline` blocks.
+* A `<locale>` column in the `Examples` table ensures the exact same user journey is tested in both Portuguese (default) and English.
+* The application language is seamlessly switched via the UI selector at the start of the scenario.
+
+### 5. Validation Deduplication
+When multiple input fields trigger the exact same validation message, or there are multiple scenarios resulting in the same validation state, matrix testing is intelligently optimized. Instead of testing all fields in all languages, a single representative field or simultaneous submission (e.g., both fields left empty at once) is tested in both locales to prove translation functionality without bloating the execution time.
 
 ---
 
