@@ -226,7 +226,7 @@ Checks the "View Stakeholders" overview modal rendered incorrectly.
 ---
 
 ## 🔗 Related Resources
-* [UC16 - Stakeholder Register](UC16.md)
+* [UC15 - Stakeholder Register](UC15.md)
 * [Return to Functional Requirements](FunctionRequirements.md)
 * [Testing Framework Overview](AutomatedTestingFramework.md)
 * [Home](Home.md)
