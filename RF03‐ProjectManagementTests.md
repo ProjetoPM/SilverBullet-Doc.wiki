@@ -15,6 +15,20 @@ Validates the standard project creation flow and uses self-cleaning commands to 
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Create and delete a new Project successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user clicks on "ProjectPage.btnCreateNewProject"
+    And the user puts "My Test Project" on "ProjectPage.txtProjectName"
+    And the user clicks on "ProjectPage.btnSaveProject"
+    Then the system verifies that the text "<success_toast>" is visible
+    When the user clicks on "ProjectPage.btnDeleteProjectByName" replacing with "My Test Project"
+    And the user clicks on "WorkspacePage.btnConfirmDelete"
+    Then the system verifies that the text "<delete_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | success_toast        | delete_toast         |
+      | Portuguese | criado com sucesso   | excluído com sucesso |
+      | English    | created successfully | deleted successfully |
   ```
 
 ---
@@ -25,7 +39,24 @@ Ensures that dismissing the confirmation modal does not alter the data.
 * **Scenario Code:** `@ProjectScenery01b`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario: Cancel deleting a Project leaves the list unchanged
+  Scenario Outline: Cancel removing a member from the Project leaves the list unchanged
+    When the user creates a timestamped workspace "CancelRemoveMemberProj" and project "CancelRemoveMemberProj"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
+    Then the system verifies that the text "<invite_toast>" is visible
+    When the user clicks on "ProjectPage.btnMemberActions" replacing with "testesec"
+    And the user clicks on "ProjectPage.btnRemoveMemberOption"
+    And the user clicks on "ProjectPage.btnCancelRemoveMember"
+    Then the system verifies that the text "testesec" is visible
+    And the user deletes the last created workspace and project
+    And the user closes the browser
+
+    Examples:
+      | invite_toast                      |
+      | Convite(s) enviado(s) com sucesso |
   ```
 
 ---
@@ -37,6 +68,17 @@ Ensures that empty names trigger the expected character-limit error message.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Fail to create new Project without required fields (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user clicks on "ProjectPage.btnCreateNewProject"
+    And the user puts "<project_name>" on "ProjectPage.txtProjectName"
+    And the user clicks on "ProjectPage.btnSaveProject"
+    Then the system verifies that the text "<error>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | project_name | error                                            |
+      | Portuguese |              | Este campo deve conter pelo menos 1 caracter(es) |
+      | English    |              | This field must contain at least 1 character(s)  |
   ```
 
 ---
@@ -48,6 +90,21 @@ Checks the happy-path invitation flow to a newly created project using an email 
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Invite a registered user to the Project successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "InviteProject" and project "InviteProject"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
+    Then the system verifies that the text "<message>" is visible
+    And the user deletes the last created workspace and project
+    And the user closes the browser
+
+    Examples:
+      | locale     | message                           |
+      | Portuguese | Convite(s) enviado(s) com sucesso |
+      | English    | Invite(s) sent successfully       |
   ```
 
 ---
@@ -62,6 +119,21 @@ Checks if the system correctly rejects self-invitation attempts.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Fail to invite oneself to the Project (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "SelfInviteProj" and project "SelfInviteProj"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "teste@teste.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
+    Then the system verifies that the text "<error_message>" is visible
+    And the user deletes the last created workspace and project
+    And the user closes the browser
+
+    Examples:
+      | locale     | error_message                      |
+      | Portuguese | Você não pode adicionar a si mesmo |
+      | English    | You cannot add yourself            |
   ```
 
 ---
@@ -73,6 +145,21 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Invite an unregistered user to the Project creates a pending invite (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "GhostInviteProj" and project "GhostInviteProj"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "nonexistent@nonexistent.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
+    Then the system verifies that the text "<message>" is visible
+    And the user deletes the last created workspace and project
+    And the user closes the browser
+
+    Examples:
+      | locale     | message                      |
+      | Portuguese | Esperando criação de conta   |
+      | English    | Waiting for account creation |
   ```
 
 ---
@@ -84,6 +171,25 @@ Validates the removal of a member from a project.
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Remove a member from the Project (<locale>)
+    Given the user switches the application language to "<locale>"
+    When the user creates a timestamped workspace "RemoveMemberProject" and project "RemoveMemberProject"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
+    Then the system verifies that the text "<invite_toast>" is visible
+    When the user clicks on "ProjectPage.btnMemberActions" replacing with "testesec"
+    And the user clicks on "ProjectPage.btnRemoveMemberOption"
+    And the user clicks on "ProjectPage.btnConfirmRemoveMember"
+    Then the system verifies that the text "testesec" is not visible
+    And the user deletes the last created workspace and project
+    And the user closes the browser
+
+    Examples:
+      | locale     | invite_toast                      |
+      | Portuguese | Convite(s) enviado(s) com sucesso |
+      | English    | Invite(s) sent successfully       |
   ```
 
 ---
