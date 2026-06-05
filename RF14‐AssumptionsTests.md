@@ -153,7 +153,7 @@ Verifies that users with restricted permission levels (like "testesec") see a di
 ---
 
 ## 🔗 Related Resources
-* [UC14 - Assumptions](UC14.md)
-* [Return to Functional Requirements](FunctionRequirements.md)
-* [Testing Framework Overview](AutomatedTestingFramework.md)
-* [Home](Home.md)
+* [UC14 - Assumptions](UC14)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
