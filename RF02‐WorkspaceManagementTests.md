@@ -1,26 +1,26 @@
-# RF02 - Workspace Management Tests
+# RF03 - Project Management Tests
 
-This page documents the automated test scenarios implemented for **RF02 — Workspace Management**.
+This page documents the automated test scenarios implemented for **RF03 — Project Management**.
 
-These tests validate the lifecycle of workspaces, validation constraints, member invitations, and member removal.
+These tests validate the lifecycle of projects, validation constraints, member invitations, and member removal.
 
 ---
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 1. Create and Delete a Workspace Successfully
-Validates the standard workspace creation flow and uses self-cleaning commands to delete the workspace afterward in both locales.
+### 1. Create and Delete a Project Successfully
+Validates the standard project creation flow and uses self-cleaning commands to delete the workspace and project afterward in both locales.
 
-* **Scenario Code:** `@WorkspaceScenery01`
+* **Scenario Code:** `@ProjectScenery01`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Create and delete a new Workspace successfully (<locale>)
+  Scenario Outline: Create and delete a new Project successfully (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user clicks on "WorkspacePage.btnNewWorkspace"
-    And the user puts "My Test Workspace" on "WorkspacePage.txtWorkspaceName"
-    And the user clicks on "WorkspacePage.btnSave"
+    When the user clicks on "ProjectPage.btnCreateNewProject"
+    And the user puts "My Test Project" on "ProjectPage.txtProjectName"
+    And the user clicks on "ProjectPage.btnSaveProject"
     Then the system verifies that the text "<success_toast>" is visible
-    When the user clicks on "WorkspacePage.btnDeleteByName" replacing with "My Test Workspace"
+    When the user clicks on "ProjectPage.btnDeleteProjectByName" replacing with "My Test Project"
     And the user clicks on "WorkspacePage.btnConfirmDelete"
     Then the system verifies that the text "<delete_toast>" is visible
     And the user closes the browser
@@ -34,44 +34,44 @@ Validates the standard workspace creation flow and uses self-cleaning commands t
 ---
 
 
-### 2. Fail to Create Workspace Without Required Fields
+### 2. Fail to Create Project Without Required Fields
 Ensures that empty names trigger the expected character-limit error message.
 
-* **Scenario Code:** `@WorkspaceScenery02`
+* **Scenario Code:** `@ProjectScenery02`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Fail to create new Workspace without required fields (<locale>)
+  Scenario Outline: Fail to create new Project without required fields (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user clicks on "WorkspacePage.btnNewWorkspace"
-    And the user puts "<workspace_name>" on "WorkspacePage.txtWorkspaceName"
-    And the user clicks on "WorkspacePage.btnSave"
+    When the user clicks on "ProjectPage.btnCreateNewProject"
+    And the user puts "<project_name>" on "ProjectPage.txtProjectName"
+    And the user clicks on "ProjectPage.btnSaveProject"
     Then the system verifies that the text "<error>" is visible
     And the user closes the browser
 
     Examples:
-      | locale     | workspace_name | error                                            |
-      | Portuguese |                | Este campo deve conter pelo menos 1 caracter(es) |
-      | English    |                | This field must contain at least 1 character(s)  |
+      | locale     | project_name | error                                            |
+      | Portuguese |              | Este campo deve conter pelo menos 1 caracter(es) |
+      | English    |              | This field must contain at least 1 character(s)  |
   ```
 
 ---
 
-### 3a. Invite a Member to the Workspace Successfully
-Checks the happy-path invitation flow to a newly created workspace using an email distinct from the host user.
+### 3a. Invite a Member to the Project Successfully
+Checks the happy-path invitation flow to a newly created project using an email distinct from the host user.
 
-* **Scenario Code:** `@WorkspaceScenery03a`
+* **Scenario Code:** `@ProjectScenery03a`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Invite a registered user to the Workspace successfully (<locale>)
+  Scenario Outline: Invite a registered user to the Project successfully (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user creates a timestamped workspace "InviteTest"
-    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
-    And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
-    And the user clicks on "WorkspacePage.btnAddEmailToList"
-    And the user clicks on "WorkspacePage.btnSendInvite"
+    When the user creates a timestamped workspace "InviteProject" and project "InviteProject"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<message>" is visible
-    And the user deletes the last created workspace
+    And the user deletes the last created workspace and project
     And the user closes the browser
 
     Examples:
@@ -82,25 +82,25 @@ Checks the happy-path invitation flow to a newly created workspace using an emai
 
 ---
 
-### 3b. Fail to Invite Yourself to the Workspace
+### 3b. Fail to Invite Yourself to the Project
 Checks if the system correctly rejects self-invitation attempts.
 
 > [!WARNING]
 > **Known Bug (`@KnownBug`):** The system currently does not enforce the business rule preventing a user from inviting themselves. This test explicitly checks for the "You cannot add yourself" rule and will fail until backend validation is added.
 
-* **Scenario Code:** `@WorkspaceScenery03b`
+* **Scenario Code:** `@ProjectScenery03b`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Fail to invite oneself to the Workspace (<locale>)
+  Scenario Outline: Fail to invite oneself to the Project (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user creates a timestamped workspace "SelfInvite"
-    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
-    And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "teste@teste.com" on "WorkspacePage.txtInviteEmail"
-    And the user clicks on "WorkspacePage.btnAddEmailToList"
-    And the user clicks on "WorkspacePage.btnSendInvite"
+    When the user creates a timestamped workspace "SelfInviteProj" and project "SelfInviteProj"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "teste@teste.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<error_message>" is visible
-    And the user deletes the last created workspace
+    And the user deletes the last created workspace and project
     And the user closes the browser
 
     Examples:
@@ -111,22 +111,22 @@ Checks if the system correctly rejects self-invitation attempts.
 
 ---
 
-### 3c. Invite a Non-Existent User to the Workspace
+### 3c. Invite a Non-Existent User to the Project
 Ensures that inviting an unregistered email places the invitation in a pending status (awaiting account registration).
 
-* **Scenario Code:** `@WorkspaceScenery03c`
+* **Scenario Code:** `@ProjectScenery03c`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Invite an unregistered user creates a pending invite (<locale>)
+  Scenario Outline: Invite an unregistered user to the Project creates a pending invite (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user creates a timestamped workspace "GhostInvite"
-    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
-    And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "nonexistent@nowhere.com" on "WorkspacePage.txtInviteEmail"
-    And the user clicks on "WorkspacePage.btnAddEmailToList"
-    And the user clicks on "WorkspacePage.btnSendInvite"
+    When the user creates a timestamped workspace "GhostInviteProj" and project "GhostInviteProj"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "nonexistent@nonexistent.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<message>" is visible
-    And the user deletes the last created workspace
+    And the user deletes the last created workspace and project
     And the user closes the browser
 
     Examples:
@@ -137,26 +137,26 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 
 ---
 
-### 4. Remove a Member from the Workspace
-Validates the removal of a member from a workspace.
+### 4. Remove a Member from the Project
+Validates the removal of a member from a project.
 
-* **Scenario Code:** `@WorkspaceScenery04`
+* **Scenario Code:** `@ProjectScenery04`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Remove a member from the Workspace (<locale>)
+  Scenario Outline: Remove a member from the Project (<locale>)
     Given the user switches the application language to "<locale>"
-    When the user creates a timestamped workspace "RemoveMemberWorkspace"
-    And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
-    And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
-    And the user clicks on "WorkspacePage.btnAddEmailToList"
-    And the user clicks on "WorkspacePage.btnSendInvite"
+    When the user creates a timestamped workspace "RemoveMemberProject" and project "RemoveMemberProject"
+    And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
+    And the user clicks on "ProjectPage.btnAddMember"
+    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user clicks on "ProjectPage.btnAddEmailToList"
+    And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<invite_toast>" is visible
-    When the user clicks on "WorkspacePage.btnMemberActions" replacing with "testesec"
-    And the user clicks on "WorkspacePage.btnRemoveMember"
-    And the user clicks on "WorkspacePage.btnConfirmRemoveMember"
+    When the user clicks on "ProjectPage.btnMemberActions" replacing with "testesec"
+    And the user clicks on "ProjectPage.btnRemoveMemberOption"
+    And the user clicks on "ProjectPage.btnConfirmRemoveMember"
     Then the system verifies that the text "testesec" is not visible
-    And the user deletes the last created workspace
+    And the user deletes the last created workspace and project
     And the user closes the browser
 
     Examples:
@@ -167,8 +167,9 @@ Validates the removal of a member from a workspace.
 
 ---
 
+
 ## 🔗 Related Resources
-* [UC02 - Workspace Management](UC02)
+* [UC03 - Project Management](UC03)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
