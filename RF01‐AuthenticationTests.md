@@ -1,6 +1,6 @@
 # RF01 - Authentication Tests
 
-This page documents the automated test scenarios implemented for **UC01 — Authentication**. 
+This page documents the automated test scenarios implemented for **RF01 — User Authentication**. 
 
 The tests cover the happy path (successful login), the sad path (invalid credentials), and validation checks for empty fields, ensuring localization support via matrix testing.
 
@@ -85,7 +85,7 @@ These elements are defined in `files/repository.yaml`:
 ---
 
 ## 🔗 Related Resources
-* [UC01 - Authentication](UC01)
+* [UC01 - User Authentication](UC01)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
