@@ -82,7 +82,7 @@ Validates that modifying fields and pressing Reset discards the unsaved changes 
 ---
 
 ## 🔗 Related Resources
-* [UC11 - Project Charter](UC11)
+* [UC11 - Maintain Project Charter](UC11)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
