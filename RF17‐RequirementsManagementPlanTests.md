@@ -124,6 +124,40 @@ Verifies that users with restricted permission levels (like "testesec") see a di
 
 ---
 
+### 6. Manage Metrics List (Metrics Tab)
+Validates the full CRUD lifecycle of an item in the Metrics tab, including creation via modal, editing the list item, and deleting it with confirmation.
+
+* **Scenario Code:** `@ReqPlanScenery06`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Manage Metrics in Requirements Management Plan successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Requirements Management Plan phase
+    And the user clicks on "RequirementsManagementPlanPage.btnMetricsTab"
+    And the user clicks on "RequirementsManagementPlanPage.btnAddMetric"
+    And the user puts "Test Metric" on "RequirementsManagementPlanPage.txtMetricName"
+    And the user puts "To measure coverage." on "RequirementsManagementPlanPage.txtMetricJustification"
+    And the user clicks on "RequirementsManagementPlanPage.btnSaveMetricModal"
+    Then the system verifies that the text "<create_toast>" is visible
+    When the user clicks on "RequirementsManagementPlanPage.btnEditFirstMetric"
+    And the user puts "Updated justification." on "RequirementsManagementPlanPage.txtMetricJustification"
+    And the user clicks on "RequirementsManagementPlanPage.btnSaveMetricModal"
+    Then the system verifies that the text "<update_toast>" is visible
+    When the user clicks on "RequirementsManagementPlanPage.btnDeleteFirstMetric"
+    And the user clicks on "RequirementsManagementPlanPage.btnConfirmDeleteMetric"
+    Then the system verifies that the text "<delete_toast>" is visible
+    And the user closes the browser
+    # Known Bug, toast isn't properly setted
+
+    Examples:
+      | locale     | create_toast | update_toast | delete_toast |
+      | Portuguese | criado       | atualizado   | removido     |
+      | English    | created      | updated      | removed      |
+  ```
+
+---
+
 ## 🔗 Related Resources
 * [UC17 - Requirements Management Plan](UC17)
 * [Return to Functional Requirements](FunctionRequirements)
