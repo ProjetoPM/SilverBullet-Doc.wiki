@@ -1,6 +1,6 @@
 # RF13 - Project Benefits Tests
 
-This page documents the automated test scenarios implemented for **UC13 — Project Benefits**.
+This page documents the automated test scenarios implemented for **RF13 — Project Benefits**.
 
 These tests validate a 1:N list-based module.
 
@@ -62,22 +62,6 @@ Validates updating an existing record, using a timestamped text insertion to gua
 
 ---
 
-### 3. Cancel Deleting a Project Benefit
-Ensures that dismissing the confirmation modal keeps the record safely in the list.
-
-* **Scenario Code:** `@ProjectBenefitsScenery03`
-* **Gherkin Syntax:**
-  ```gherkin
-  Scenario: Cancel deleting a Project Benefit leaves the list unchanged
-    Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-    When the user navigates to the Project Benefits phase
-    And the user clicks on "ProjectBenefitsPage.btnDeleteLastBenefit"
-    And the user clicks on "ProjectBenefitsPage.btnCancelDelete"
-    Then the system verifies that the text "TestBenefit" is visible
-    And the user closes the browser
-  ```
-
----
 
 ### 4. Validation Rules
 Checks that submitting an empty form generates validation warnings.
@@ -142,8 +126,38 @@ Verifies that users with restricted permission levels (like "testesec") see a di
 
 ---
 
+### 7. Submit Feedback as a Professor
+Verifies the UC70 global feedback functionality by simulating a Professor account viewing a record, filling out a rich text comment, interacting with the 5-star evaluation component, and submitting the feedback successfully.
+
+* **Scenario Code:** `@ProjectBenefitsScenery07`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
+    When the user logs out
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user clicks on "LoginPage.btnLogin"
+    And the user switches the application language to "<locale>"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Project Benefits phase
+    And the user clicks on "ProjectBenefitsPage.btnViewFirstBenefit"
+    And the user clicks on "FeedbackComponent.btnOpenFeedbackModal"
+    And the user types timestamped text "Great project benefits! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                |
+      | Portuguese | sucesso                       |
+      | English    | Feedback updated successfully |
+  ```
+
+---
+
 ## 🔗 Related Resources
-* [UC13 - Maintain Project Benefits](UC13)
+* [UC13 - Project Benefits](UC13)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
