@@ -1,6 +1,6 @@
 # RF17 - Requirements Management Plan Tests
 
-This page documents the automated test scenarios implemented for **UC17 — Requirements Management Plan**.
+This page documents the automated test scenarios implemented for **RF17 — Requirements Management Plan**.
 
 These tests validate a single document form within the Planning phase.
 
@@ -154,6 +154,35 @@ Validates the full CRUD lifecycle of an item in the Metrics tab, including creat
       | locale     | create_toast | update_toast | delete_toast |
       | Portuguese | criado       | atualizado   | removido     |
       | English    | created      | updated      | removed      |
+  ```
+
+---
+
+### 7. Submit Feedback as a Professor
+Verifies the UC70 global feedback functionality by simulating a Professor account viewing a record, filling out a rich text comment, interacting with the 5-star evaluation component, and submitting the feedback successfully.
+
+* **Scenario Code:** `@ReqPlanScenery07`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
+    When the user logs out
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user clicks on "LoginPage.btnLogin"
+    And the user switches the application language to "<locale>"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Requirements Management Plan phase
+    And the user clicks on "FeedbackComponent.btnOpenFeedbackModal"
+    And the user types timestamped text "Great management plan! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                |
+      | Portuguese | sucesso                       |
+      | English    | Feedback updated successfully |
   ```
 
 ---
