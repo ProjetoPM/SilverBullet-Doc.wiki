@@ -1,6 +1,6 @@
 # RF02 - Workspace Management Tests
 
-This page documents the automated test scenarios implemented for **UC02 — Workspace Management**.
+This page documents the automated test scenarios implemented for **RF02 — Workspace Management**.
 
 These tests validate the lifecycle of workspaces, validation constraints, member invitations, and member removal.
 
@@ -33,20 +33,6 @@ Validates the standard workspace creation flow and uses self-cleaning commands t
 
 ---
 
-### 1b. Cancel deleting a Workspace
-Ensures that dismissing the confirmation modal does not alter the data.
-
-* **Scenario Code:** `@WorkspaceScenery01b`
-* **Gherkin Syntax:**
-  ```gherkin
-  Scenario: Cancel deleting a Workspace leaves the list unchanged
-    When the user clicks on "WorkspacePage.btnDeleteByName" replacing with "WorkspaceForTests"
-    And the user clicks on "WorkspacePage.btnCancelDelete"
-    Then the system verifies that the text "WorkspaceForTests" is visible
-    And the user closes the browser
-  ```
-
----
 
 ### 2. Fail to Create Workspace Without Required Fields
 Ensures that empty names trigger the expected character-limit error message.
@@ -182,7 +168,7 @@ Validates the removal of a member from a workspace.
 ---
 
 ## 🔗 Related Resources
-* [UC02 - Manage Workspaces](UC02)
+* [UC02 - Workspace Management](UC02)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
