@@ -1,0 +1,119 @@
+# RF18 - Requirements Documentation Tests
+
+This page documents the automated test scenarios implemented for **UC18 — Requirements Documentation**.
+
+These tests validate the management of Requirements and their Acceptance Criteria within the Planning phase.
+
+---
+
+## 📋 Scenarios and Gherkin Specifications
+
+### 1. Create Requirement
+Validates the creation of a Requirement by filling mandatory text fields and selecting options from dropdowns (Priority and Type). Uses self-cleaning deletion.
+
+* **Scenario Code:** `@ReqDocScenery01`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Create Requirement successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user creates a timestamped project "ReqDocTest"
+    And the user opens the last created project
+    When the user navigates to the Requirements Documentation phase
+    And the user clicks on "RequirementsDocumentationPage.btnNewRequirement"
+    And the user selects "<priority_option>" on dropdown "RequirementsDocumentationPage.btnPriorityDropdown"
+    And the user selects "<type_option>" on dropdown "RequirementsDocumentationPage.btnTypeDropdown"
+    And the user types "The system must allow users to log in securely." on rich editor "RequirementsDocumentationPage.txtDescription"
+    And the user clicks on "RequirementsDocumentationPage.btnSave"
+    Then the system verifies that the text "<success_toast>" is visible
+
+    Examples:
+      | locale     | success_toast | priority_option | type_option |
+      | Portuguese | criado        | Alta            | Funcional   |
+      | English    | created       | High            | Functional  |
+  ```
+
+---
+
+### 2. Validation Rules (Empty Mandatory Field)
+Checks that submitting the requirement form with an empty mandatory field triggers the corresponding validation constraint.
+
+* **Scenario Code:** `@ReqDocScenery02`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Fail to save Requirement with empty mandatory field (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Requirements Documentation phase
+    And the user clicks on "RequirementsDocumentationPage.btnNewRequirement"
+    And the user clicks on "RequirementsDocumentationPage.btnSave"
+    Then the system verifies that the text "<validation_error>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | validation_error |
+      | Portuguese | Obrigatório      |
+      | English    | Required         |
+  ```
+
+---
+
+### 3. Manage Acceptance Criteria (Acceptance Criteria Tab)
+Validates the CRUD lifecycle of an Acceptance Criterion within the internal tab.
+
+* **Scenario Code:** `@ReqDocScenery03`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario Outline: Manage Acceptance Criteria successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Requirements Documentation phase
+    And the user clicks on "RequirementsDocumentationPage.btnAcceptanceCriteriaTab"
+    And the user clicks on "RequirementsDocumentationPage.btnAddCriteria"
+    And the user puts "Valid Login Test" on "RequirementsDocumentationPage.txtCriteriaName"
+    And the user puts "Must support email and password." on "RequirementsDocumentationPage.txtCriteriaDescription"
+    And the user clicks on "RequirementsDocumentationPage.btnSaveCriteria"
+    Then the system verifies that the text "<create_toast>" is visible
+    When the user clicks on "RequirementsDocumentationPage.btnEditFirstCriteria"
+    And the user puts "Updated description." on "RequirementsDocumentationPage.txtCriteriaDescription"
+    And the user clicks on "RequirementsDocumentationPage.btnSaveCriteria"
+    Then the system verifies that the text "<update_toast>" is visible
+    When the user clicks on "RequirementsDocumentationPage.btnDeleteFirstCriteria"
+    And the user clicks on "RequirementsDocumentationPage.btnConfirmDeleteCriteria"
+    Then the system verifies that the text "<delete_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | create_toast | update_toast | delete_toast |
+      | Portuguese | criado       | atualizado   | removido     |
+      | English    | created      | updated      | removed      |
+  ```
+
+---
+
+### 4. Read-Only State for Restricted Users
+Verifies that users with restricted permission levels (like "testesec") see a disabled save button and read-only rich editor instances when attempting to create a new requirement.
+
+* **Scenario Code:** `@ReqDocScenery04`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario: View Requirements Documentation as a read-only stakeholder
+    When the user logs out
+    And the user puts credentials for user "testesec" with password "testesec"
+    And the user clicks on "LoginPage.btnLogin"
+    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Requirements Documentation phase
+    And the user clicks on "RequirementsDocumentationPage.btnNewRequirement"
+    Then the system verifies that the element "RequirementsDocumentationPage.btnSave" is disabled
+    And the system verifies that the rich editor "RequirementsDocumentationPage.txtDescription" is read-only
+    And the user closes the browser
+  ```
+
+---
+
+## 🔗 Related Resources
+* [UC18 - Requirements Documentation](UC18)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
