@@ -8,13 +8,13 @@ These tests validate the management of Requirements and their Acceptance Criteri
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 1. Create Requirement
-Validates the creation of a Requirement by filling mandatory text fields and selecting options from dropdowns (Priority and Type). Uses self-cleaning deletion.
+### 1. Manage Requirement
+Validates the full CRUD lifecycle of a Requirement by filling mandatory text fields, selecting options from dropdowns (Priority and Type), editing its description, and deleting it. Uses self-cleaning deletion.
 
 * **Scenario Code:** `@ReqDocScenery01`
 * **Gherkin Syntax:**
   ```gherkin
-  Scenario Outline: Create Requirement successfully (<locale>)
+  Scenario Outline: Manage Requirement successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user creates a timestamped project "ReqDocTest"
     And the user opens the last created project
@@ -24,12 +24,22 @@ Validates the creation of a Requirement by filling mandatory text fields and sel
     And the user selects "<type_option>" on dropdown "RequirementsDocumentationPage.btnTypeDropdown"
     And the user types "The system must allow users to log in securely." on rich editor "RequirementsDocumentationPage.txtDescription"
     And the user clicks on "RequirementsDocumentationPage.btnSave"
-    Then the system verifies that the text "<success_toast>" is visible
+    Then the system verifies that the text "<create_toast>" is visible
+    When the user clicks on "RequirementsDocumentationPage.btnEditFirstRequirement"
+    And the user clears rich editor "RequirementsDocumentationPage.txtDescription"
+    And the user types "Updated description." on rich editor "RequirementsDocumentationPage.txtDescription"
+    And the user clicks on "RequirementsDocumentationPage.btnSave"
+    Then the system verifies that the text "<update_toast>" is visible
+    When the user clicks on "RequirementsDocumentationPage.btnDeleteFirstRequirement"
+    And the user clicks on "RequirementsDocumentationPage.btnConfirmDeleteRequirement"
+    Then the system verifies that the text "<delete_toast>" is visible
+    And the user deletes the last created project
+    And the user closes the browser
 
     Examples:
-      | locale     | success_toast | priority_option | type_option |
-      | Portuguese | criado        | Alta            | Funcional   |
-      | English    | created       | High            | Functional  |
+      | locale     | create_toast | update_toast | delete_toast | priority_option | type_option |
+      | Portuguese | criado       | atualizado   | removido     | Alta            | Funcional   |
+      | English    | created      | updated      | removed      | High            | Functional  |
   ```
 
 ---
