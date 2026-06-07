@@ -1,6 +1,6 @@
 # RF15 - Stakeholder Register Tests
 
-This page documents the automated test scenarios implemented for **UC16 — Stakeholder Register**.
+This page documents the automated test scenarios implemented for **RF15 — Stakeholder Register**.
 
 These tests validate a complex 1:N list-based module.
 
@@ -220,6 +220,29 @@ Checks the "View Stakeholders" overview modal rendered incorrectly.
     And the user clicks on "StakeholderPage.btnNewStakeholder"
     When the user clicks on "StakeholderPage.btnViewRegistered"
     Then the system verifies that the text "Partes Interessadas" is visible
+    And the user closes the browser
+  ```
+
+---
+
+### 9. View Stakeholder Register as a Read-Only Stakeholder
+Verifies that users with restricted permission levels (like "testesec") see a disabled save button and read-only inputs when attempting to create a stakeholder.
+
+* **Scenario Code:** `@StakeholderScenery09`
+* **Gherkin Syntax:**
+  ```gherkin
+  Scenario: View Stakeholder Register as a read-only stakeholder
+    When the user logs out
+    And the user puts credentials for user "testesec" with password "testesec"
+    And the user clicks on "LoginPage.btnLogin"
+    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Stakeholder Register phase
+    And the user confirms the toolbox if present
+    And the user clicks on "StakeholderPage.btnNewStakeholder"
+    Then the system verifies that the element "StakeholderPage.btnSave" is disabled
+    And the system verifies that the element "StakeholderPage.txtNome" is disabled
     And the user closes the browser
   ```
 
