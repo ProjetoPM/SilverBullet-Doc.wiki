@@ -114,7 +114,7 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | ✅ RF15 — Stakeholder Register | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
 | ✅ RF16 — Project Management Plan | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
 | ✅ RF17 — Requirements Management Plan | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
-| RF18 — Requirements Documentation | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
+| ✅ RF18 — Requirements Documentation | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
 | RF19 — Activities | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
 | RF20 — Physical Resources | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
 | RF21 — Activity Costs | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
