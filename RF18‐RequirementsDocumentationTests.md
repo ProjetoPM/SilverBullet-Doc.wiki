@@ -114,7 +114,7 @@
       And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
       And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
       And the user navigates to the Requirements Documentation phase
-      And the user clicks on "RequirementsDocumentationPage.btnNewRequirement"
+      And the user clicks on "RequirementsDocumentationPage.btnViewFirstRequirement"
       Then the system verifies that the element "RequirementsDocumentationPage.btnSave" is disabled
       And the system verifies that the rich editor "RequirementsDocumentationPage.txtDescription" is read-only
       And the user closes the browser
