@@ -119,7 +119,7 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF20 — Physical Resources | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
 | RF21 — Activity Costs | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
 | RF22 — Physical Resource Costs | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
-| RF23 — Work Breakdown Structure (WBS) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
+| ✅ RF23 — Work Breakdown Structure (WBS) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
 | RF24 — Kanban — Manager | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
 | RF25 — Kanban — Developer | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
 | RF26 — Gantt Chart | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
