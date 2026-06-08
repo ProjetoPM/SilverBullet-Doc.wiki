@@ -1,6 +1,10 @@
 # RF03 - Project Management Tests
 
+<<<<<<< HEAD
+This page documents the automated test scenarios implemented for **RF02 — Workspace Management**.
+=======
 This page documents the automated test scenarios implemented for **RF03 — Project Management**.
+>>>>>>> df9840953e8fc93a7cf7265cda7e24b43b77f9dc
 
 These tests validate the lifecycle of projects, validation constraints, member invitations, and member removal.
 
@@ -34,7 +38,11 @@ Validates the standard project creation flow and uses self-cleaning commands to 
 ---
 
 
+<<<<<<< HEAD
+### 2. Fail to Create Workspace Without Required Fields
+=======
 ### 2. Fail to Create Project Without Required Fields
+>>>>>>> df9840953e8fc93a7cf7265cda7e24b43b77f9dc
 Ensures that empty names trigger the expected character-limit error message.
 
 * **Scenario Code:** `@ProjectScenery02`
@@ -169,7 +177,7 @@ Validates the removal of a member from a project.
 
 
 ## 🔗 Related Resources
-* [UC03 - Project Management](UC03)
+* [UC02 - Workspace Management](UC02)
 * [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](Home)
