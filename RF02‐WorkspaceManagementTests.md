@@ -140,7 +140,10 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 ### 4. Remove a Member from the Workspace
 Validates the removal of a member from a workspace.
 
-* **Scenario Code:** `@WorkspaceScenery04`
+> [!WARNING]
+> **Known Bug (`@KnownBug`):** The system currently does not implement member removal for workspaces. This test will fail until the feature is added.
+
+* **Scenario Code:** `@WorkspaceScenery04 @KnownBug`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Remove a member from the Workspace (<locale>)
