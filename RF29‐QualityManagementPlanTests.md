@@ -60,7 +60,7 @@ Validates that an existing Quality Management Plan can be updated.
 ---
 
 ### 1c. Reset Quality Management Plan
-Ensures that the reset functionality displays a confirmation modal and correctly clears unsaved changes.
+Ensures that the reset functionality correctly clears unsaved changes from the fields.
 
 * **Scenario Code:** `@QualityManagementPlanScenery01c`
 * **Gherkin Syntax:**
