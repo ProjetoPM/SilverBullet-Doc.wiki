@@ -118,7 +118,7 @@ Tests the capability to modify the primary Scope Statement data using the persis
 ---
 
 ### 2. Manage Delivery successfully
-Validates the process of adding a new delivery and its criteria to an existing project (ProjectForTests), and immediately deleting it to maintain test environment cleanliness. Marked as a known bug due to generic toast notifications.
+Validates the process of adding a new delivery and its criteria to an existing project (ProjectForTests), and immediately deleting it to maintain test environment cleanliness. Marked as a known bug due to generic toast notifications and a React state synchronization bug in the Criteria input field that ignores the last character typed.
 
 * **Scenario Code:** `@ScopeStatementScenery02`
 * **Gherkin Syntax:**
@@ -150,7 +150,7 @@ Validates the process of adding a new delivery and its criteria to an existing p
 ---
 
 ### 3. Edit Delivery successfully
-Tests the capability to modify an existing delivery's attributes using the first available delivery in the persistent test project. Marked as a known bug due to generic toast notifications.
+Tests the capability to modify an existing delivery's attributes using the first available delivery in the persistent test project. Marked as a known bug due to generic toast notifications and the aforementioned React state sync bug on inputs.
 
 * **Scenario Code:** `@ScopeStatementScenery03`
 * **Gherkin Syntax:**
