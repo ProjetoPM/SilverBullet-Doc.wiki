@@ -62,6 +62,58 @@ Verifies the complete cycle of saving the primary Scope Statement data (Product 
       | Portuguese | Declaração de escopo salva |
       | English    | Scope statement saved      |
 ```
+---
+
+### 1c. Edit Scope Management Plan (Flat Tab) successfully
+Tests the capability to modify the Scope Management Plan data (Flat Tab) using the persistent test project. Marked as a known bug due to generic toast notifications.
+
+* **Scenario Code:** `@ScopeStatementScenery01c`
+* **Gherkin Syntax:**
+```gherkin
+  @ScopeStatementScenery01c @KnownBug
+  Scenario Outline: Edit Scope Management Plan (Flat Tab) successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Scope Statement phase
+    And the user confirms the toolbox if present
+    And the user clicks on "ScopeStatementPage.btnFlatTab"
+    And the user types "Updated Process text..." on rich editor "ScopeStatementPage.txtDEPDefinitionProcess"
+    And the user clicks on "ScopeStatementPage.btnSaveFlat"
+    Then the system verifies that the text "<update_toast>" is visible
+    And the user closes the browser
+    # Known Bug: Toasts are standard generic ones instead of custom messages
+
+    Examples:
+      | locale     | update_toast               |
+      | Portuguese | Declaração de escopo salva |
+      | English    | Scope statement saved      |
+```
+
+---
+
+### 1d. Edit Scope Statement (Definition Tab) successfully
+Tests the capability to modify the primary Scope Statement data using the persistent test project. Marked as a known bug due to generic toast notifications.
+
+* **Scenario Code:** `@ScopeStatementScenery01d`
+* **Gherkin Syntax:**
+```gherkin
+  @ScopeStatementScenery01d @KnownBug
+  Scenario Outline: Edit Scope Statement successfully (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Scope Statement phase
+    And the user confirms the toolbox if present
+    And the user types "Updated product scope description." on rich editor "ScopeStatementPage.txtProductScopeDescription"
+    And the user clicks on "ScopeStatementPage.btnSave"
+    Then the system verifies that the text "<update_toast>" is visible
+    And the user closes the browser
+    # Known Bug: Toasts are standard generic ones instead of custom messages
+
+    Examples:
+      | locale     | update_toast               |
+      | Portuguese | Declaração de escopo salva |
+      | English    | Scope statement saved      |
+```
 
 ---
 
