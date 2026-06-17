@@ -123,10 +123,10 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF24 — Kanban — Manager | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
 | RF25 — Kanban — Developer | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
 | RF26 — Gantt Chart | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
-| RF27 — Scope Statement | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
+| ✅ RF27 — Scope Statement | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
 | RF28 — Cost Management Plan | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
-| RF29 — Quality Management Plan | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
-| RF30 — Resource Management Plan | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
+| ✅ RF29 — Quality Management Plan | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
+| ✅ RF30 — Resource Management Plan | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
 | RF31 — Communications | [RF31 - Communications Tests](RF31‐CommunicationsTests) |
 | RF32 — Risk Management Plan | [RF32 - Risk Management Plan Tests](RF32‐RiskManagementPlanTests) |
 | RF33 — Risk Register | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
