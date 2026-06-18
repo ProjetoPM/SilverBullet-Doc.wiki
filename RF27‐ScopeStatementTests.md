@@ -226,6 +226,103 @@ Ensures that a user with stakeholder permissions is restricted to a read-only vi
 
 ---
 
+### 6a. Submit Feedback for Delivery as a Professor successfully
+Validates that a user with the Professor profile can successfully give a star rating and leave feedback within the delivery modal.
+
+* **Scenario Code:** `@ScopeStatementScenery06a`
+* **Gherkin Syntax:**
+```gherkin
+  @ScopeStatementScenery06a
+  Scenario Outline: Submit Feedback for Delivery as a Professor successfully (<locale>)
+    When the user logs out
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user clicks on "LoginPage.btnLogin"
+    # Note: Using Testestakeholder as the Professor account
+    And the user switches the application language to "<locale>"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Scope Statement phase
+    And the user clicks on "ScopeStatementPage.btnDeliveriesTab"
+    And the user clicks on "ScopeStatementPage.btnViewFirstDelivery"
+    And the user clicks on "FeedbackComponent.btnFeedbackBookIcon"
+    And the user types timestamped text "Very descriptive delivery! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                  |
+      | Portuguese | Feedback atualizado com sucesso |
+      | English    | Feedback updated successfully   |
+```
+
+---
+
+### 6b. Submit Feedback for Flat Tab as a Professor successfully
+Validates that a user with the Professor profile can successfully give a star rating and leave feedback within the Flat Tab.
+
+* **Scenario Code:** `@ScopeStatementScenery06b`
+* **Gherkin Syntax:**
+```gherkin
+  @ScopeStatementScenery06b
+  Scenario Outline: Submit Feedback for Flat Tab as a Professor successfully (<locale>)
+    When the user logs out
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user clicks on "LoginPage.btnLogin"
+    # Note: Using Testestakeholder as the Professor account
+    And the user switches the application language to "<locale>"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Scope Statement phase
+    And the user clicks on "ScopeStatementPage.btnFlatTab"
+    And the user clicks on "FeedbackComponent.btnOpenFeedbackModal"
+    And the user types timestamped text "Very descriptive flat scope! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                  |
+      | Portuguese | Feedback atualizado com sucesso |
+      | English    | Feedback updated successfully   |
+```
+
+---
+
+### 6c. Submit Feedback for Definition Tab as a Professor successfully
+Validates that a user with the Professor profile can successfully give a star rating and leave feedback within the Definition Tab.
+
+* **Scenario Code:** `@ScopeStatementScenery06c`
+* **Gherkin Syntax:**
+```gherkin
+  @ScopeStatementScenery06c
+  Scenario Outline: Submit Feedback for Definition Tab as a Professor successfully (<locale>)
+    When the user logs out
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user clicks on "LoginPage.btnLogin"
+    # Note: Using Testestakeholder as the Professor account
+    And the user switches the application language to "<locale>"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user navigates to the Scope Statement phase
+    And the user clicks on "ScopeStatementPage.btnDefinitionTab"
+    And the user clicks on "FeedbackComponent.btnOpenFeedbackModal"
+    And the user types timestamped text "Very descriptive definition scope! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                  |
+      | Portuguese | Feedback atualizado com sucesso |
+      | English    | Feedback updated successfully   |
+```
+
+---
+
 ## 🔗 Related Resources
 * [UC27 - Scope Statement](UC27)
 * [Return to Functional Requirements](FunctionRequirements)
