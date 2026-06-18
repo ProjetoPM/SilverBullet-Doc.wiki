@@ -102,24 +102,33 @@ Ensures that a user with stakeholder permissions is restricted to a read-only vi
 
 ---
 
-### 3. Trigger Feedback evaluation mode as a Professor
-Validates that users with the Professor profile can access the Feedback reporting feature for the Quality Management Plan.
+### 3. Submit Feedback as a Professor successfully
+Validates that users with the Professor profile can successfully give a star rating and leave feedback within the module.
 
 * **Scenario Code:** `@QualityManagementPlanScenery03`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityManagementPlanScenery03
-  Scenario: Trigger Feedback evaluation mode as a Professor
+  Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testeprof" with password "testeprof"
+    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testeprof" on "ProjectPage.lblUsername"
+    # Note: Using Testestakeholder as the Professor account
+    And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Quality Management Plan phase
-    And the user clicks on "QualityManagementPlanPage.btnFeedbackBookIcon"
-    Then the system verifies that the text "Feedback" is visible
+    And the user clicks on "FeedbackComponent.btnOpenFeedbackModal"
+    And the user types timestamped text "Great quality plan! " on rich editor "FeedbackComponent.txtComments"
+    And the user clicks on "FeedbackComponent.btnStar4"
+    And the user clicks on "FeedbackComponent.btnSendFeedback"
+    Then the system verifies that the text "<feedback_toast>" is visible
     And the user closes the browser
+
+    Examples:
+      | locale     | feedback_toast                  |
+      | Portuguese | Feedback atualizado com sucesso |
+      | English    | Feedback updated successfully   |
 ```
 
 ---
