@@ -15,7 +15,7 @@ Verifies the complete cycle of saving the primary Quality Management Plan data i
     And the user creates a timestamped project "QualityTest"
     And the user opens the last created project
     When the user navigates to the Quality Management Plan phase
-    And the user confirms the toolbox if present
+    And the user selects tag option "Quality Review" on field "QualityManagementPlanPage.txtDeliverablesReview"
     And the user types "ISO 9001 Guidelines" on rich editor "QualityManagementPlanPage.txtQualityStandards"
     And the user types "Zero Defects" on rich editor "QualityManagementPlanPage.txtQualityObjectives"
     And the user types "Quality Manager" on rich editor "QualityManagementPlanPage.txtRolesResponsibilities"
@@ -45,7 +45,7 @@ Validates that an existing Quality Management Plan can be updated.
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Quality Management Plan phase
-    And the user confirms the toolbox if present
+    And the user selects tag option "Updated Quality Review" on field "QualityManagementPlanPage.txtDeliverablesReview"
     And the user types "Updated Quality Standards" on rich editor "QualityManagementPlanPage.txtQualityStandards"
     And the user clicks on "QualityManagementPlanPage.btnSave"
     Then the system verifies that the text "<update_toast>" is visible
@@ -67,14 +67,11 @@ Ensures that the reset functionality correctly clears unsaved changes from the f
 ```gherkin
   @QualityManagementPlanScenery01c
   Scenario: Reset Quality Management Plan
-    And the user creates a timestamped project "QualityResetTest"
-    And the user opens the last created project
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Quality Management Plan phase
-    And the user confirms the toolbox if present
     And the user types "Temporary Objectives" on rich editor "QualityManagementPlanPage.txtQualityObjectives"
     And the user clicks on "QualityManagementPlanPage.btnReset"
     Then the system verifies that the text "Temporary Objectives" is not visible
-    And the user deletes the last created project
     And the user closes the browser
 ```
 
