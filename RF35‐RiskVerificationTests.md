@@ -153,6 +153,30 @@ Validates that users with the Professor profile can successfully give a star rat
 
 ---
 
+### 6. Validate Distributed Weight limit (BR01)
+Verifies Business Rule 01, ensuring the system blocks the save action if the total distributed weight of all aspects exceeds 100%.
+
+* **Scenario Code:** `@RiskVerificationScenery06`
+* **Gherkin Syntax:**
+```gherkin
+  @RiskVerificationScenery06
+  Scenario Outline: Validate Distributed Weight limit (BR01) (<locale>)
+    Given the user switches the application language to "<locale>"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    When the user navigates to the Risk Verification phase
+    And the user clicks on "RiskVerificationPage.btnAddAspect"
+    And the user puts "40" on "RiskVerificationPage.txtSecondAspectWeight"
+    Then the system verifies that the text "<weight_error>" is visible
+    And the user closes the browser
+
+    Examples:
+      | locale     | weight_error                                                               |
+      | Portuguese | Você não pode modificar o peso. Peso máximo distribuído foi atingido.      |
+      | English    | You cannot modify the weight. Maximum distributed weight has been reached. |
+```
+
+---
+
 ## 🔗 Related Resources
 * [UC35 - Risk Verification](UC35)
 * [Return to Functional Requirements](FunctionRequirements)
