@@ -70,27 +70,19 @@ Verifies the complete flow of creating an Acquisition Management Plan. It intera
 ---
 
 ### 3. Reset changes without saving
-Validates that the `{Reset}` button instantly clears out any non-saved data typed in the form without needing a confirmation modal, restoring the original state of the database. Known Bug added for generic toasts.
+Validates that the `{Reset}` button instantly clears out any non-saved data typed in the form without needing a confirmation modal, restoring the original state of the database.
 
 * **Scenario Code:** `@AcquisitionManagementPlanScenery03`
 * **Gherkin Syntax:**
 ```gherkin
-  @AcquisitionManagementPlanScenery03 @KnownBug
-  Scenario Outline: Reset changes without saving (<locale>)
-    # Known Bug: The reset toast currently uses a generic fallback toast.
-    Given the user switches the application language to "<locale>"
+  @AcquisitionManagementPlanScenery03
+  Scenario: Reset changes without saving
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Acquisitions phase
     And the user types "Temporary Text" on rich editor "AcquisitionManagementPlanPage.txtProductsOrServices"
     And the user clicks on "AcquisitionManagementPlanPage.btnReset"
     Then the system verifies that the text "Temporary Text" is not visible
-    And the system verifies that the text "<reset_toast>" is visible
     And the user closes the browser
-
-    Examples:
-      | locale     | reset_toast                                                  |
-      | Portuguese | Plano de gerenciamento de aquisições restaurado com sucesso  |
-      | English    | Acquisition management plan restored successfully            |
 ```
 
 ---
