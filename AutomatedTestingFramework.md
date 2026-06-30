@@ -167,4 +167,4 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF68 — GitHub Integration | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
 | RF69 — Stakeholder Costs | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | RF70 — Feedback | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
-
+| ✅ RF71 — Procurement Closure | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
