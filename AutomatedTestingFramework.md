@@ -131,8 +131,8 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | ✅ RF32 — Risk Management Plan | [RF32 - Risk Management Plan Tests](RF32‐RiskManagementPlanTests) |
 | ✅ RF33 — Risk Register | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
 | ✅ RF34 — Risk Responses | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
-| RF35 — Risk Verification | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
-| RF36 — Procurement Management Plan | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
+| ✅ RF35 — Risk Verification | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
+| ✅ RF36 — Procurement Management Plan | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
 | RF37 — Procurement Assumptions | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
 | RF38 — Procurement Specifications | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
 | RF39 — Stakeholder Engagement | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
