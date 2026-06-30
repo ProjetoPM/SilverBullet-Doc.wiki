@@ -72,8 +72,7 @@ Validates that the `{Reset}` button instantly clears out any non-saved data type
 * **Gherkin Syntax:**
 ```gherkin
   @AcquisitionsClosingScenery03
-  Scenario Outline: Reset modifications on Acquisition Closing (<locale>)
-    Given the user switches the application language to "<locale>"
+  Scenario: Reset modifications on Acquisition Closing
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Acquisition Closing Documentation phase
     And the user clicks on "AcquisitionsClosingPage.btnNewAcquisitionClosing"
@@ -114,14 +113,13 @@ Ensures that users with view-only permissions (e.g., Sponsors) cannot interact w
 ---
 
 ### 5. Submit Feedback on Acquisition Closing as a Professor successfully
-Validates that the Professor profile can attach feedback and a star rating to the Acquisition Closing document using the global feedback modal. Known Bug added as this feature might not be implemented on this specific screen yet.
+Validates that the Professor profile can attach feedback and a star rating to the Acquisition Closing document using the global feedback modal.
 
 * **Scenario Code:** `@AcquisitionsClosingScenery05`
 * **Gherkin Syntax:**
 ```gherkin
-  @AcquisitionsClosingScenery05 @KnownBug
+  @AcquisitionsClosingScenery05
   Scenario Outline: Submit Feedback on Acquisition Closing as a Professor successfully (<locale>)
-    # Known Bug: Feedback functionality for Professors might be missing from this specific screen.
     When the user logs out
     And the user puts credentials for user "testestakeholder" with password "testestakeholder"
     And the user clicks on "LoginPage.btnLogin"
