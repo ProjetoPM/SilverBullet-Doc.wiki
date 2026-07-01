@@ -149,10 +149,10 @@ Scenario: Attempt to send feedback without input fails
 ---
 
 ## 🔗 Related Resources
-* [UC37 - Procurement Assumptions](UC37)
-* [Return to Functional Requirements](FunctionRequirements)
+* [Maintain Procurement Assumptions and Constraints](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC37#uc37---maintain-procurement-assumptions-and-constraints)
+* [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
-* [Home](Home)
+* [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
 
 
 
