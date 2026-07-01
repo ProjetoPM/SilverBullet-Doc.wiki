@@ -148,6 +148,34 @@ Scenario: Attempt to send feedback without input fails
 ```
 ---
 
+### 6. Keep modal open after saving assumption (BR02)
+Validates that when the "Keep modal open" checkbox is checked, the modal remains open after saving, allowing continuous data entry as specified in BR02.
+
+* **Scenario Code:** `@ProcurementAssumptionsScenery06`
+* **Gherkin Syntax:**
+```gherkin
+Scenario Outline: Keep modal open after saving assumption (<locale>)
+  Given the user switches the application language to "<locale>"
+  And the user clicks on "ProcurementAssumptions.btnProjectForTests"
+  And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
+  And the user clicks on "ProcurementAssumptions.btnAcquisitionPremises"
+  And the user clicks on "ProcurementAssumptions.btnAddAssumptions"
+  And the user clicks on "ProcurementAssumptions.btnKeepModalOpen"
+  And the user puts "<description>" on "ProcurementAssumptions.txtDescription"
+  And the user clicks on "ProcurementAssumptions.btnSave"
+  Then the system verifies that the text "<modal_title>" is visible
+  And the user closes the browser
+
+  Examples:
+    | locale     | search_term  | description | modal_title    |
+    | Portuguese | aquisição    | Teste BR02  | Nova Premissa  |
+    | English    | acquisition  | Test BR02   | New Assumption |
+```
+---
+
+
+
+
 ## 🔗 Related Resources
 * [Maintain Procurement Assumptions and Constraints](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC37#uc37---maintain-procurement-assumptions-and-constraints)
 * [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
