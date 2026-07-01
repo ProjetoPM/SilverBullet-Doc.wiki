@@ -148,6 +148,12 @@ Scenario: Attempt to send feedback without input fails
 ```
 ---
 
+## 🔗 Related Resources
+* [UC37 - Procurement Assumptions](UC37)
+* [Return to Functional Requirements](FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](Home)
+
 
 
 
