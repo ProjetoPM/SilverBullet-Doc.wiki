@@ -117,7 +117,6 @@ Validates that the Professor profile can attach feedback and a star rating to th
 ```gherkin
   @AcquisitionManagementPlanScenery05 @KnownBug
   Scenario Outline: Submit Feedback on Acquisition Management Plan as a Professor successfully (<locale>)
-    # Known Bug: Feedback functionality for Professors might be missing from this specific screen.
     When the user logs out
     And the user puts credentials for user "testestakeholder" with password "testestakeholder"
     And the user clicks on "LoginPage.btnLogin"
