@@ -131,7 +131,14 @@ Scenario: View as a read-only Sponsor (Add and Delete buttons disabled)
   And the user clicks on "ProcurementAssumptions.btnProjectForTestsSponsor"
   And the user puts "aquisição" on "ProcurementAssumptions.txtAcquisition"
   And the user clicks on "ProcurementAssumptions.btnAcquisitionPremises"
+  Then the system verifies that the element "ProcurementAssumptions.btnAddAssumptions" is disabled
+  And the system verifies that the element "ProcurementAssumptions.btnDelete" is disabled
   And the user closes the browser
+
+  # Known Bug 1: btnAddAssumptions should be disabled for Sponsors per UC37 (item 3.4)
+  # but remains visually clickable with no functional effect.
+  # Known Bug 2: btnDelete disappears entirely from DOM instead of being disabled.
+  # The assertion for btnDelete will fail because the element is not found.
 ```
 ---
 
