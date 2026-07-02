@@ -157,3 +157,12 @@ Scenario Outline: Submit Feedback on Acquisition Specification as a Professor (<
 ---
 
 
+## 🔗 Related Resources
+* [Procurement Statement](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC38)
+* [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
+* [Testing Framework Overview](AutomatedTestingFramework)
+* [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
+
+
+
+
