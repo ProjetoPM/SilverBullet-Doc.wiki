@@ -115,7 +115,7 @@ Validates that the Professor profile can attach feedback and a star rating to th
 * **Scenario Code:** `@AcquisitionManagementPlanScenery05`
 * **Gherkin Syntax:**
 ```gherkin
-  @AcquisitionManagementPlanScenery05 @KnownBug
+  @AcquisitionManagementPlanScenery05 
   Scenario Outline: Submit Feedback on Acquisition Management Plan as a Professor successfully (<locale>)
     When the user logs out
     And the user puts credentials for user "testestakeholder" with password "testestakeholder"
