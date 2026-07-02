@@ -1,8 +1,8 @@
 # RF37 - ProcurementAssumptions
 
-Validates the automation of the Acquisition Premises (Assumptions and Constraints), verifying creation, editing, deletion, read-only permissions, and professor feedback functionalities.
+Validates the automation of the Acquisition Premises (Assumptions and Constraints), verifying creation, editing, deletion, read-only permissions, and feedback validation functionalities.
 
-##  📋 Scenarios and Gherkin Specifications
+## 📋 Scenarios and Gherkin Specifications
 
 ### 1. Create a new procurement assumption successfully
 Verifies the complete flow of creating a new assumption in the Premises tab. Known Bug added as the save toast displays a raw i18n key instead of the translated success message in both languages.
@@ -12,8 +12,6 @@ Verifies the complete flow of creating a new assumption in the Premises tab. Kno
 ```gherkin
 @ProcurementAssumptionsScenery01 @KnownBug
 Scenario Outline: Create a new procurement assumption successfully (<locale>)
-  # Known Bug: Toast displays raw i18n key 'acquisition_assumption_log.created'
-  # in both Portuguese and English — translation was never implemented for this message
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProcurementAssumptions.btnProjectForTests"
   And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
@@ -24,10 +22,11 @@ Scenario Outline: Create a new procurement assumption successfully (<locale>)
   Then the system verifies that the text "<save_toast>" is visible
   And the user closes the browser
 
+  # Known Bug: Toast displays raw i18n key instead of translated message
   Examples:
     | locale     | search_term  | description | save_toast                          |
-    | Portuguese | aquisição    | Teste       | acquisition_assumption_log.created  |
-    | English    | acquisition  | Test        | acquisition_assumption_log.created  |
+    | Portuguese | aquisição    | Teste       | Premissa criada com sucesso         |
+    | English    | acquisition  | Test        | Assumption created successfully     |
 ```
 ---
 
@@ -39,8 +38,6 @@ Validates the editing flow of an existing assumption. Known Bug added as the upd
 ```gherkin
 @ProcurementAssumptionsScenery02 @KnownBug
 Scenario Outline: Edit a procurement assumption successfully (<locale>)
-  # Known Bug: Toast displays raw i18n key 'acquisition_assumption_log.updated'
-  # in both Portuguese and English — translation was never implemented for this message
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProcurementAssumptions.btnProjectForTests"
   And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
@@ -52,23 +49,22 @@ Scenario Outline: Edit a procurement assumption successfully (<locale>)
   Then the system verifies that the text "<save_toast>" is visible
   And the user closes the browser
 
+  # Known Bug: Toast displays raw i18n key instead of translated message
   Examples:
     | locale     | search_term  | description     | save_toast                          |
-    | Portuguese | aquisição    | Teste Editado    | acquisition_assumption_log.updated  |
-    | English    | acquisition  | Test Edited      | acquisition_assumption_log.updated  |
+    | Portuguese | aquisição    | Teste Editado    | Premissa atualizada com sucesso     |
+    | English    | acquisition  | Test Edited      | Assumption updated successfully     |
 ```
 ---
 
 ### 3. Delete a procurement assumption successfully
-Validates the deletion flow of an existing assumption. Known Bug added as the delete toast also displays a raw i18n key.
+Validates the deletion flow of an existing assumption. Known Bug added as the delete toast also displays a raw i18n key instead of the translated message.
 
 * **Scenario Code:** `@ProcurementAssumptionsScenery03`
 * **Gherkin Syntax:**
 ```gherkin
 @ProcurementAssumptionsScenery03 @KnownBug
 Scenario Outline: Delete a procurement assumption successfully (<locale>)
-  # Known Bug: Toast displays raw i18n key 'acquisition_assumption_log.deleted'
-  # in both Portuguese and English — translation was never implemented for this message
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProcurementAssumptions.btnProjectForTests"
   And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
@@ -78,26 +74,48 @@ Scenario Outline: Delete a procurement assumption successfully (<locale>)
   Then the system verifies that the text "<delete_toast>" is visible
   And the user closes the browser
 
+  # Known Bug: Toast displays raw i18n key instead of translated message
   Examples:
     | locale     | search_term  | delete_toast                        |
-    | Portuguese | aquisição    | Acquisition assumption log.deleted  |
-    | English    | acquisition  | Acquisition assumption log.deleted  |
+    | Portuguese | aquisição    | Premissa excluída com sucesso       |
+    | English    | acquisition  | Assumption deleted successfully     |
 ```
 ---
 
-### 4. View as a read-only Sponsor (Add and Delete buttons disabled)
-Ensures that users with Sponsor permissions cannot add or delete assumptions. Known Bug added as the {Add Assumption} button remains visually clickable despite having no functional effect, and the {Delete} button disappears entirely instead of being disabled as specified in the documentation.
+### 4. Keep modal open after saving assumption (BR02)
+Validates that when the "Keep modal open" checkbox is checked, the modal remains open after saving, allowing continuous data entry as specified in BR02.
 
 * **Scenario Code:** `@ProcurementAssumptionsScenery04`
 * **Gherkin Syntax:**
 ```gherkin
-@ProcurementAssumptionsScenery04 @KnownBug
+@ProcurementAssumptionsScenery04
+Scenario Outline: Keep modal open after saving assumption (<locale>)
+  Given the user switches the application language to "<locale>"
+  And the user clicks on "ProcurementAssumptions.btnProjectForTests"
+  And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
+  And the user clicks on "ProcurementAssumptions.btnAcquisitionPremises"
+  And the user clicks on "ProcurementAssumptions.btnAddAssumptions"
+  And the user clicks on "ProcurementAssumptions.btnKeepModalOpen"
+  And the user puts "<description>" on "ProcurementAssumptions.txtDescription"
+  And the user clicks on "ProcurementAssumptions.btnSave"
+  Then the system verifies that the text "<modal_title>" is visible
+  And the user closes the browser
+
+  Examples:
+    | locale     | search_term  | description | modal_title    |
+    | Portuguese | aquisição    | Teste BR02  | Nova Premissa  |
+    | English    | acquisition  | Test BR02   | New Assumption |
+```
+---
+
+### 5. View as a read-only Sponsor (Add and Delete buttons disabled)
+Ensures that users with Sponsor permissions have a read-only view of the acquisition premises, with the Add and Delete controls disabled. Marked as Known Bug.
+
+* **Scenario Code:** `@ProcurementAssumptionsScenery05`
+* **Gherkin Syntax:**
+```gherkin
+@ProcurementAssumptionsScenery05 @KnownBug
 Scenario: View as a read-only Sponsor (Add and Delete buttons disabled)
-  # Known Bug 1: The {Add Assumption} button should be disabled for Sponsors per UC37 (item 3.4),
-  # but it remains visually clickable in the UI, even though clicking it has no functional effect.
-  # Known Bug 2: The {Delete} button disappears entirely from the DOM instead of
-  # being disabled as specified. No automated assertion is possible without a
-  # 'is not present' method in AssertionSteps — manual verification required.
   Given the user switches the application language to "Portuguese"
   And the user clicks on "ProcurementAssumptions.btnProjectForTests"
   And the user puts "aquisição" on "ProcurementAssumptions.txtAcquisition"
@@ -117,13 +135,13 @@ Scenario: View as a read-only Sponsor (Add and Delete buttons disabled)
 ```
 ---
 
-### 5. Attempt to send feedback without input fails
-Validates that the Professor profile cannot send feedback without filling the required comments field. The system must display a validation error message.
+### 6. Attempt to send feedback without input fails
+Validates that the Stakeholder profile cannot send feedback without filling the required review field. The system must display a validation error message.
 
-* **Scenario Code:** `@ProcurementAssumptionsScenery05`
+* **Scenario Code:** `@ProcurementAssumptionsScenery06`
 * **Gherkin Syntax:**
 ```gherkin
-@ProcurementAssumptionsScenery05
+@ProcurementAssumptionsScenery06
 Scenario: Attempt to send feedback without input fails
   Given the user switches the application language to "Portuguese"
   And the user clicks on "ProcurementAssumptions.btnProjectForTests"
@@ -147,32 +165,6 @@ Scenario: Attempt to send feedback without input fails
   And the user closes the browser
 ```
 ---
-
-### 6. Keep modal open after saving assumption (BR02)
-Validates that when the "Keep modal open" checkbox is checked, the modal remains open after saving, allowing continuous data entry as specified in BR02.
-
-* **Scenario Code:** `@ProcurementAssumptionsScenery06`
-* **Gherkin Syntax:**
-```gherkin
-Scenario Outline: Keep modal open after saving assumption (<locale>)
-  Given the user switches the application language to "<locale>"
-  And the user clicks on "ProcurementAssumptions.btnProjectForTests"
-  And the user puts "<search_term>" on "ProcurementAssumptions.txtAcquisition"
-  And the user clicks on "ProcurementAssumptions.btnAcquisitionPremises"
-  And the user clicks on "ProcurementAssumptions.btnAddAssumptions"
-  And the user clicks on "ProcurementAssumptions.btnKeepModalOpen"
-  And the user puts "<description>" on "ProcurementAssumptions.txtDescription"
-  And the user clicks on "ProcurementAssumptions.btnSave"
-  Then the system verifies that the text "<modal_title>" is visible
-  And the user closes the browser
-
-  Examples:
-    | locale     | search_term  | description | modal_title    |
-    | Portuguese | aquisição    | Teste BR02  | Nova Premissa  |
-    | English    | acquisition  | Test BR02   | New Assumption |
-```
----
-
 
 
 
