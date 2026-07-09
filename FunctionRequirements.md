@@ -2,7 +2,7 @@
 
 **SilverBullet · Functional Requirements**
 
-This page presents the complete list of **69 user stories** for SilverBullet, including role, priority, implementation status, complexity, and description.
+This page presents the complete list of **71 user stories** for SilverBullet, including role, priority, implementation status, complexity, and description.
 
 ## Legend
 
