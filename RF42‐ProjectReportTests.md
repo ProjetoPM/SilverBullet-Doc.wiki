@@ -201,6 +201,37 @@ Scenario Outline: Reset clears unsaved data (<locale>)
 ```
 ---
 
+### 8. View as a read-only Professor (Create, Edit and Delete should be disabled)
+
+* **Scenario Code:** `@ProjectReportScenery06`
+* **Gherkin Syntax:**
+```gherkin
+@ProjectReportScenery08 @KnownBug
+  Scenario: View as a read-only Professor (Create, Edit and Delete should be disabled)
+    Given the user switches the application language to "Portuguese"
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user puts "relatório" on "ProjectReport.txtReport"
+    And the user clicks on "ProjectReport.btnProjectReport"
+    And the user logs out
+    And the user logs in as "testestakeholder" with password "testestakeholder"
+    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+    And the user waits for 2 seconds
+    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+    And the user puts "relatório" on "ProjectReport.txtReport"
+    And the user clicks on "ProjectReport.btnProjectReport"
+    Then the system verifies that the element "ProjectReport.btnCreateReport" is disabled
+    And the system verifies that the element "ProjectReport.btnDeleteFirstReport" is disabled
+    And the user clicks on "ProjectReport.btnEditFirstReport"
+    Then the system verifies that the element "ProjectReport.btnSave" is disabled
+    And the user closes the browser
+
+    # Known Bug 1: btnCreateReport is not disabled for Professor per UC42 (item 3.4)
+    # Known Bug 2: btnDeleteFirstReport is not disabled for Professor per UC42 (item 3.4)
+    # Known Bug 3: btnSave is not disabled for Professor per UC42 (item 3.4)
+```
+---
+
+
 ## 🔗 Related Resources
 * [Project Report](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC42)
 * [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
