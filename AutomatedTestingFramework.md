@@ -168,3 +168,4 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF69 — Stakeholder Costs | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | RF70 — Feedback | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 | ✅ RF71 — Procurement Closure | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
+| RF72 - Relatório Final | [RF72 - Final Report](RF72-FinalReportTests) |
