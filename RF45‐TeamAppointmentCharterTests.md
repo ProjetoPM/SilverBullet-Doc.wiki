@@ -4,7 +4,7 @@ This document outlines the automated tests for the Team Appointment Charter func
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 01. Create Team Appointment Charter successfully (\<locale\>)
+### 01. Create Team Appointment Charter successfully
 Verifies that a Project Manager can successfully create a new Team Appointment Charter by filling in all mandatory fields. As this is a single document per project, it utilizes a timestamped project for testing to ensure a clean state.
 
 * **Scenario Code:** `@TeamAppointmentCharterScenery01`
@@ -36,7 +36,7 @@ Verifies that a Project Manager can successfully create a new Team Appointment C
 
 ---
 
-### 02. Verify Mandatory Fields (\<locale\>)
+### 02. Verify Mandatory Fields
 Validates that the system displays mandatory field alerts when the user tries to save an empty Team Appointment Charter.
 
 * **Scenario Code:** `@TeamAppointmentCharterScenery02`
@@ -82,7 +82,7 @@ Ensures that clicking the "Reset" button clears all fields in the form and disca
 
 ---
 
-### 04. Edit Team Appointment Charter successfully (\<locale\>)
+### 04. Edit Team Appointment Charter successfully
 Checks if a Project Manager can modify an existing Team Appointment Charter on the persistent `ProjectForTests`.
 
 * **Scenario Code:** `@TeamAppointmentCharterScenery04`
@@ -129,7 +129,7 @@ Verifies that users with only viewing permissions (like Stakeholders) can see th
 
 ---
 
-### 06. Verify Evaluation and Feedbacks by Professor (\<locale\>)
+### 06. Verify Evaluation and Feedbacks by Professor
 Validates that a user with the Professor role can access the Team Appointment Charter in read-only mode and submit evaluation feedback successfully.
 
 * **Scenario Code:** `@TeamAppointmentCharterScenery06`
