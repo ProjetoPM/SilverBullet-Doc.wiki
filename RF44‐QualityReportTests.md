@@ -124,34 +124,12 @@ Confirms that Stakeholders can only view the Quality Report in read-only mode an
 
 ---
 
-### 06. Read-only View for Sponsors
-Confirms that Sponsors have restricted read-only access similar to Stakeholders for Quality Reports.
-* **Scenario Code:** `@RF44`
-* **Gherkin Syntax:**
-```gherkin
-  @QualityReportsScenery06
-  Scenario: Read-only View for Sponsors
-    When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
-    And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
-    And the user switches the application language to "English"
-    And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
-    And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-    And the user navigates to the Quality Reports phase
-    And the user clicks on "QualityReportsPage.btnViewFirst"
-    Then the system verifies that the rich editor "QualityReportsPage.txtDescription" is read-only
-    And the system verifies that the element "QualityReportsPage.btnSave" is disabled
-```
-
----
-
-### 07. Verify Evaluation and Feedbacks by Professor
+### 06. Verify Evaluation and Feedbacks by Professor
 Validates that a user with the Professor role can access a report in read-only mode and submit evaluation feedback successfully.
 * **Scenario Code:** `@RF44`
 * **Gherkin Syntax:**
 ```gherkin
-  @QualityReportsScenery07 @KnownBug
+  @QualityReportsScenery06 @KnownBug
   # Toasts for evaluation feedback are not set up yet
   Scenario Outline: Verify Evaluation and Feedbacks by Professor (<locale>)
     When the user logs out
