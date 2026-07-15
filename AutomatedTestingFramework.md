@@ -10,20 +10,26 @@ This page describes the automated end-to-end (E2E) testing suite implemented for
 This dashboard provides a real-time visual overview of the E2E test coverage across all project phases and functional requirements (RFs).
 
 ### 📈 General Progress
-| 📋 Total Requirements | ✅ E2E Automated | 🚧 Feature In Dev / Test Blocked | ⏳ E2E Pending | 📊 Coverage Rate |
-| :---: | :---: | :---: | :---: | :---: |
-| **72 RFs** | **32 RFs** | **6 RFs** | **34 RFs** | **44.4%** |
+| 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **72 RFs** | **32 RFs** | **10 RFs** | **12 RFs** | **18 RFs** | **44.4%** |
+
+* **E2E Automated**: Features implemented and E2E tests automated.
+* **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
+* **Blocked (In Dev)**: Features currently in development or refactoring (testing blocked).
+* **Blocked (Pending Impl)**: Features not yet implemented in the app (testing blocked).
 
 ```mermaid
 pie title E2E Test Automation Progress
     "Automated & Documented" : 32
-    "Feature In Dev / Test Blocked" : 6
-    "Pending Automation" : 34
+    "E2E Ready / Pending" : 10
+    "Blocked (In Dev / Refactoring)" : 12
+    "Blocked (Pending Impl)" : 18
 ```
 
 ### 🗺️ Project Phase Coverage Roadmap
 
-Below is the status of E2E test coverage mapped as a pipeline across the standard project phases:
+Below is the status of E2E test coverage mapped as a pipeline across the standard project phases. **Click on any phase block to jump to its detailed requirements list:**
 
 ```mermaid
 flowchart LR
@@ -40,6 +46,14 @@ flowchart LR
     P6["Geral / Plataforma<br>(0% - 0/5 RFs)<br>⏳ Pendente"]:::pending
 
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
+
+    %% Click interactions (Anchors)
+    click P1 href "#phase-1-iniciação-initiation-phase" "Ir para Iniciação"
+    click P2 href "#phase-2-planejamento-planning-phase" "Ir para Planejamento"
+    click P3 href "#phase-3-execução-execution-phase" "Ir para Execução"
+    click P4 href "#phase-4-monitoramento-e-controle-monitoring-and-controlling" "Ir para Monitoramento"
+    click P5 href "#phase-5-encerramento-closing-phase" "Ir para Encerramento"
+    click P6 href "#phase-6-geral-and-plataforma-platform" "Ir para Geral"
 ```
 
 ---
@@ -135,7 +149,8 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 The test cases are grouped below according to their respective project phases.
 
-### 1. Iniciação (Initiation Phase) — 8/8 Automated
+### Phase 1: Iniciação (Initiation Phase)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
 | **RF01** | Authentication | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF01 - Authentication Tests](RF01‐AuthenticationTests) |
@@ -147,19 +162,20 @@ The test cases are grouped below according to their respective project phases.
 | **RF14** | Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
 | **RF15** | Stakeholder Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
 
-### 2. Planejamento (Planning Phase) — 12/20 Automated
+### Phase 2: Planejamento (Planning Phase)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
 | **RF16** | Project Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
 | **RF17** | Requirements Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
 | **RF18** | Requirements Documentation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
-| **RF19** | Activities | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
-| **RF20** | Physical Resources | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
-| **RF21** | Activity Costs | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
-| **RF22** | Physical Resource Costs | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
+| **RF19** | Activities | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
+| **RF20** | Physical Resources | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
+| **RF21** | Activity Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
+| **RF22** | Physical Resource Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
 | **RF23** | Work Breakdown Structure (WBS) | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
 | **RF27** | Scope Statement | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
-| **RF28** | Cost Management Plan | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
+| **RF28** | Cost Management Plan | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
 | **RF29** | Quality Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
 | **RF30** | Resource Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
 | **RF31** | Communications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF31 - Communications Tests](RF31‐CommunicationsTests) |
@@ -167,66 +183,70 @@ The test cases are grouped below according to their respective project phases.
 | **RF36** | Procurement Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
 | **RF37** | Procurement Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
 | **RF38** | Procurement Specifications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
-| **RF39** | Stakeholder Engagement | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
-| **RF54** | Project Schedule Network Diagram | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
-| **RF63** | Plan Acquisition | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
+| **RF39** | Stakeholder Engagement | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
+| **RF54** | Project Schedule Network Diagram | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
+| **RF63** | Plan Acquisition | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
 
-### 3. Execução (Execution Phase) — 4/13 Automated
+### Phase 3: Execução (Execution Phase)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
-| **RF24** | Kanban — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
-| **RF25** | Kanban — Developer | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
-| **RF26** | Gantt Chart | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
+| **RF24** | Kanban — Manager | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
+| **RF25** | Kanban — Developer | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
+| **RF26** | Gantt Chart | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
 | **RF33** | Risk Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
 | **RF34** | Risk Responses | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
 | **RF40** | Issue Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
 | **RF45** | Team Appointment Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
-| **RF46** | Change Log | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
-| **RF48** | Stakeholder Remuneration | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
-| **RF49** | Stakeholder Groups | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
-| **RF50** | Team Evaluation | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
-| **RF67** | Import Activity Data | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
-| **RF68** | GitHub Integration | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
+| **RF46** | Change Log | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
+| **RF48** | Stakeholder Remuneration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
+| **RF49** | Stakeholder Groups | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
+| **RF50** | Team Evaluation | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
+| **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
+| **RF68** | GitHub Integration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
 
-### 4. Monitoramento e Controle (Monitoring & Controlling Phase) — 5/22 Automated
+### Phase 4: Monitoramento e Controle (Monitoring and Controlling)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
-| **RF04** | Access Documents | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
-| **RF05** | Submit Report | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
-| **RF06** | Evaluate Student | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
-| **RF07** | View History | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
-| **RF08** | Synchronous Editing | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
-| **RF09** | Field Selection — ToolBox | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
-| **RF10** | Field Description | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
+| **RF04** | Access Documents | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
+| **RF05** | Submit Report | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
+| **RF06** | Evaluate Student | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
+| **RF07** | View History | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
+| **RF08** | Synchronous Editing | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
+| **RF09** | Field Selection — ToolBox | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
+| **RF10** | Field Description | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
 | **RF35** | Risk Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
 | **RF41** | Work Performance Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
 | **RF42** | Project Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
 | **RF43** | Quality Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
 | **RF44** | Quality Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
-| **RF51** | Human Resource Breakdown Structure | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
-| **RF52** | Physical Resource Breakdown Structure | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
-| **RF53** | Cost Dashboard | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
-| **RF57** | Change History — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
-| **RF58** | Change History — Professor | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF58 - Change History — Professor Tests](RF58‐ChangeHistoryProfessorTests) |
-| **RF59** | Feedback Center — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
-| **RF60** | Feedback Center — Professor | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF60 - Feedback Center — Professor Tests](RF60‐FeedbackCenterProfessorTests) |
-| **RF65** | Project General Dashboard | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF65 - Project General Dashboard Tests](RF65‐ProjectGeneralDashboardTests) |
-| **RF69** | Stakeholder Costs | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
-| **RF70** | Feedback | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
+| **RF51** | Human Resource Breakdown Structure | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
+| **RF52** | Physical Resource Breakdown Structure | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
+| **RF53** | Cost Dashboard | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
+| **RF57** | Change History — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
+| **RF58** | Change History — Professor | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF58 - Change History — Professor Tests](RF58‐ChangeHistoryProfessorTests) |
+| **RF59** | Feedback Center — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
+| **RF60** | Feedback Center — Professor | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF60 - Feedback Center — Professor Tests](RF60‐FeedbackCenterProfessorTests) |
+| **RF65** | Project General Dashboard | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF65 - Project General Dashboard Tests](RF65‐ProjectGeneralDashboardTests) |
+| **RF69** | Stakeholder Costs | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
+| **RF70** | Feedback | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 
-### 5. Encerramento (Closing Phase) — 3/4 Automated
+### Phase 5: Encerramento (Closing Phase)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
 | **RF47** | Project Closure Term | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF47 - Project Closure Term Tests](RF47‐ProjectClosureTermTests) |
-| **RF55** | Delivery Acceptance Term | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF55 - Delivery Acceptance Term Tests](RF55‐DeliveryAcceptanceTermTests) |
+| **RF55** | Delivery Acceptance Term | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF55 - Delivery Acceptance Term Tests](RF55‐DeliveryAcceptanceTermTests) |
 | **RF71** | Procurement Closure | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
 | **RF72** | Final Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF72 - Final Report](RF72-FinalReportTests) |
 
-### 6. Geral / Plataforma (Platform Phase) — 0/5 Automated
+### Phase 6: Geral and Plataforma (Platform)
+
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
-| **RF56** | User Guide | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF56 - User Guide Tests](RF56‐UserGuideTests) |
-| **RF61** | Document Permission Editing | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF61 - Document Permission Editing Tests](RF61‐DocumentPermissionEditingTests) |
-| **RF62** | Landing Page | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF62 - Landing Page Tests](RF62‐LandingPageTests) |
-| **RF64** | Free Trial | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
-| **RF66** | Export Information | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
+| **RF56** | User Guide | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF56 - User Guide Tests](RF56‐UserGuideTests) |
+| **RF61** | Document Permission Editing | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF61 - Document Permission Editing Tests](RF61‐DocumentPermissionEditingTests) |
+| **RF62** | Landing Page | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF62 - Landing Page Tests](RF62‐LandingPageTests) |
+| **RF64** | Free Trial | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
+| **RF66** | Export Information | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
