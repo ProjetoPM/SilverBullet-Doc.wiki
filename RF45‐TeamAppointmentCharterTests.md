@@ -107,14 +107,14 @@ Checks if a Project Manager can modify an existing Team Appointment Charter on t
 
 ---
 
-### 05. Read-only View for Sponsors
-Verifies that users with only viewing permissions (like Sponsors) can see the document but cannot edit the fields or see the persistence buttons.
+### 05. Read-only View for Stakeholders
+Verifies that users with only viewing permissions (like Stakeholders) can see the document but cannot edit the fields or see the persistence buttons.
 
 * **Scenario Code:** `Without Tag`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery05
-  Scenario: Read-only View for Sponsors
+  Scenario: Read-only View for Stakeholders
     When the user logs out
     And the user puts credentials for user "testesec" with password "testesec"
     And the user clicks on "LoginPage.btnLogin"
