@@ -20,7 +20,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 * **Blocked (Pending Implementation)**: Features not yet implemented in the app (testing blocked).
 
 ```mermaid
-pie
+pie title E2E Test Automation Progress
     "Automated & Documented" : 32
     "E2E Ready / Pending" : 10
     "Blocked (In Dev / Refactoring)" : 12
@@ -47,13 +47,13 @@ flowchart LR
 
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 
-    %% Click interactions (Anchors)
-    click P1 href "#phase-1-iniciação-initiation-phase" "Ir para Iniciação"
-    click P2 href "#phase-2-planejamento-planning-phase" "Ir para Planejamento"
-    click P3 href "#phase-3-execução-execution-phase" "Ir para Execução"
-    click P4 href "#phase-4-monitoramento-e-controle-monitoring-and-controlling" "Ir para Monitoramento"
-    click P5 href "#phase-5-encerramento-closing-phase" "Ir para Encerramento"
-    click P6 href "#phase-6-geral-and-plataforma-platform" "Ir para Geral"
+    %% Click interactions (Anchors breaking out of GitHub iframe)
+    click P1 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-1-iniciação-initiation-phase" "Ir para Iniciação" _parent
+    click P2 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-2-planejamento-planning-phase" "Ir para Planejamento" _parent
+    click P3 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-3-execução-execution-phase" "Ir para Execução" _parent
+    click P4 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-4-monitoramento-e-controle-monitoring-and-controlling" "Ir para Monitoramento" _parent
+    click P5 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-5-encerramento-closing-phase" "Ir para Encerramento" _parent
+    click P6 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-6-geral-and-plataforma-platform" "Ir para Geral" _parent
 ```
 
 ---
