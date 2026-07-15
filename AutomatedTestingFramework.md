@@ -66,6 +66,7 @@ gantt
     title E2E Test Coverage Timeline & Backlog
     dateFormat  YYYY-MM-DD
     axisFormat  %b %Y
+    todayMarker off
 
     section Initiation
     Automated (8 RFs) :active, 2026-01-01, 2026-01-31
