@@ -6,7 +6,7 @@ This document outlines the behavior-driven development (BDD) test scenarios for 
 
 ### 01. Create Quality Report successfully
 Verifies the happy path for creating a new Quality Report, filling all mandatory fields, verifying the success toast, and then cleaning up the created data.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery01`
 * **Gherkin Syntax:**
 ```gherkin
     @QualityReportsScenery01 @KnownBug
@@ -41,7 +41,7 @@ Verifies the happy path for creating a new Quality Report, filling all mandatory
 
 ### 02. Verify Mandatory Fields
 Ensures the system properly prevents submission and highlights required fields when attempting to save an empty Quality Report.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery02`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityReportsScenery02
@@ -62,7 +62,7 @@ Ensures the system properly prevents submission and highlights required fields w
 
 ### 03. Verify Reset Button
 Checks if the 'Reset' button functions correctly by clearing all input data from the form without displaying a modal or submitting the report.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery03`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityReportsScenery03
@@ -79,7 +79,7 @@ Checks if the 'Reset' button functions correctly by clearing all input data from
 
 ### 04. Edit Quality Report successfully
 Tests the update flow by modifying an existing Quality Report within the persistent `ProjectForTests` project and verifying the success message.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery04`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityReportsScenery04 @KnownBug
@@ -104,7 +104,7 @@ Tests the update flow by modifying an existing Quality Report within the persist
 
 ### 05. Read-only View for Stakeholders
 Confirms that Stakeholders can only view the Quality Report in read-only mode and cannot edit or save changes.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery05`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityReportsScenery05
@@ -126,7 +126,7 @@ Confirms that Stakeholders can only view the Quality Report in read-only mode an
 
 ### 06. Verify Evaluation and Feedbacks by Professor
 Validates that a user with the Professor role can access a report in read-only mode and submit evaluation feedback successfully.
-* **Scenario Code:** `@RF44`
+* **Scenario Code:** `@QualityReportsScenery06`
 * **Gherkin Syntax:**
 ```gherkin
   @QualityReportsScenery06 @KnownBug
