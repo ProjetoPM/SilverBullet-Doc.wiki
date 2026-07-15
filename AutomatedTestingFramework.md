@@ -2,7 +2,135 @@
 
 This page describes the automated end-to-end (E2E) testing suite implemented for the SilverBullet platform. The framework is designed to validate functional requirements using a Behavior-Driven Development (BDD) approach.
 
+
 ---
+
+## 📊 E2E Test Coverage & Progress Dashboard
+
+This dashboard provides a real-time visual overview of the E2E test coverage across all project phases and functional requirements (RFs).
+
+### 📈 General Progress
+| 📋 Total Requirements | ✅ E2E Automated | 🚧 Feature In Dev / Test Blocked | ⏳ E2E Pending | 📊 Coverage Rate |
+| :---: | :---: | :---: | :---: | :---: |
+| **72 RFs** | **32 RFs** | **6 RFs** | **34 RFs** | **44.4%** |
+
+```mermaid
+pie title E2E Test Automation Progress
+    "Automated & Documented" : 32
+    "Feature In Dev / Test Blocked" : 6
+    "Pending Automation" : 34
+```
+
+### 🗺️ Project Phase Coverage Roadmap
+
+Below is the status of E2E test coverage mapped by project phase:
+
+```mermaid
+flowchart TD
+    %% Styling classes
+    classDef done fill:#d4edda,stroke:#28a745,color:#155724,stroke-width:1.5px;
+    classDef indev fill:#fff3cd,stroke:#ffc107,color:#856404,stroke-width:1.5px;
+    classDef pending fill:#f8d7da,stroke:#dc3545,color:#721c24,stroke-width:1px;
+
+    subgraph P1 ["Iniciação (100% - 8/8)"]
+        direction LR
+        RF01["RF01: Auth"]:::done
+        RF02["RF02: Workspaces"]:::done
+        RF03["RF03: Projects"]:::done
+        RF11["RF11: Charter"]:::done
+        RF12["RF12: Business Case"]:::done
+        RF13["RF13: Benefits"]:::done
+        RF14["RF14: Assumptions"]:::done
+        RF15["RF15: Stakeholders"]:::done
+    end
+
+    subgraph P2 ["Planejamento (75% - 15/20)"]
+        direction LR
+        RF16["RF16: PM Plan"]:::done
+        RF17["RF17: Req Plan"]:::done
+        RF18["RF18: Req Doc"]:::done
+        RF19["RF19: Activities"]:::pending
+        RF20["RF20: Phys Res"]:::pending
+        RF21["RF21: Act Costs"]:::pending
+        RF22["RF22: Res Costs"]:::pending
+        RF23["RF23: WBS"]:::done
+        RF27["RF27: Scope"]:::done
+        RF28["RF28: Cost Plan"]:::pending
+        RF29["RF29: Quality Plan"]:::done
+        RF30["RF30: Resource Plan"]:::done
+        RF31["RF31: Comm Plan"]:::done
+        RF32["RF32: Risk Plan"]:::done
+        RF36["RF36: Proc Plan"]:::done
+        RF37["RF37: Proc Assumptions"]:::done
+        RF38["RF38: Proc Specs"]:::done
+        RF39["RF39: Stakeholder Eng"]:::pending
+        RF54["RF54: Net Diagram"]:::pending
+        RF63["RF63: Plan Acquisition"]:::pending
+    end
+
+    subgraph P3 ["Execução (30% - 4/13)"]
+        direction LR
+        RF24["RF24: Kanban Mgr"]:::pending
+        RF25["RF25: Kanban Dev"]:::pending
+        RF26["RF26: Gantt"]:::pending
+        RF33["RF33: Risk Register"]:::done
+        RF34["RF34: Risk Responses"]:::done
+        RF40["RF40: Issue Log"]:::done
+        RF45["RF45: Team Charter"]:::done
+        RF46["RF46: Change Log"]:::pending
+        RF48["RF48: Remuneration"]:::pending
+        RF49["RF49: Stakeholder Grps"]:::indev
+        RF50["RF50: Team Eval"]:::pending
+        RF67["RF67: Import Data"]:::pending
+        RF68["RF68: GitHub Int"]:::pending
+    end
+
+    subgraph P4 ["Monitoramento e Controle (22% - 5/22)"]
+        direction LR
+        RF04["RF04: Doc Access"]:::pending
+        RF05["RF05: Submit Report"]:::pending
+        RF06["RF06: Eval Student"]:::pending
+        RF07["RF07: History"]:::indev
+        RF08["RF08: Sync Edit"]:::indev
+        RF09["RF09: Toolbox"]:::pending
+        RF10["RF10: Hint Description"]:::indev
+        RF35["RF35: Risk Verify"]:::done
+        RF41["RF41: Perf Report"]:::done
+        RF42["RF42: Proj Report"]:::done
+        RF43["RF43: Quality Check"]:::done
+        RF44["RF44: Quality Report"]:::done
+        RF51["RF51: HR Breakdown"]:::indev
+        RF52["RF52: Phys Breakdown"]:::pending
+        RF53["RF53: Cost Dash"]:::pending
+        RF57["RF57: Hist Manager"]:::pending
+        RF58["RF58: Hist Professor"]:::pending
+        RF59["RF59: Feedback Mgr"]:::pending
+        RF60["RF60: Feedback Prof"]:::pending
+        RF65["RF65: Gen Dash"]:::pending
+        RF69["RF69: Stakeholder Costs"]:::indev
+        RF70["RF70: Feedback"]:::pending
+    end
+
+    subgraph P5 ["Encerramento (75% - 3/4)"]
+        direction LR
+        RF47["RF47: Closure Term"]:::done
+        RF55["RF55: Acceptance Term"]:::pending
+        RF71["RF71: Proc Closure"]:::done
+        RF72["RF72: Final Report"]:::done
+    end
+
+    subgraph P6 ["Plataforma / Geral (0% - 0/5)"]
+        direction LR
+        RF56["RF56: User Guide"]:::pending
+        RF61["RF61: Permissions"]:::pending
+        RF62["RF62: Landing Page"]:::pending
+        RF64["RF64: Free Trial"]:::pending
+        RF66["RF66: Export Info"]:::pending
+    end
+```
+
+---
+
 
 ## 🛠️ Technology Stack
 
