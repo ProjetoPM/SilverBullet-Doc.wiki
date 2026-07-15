@@ -57,6 +57,39 @@ flowchart LR
     click P6 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-6-platform-and-general" "Go to Platform / General" _parent
 ```
 
+### 📅 E2E Testing Milestone Roadmap (Gantt Chart)
+
+The following Gantt chart represents the chronological progression of E2E test coverage, separating completed automation, the ready backlog, and requirements blocked by application development:
+
+```mermaid
+gantt
+    title E2E Test Coverage Timeline & Backlog
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %Y
+
+    section Initiation (100% Covered)
+    Automated (RF01-RF03, RF11-RF15)   :active, 2026-01-01, 2026-01-31
+
+    section Planning (60% Covered)
+    Automated (RF16-RF18, RF23, RF27, RF29-RF32, RF36-RF38) :active, 2026-02-01, 2026-02-28
+    Ready / Pending (RF39) :crit, 2026-06-01, 2026-06-10
+    Blocked by Dev (RF19-RF22, RF28, RF54, RF63) :2026-06-10, 2026-07-31
+
+    section Execution (30.7% Covered)
+    Automated (RF33-RF34, RF40, RF45) :active, 2026-03-01, 2026-03-20
+    Ready / Pending (RF24-RF26, RF46, RF50) :crit, 2026-06-10, 2026-06-25
+    Blocked by Dev (RF48, RF49, RF67-RF68) :2026-06-25, 2026-07-31
+
+    section Monitoring (22.7% Covered)
+    Automated (RF35, RF41-RF44) :active, 2026-03-20, 2026-04-15
+    Ready / Pending (RF04-RF06, RF70) :crit, 2026-06-25, 2026-07-10
+    Blocked by Dev (RF07-RF10, RF51-RF53, RF57-RF60, RF65, RF69) :2026-07-10, 2026-07-31
+
+    section Closing (75% Covered)
+    Automated (RF47, RF71-RF72) :active, 2026-04-15, 2026-04-30
+    Blocked by Dev (RF55) :2026-04-30, 2026-05-15
+```
+
 ---
 
 ## 🛠️ Technology Stack
