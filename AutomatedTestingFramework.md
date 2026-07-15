@@ -69,26 +69,26 @@ gantt
     todayMarker off
 
     section Initiation
-    Automated (8 RFs) :active, 2026-01-01, 2026-01-31
+    Automated (8 RFs) :active, 2026-01-01, 2026-02-05
 
     section Planning
-    Automated (12 RFs) :active, 2026-02-01, 2026-02-28
-    Ready (1 RF) :crit, 2026-03-01, 2026-03-10
-    Blocked (7 RFs) :2026-03-10, 2026-03-31
+    Automated (12 RFs) :active, 2026-02-05, 2026-03-05
+    Ready (1 RF) :crit, 2026-03-05, 2026-03-25
+    Blocked (7 RFs) :2026-03-25, 2026-04-20
 
     section Execution
-    Automated (4 RFs) :active, 2026-04-01, 2026-04-20
-    Ready (5 RFs) :crit, 2026-04-20, 2026-04-30
-    Blocked (4 RFs) :2026-04-30, 2026-05-20
+    Automated (4 RFs) :active, 2026-04-20, 2026-05-15
+    Ready (5 RFs) :crit, 2026-05-15, 2026-06-05
+    Blocked (4 RFs) :2026-06-05, 2026-06-25
 
     section Monitoring
-    Automated (5 RFs) :active, 2026-05-20, 2026-06-10
-    Ready (4 RFs) :crit, 2026-06-10, 2026-06-20
-    Blocked (13 RFs) :2026-06-20, 2026-07-15
+    Automated (5 RFs) :active, 2026-06-25, 2026-07-20
+    Ready (4 RFs) :crit, 2026-07-20, 2026-08-10
+    Blocked (13 RFs) :2026-08-10, 2026-09-05
 
     section Closing
-    Automated (3 RFs) :active, 2026-07-14, 2026-07-25
-    Blocked (1 RF) :2026-07-25, 2026-07-31
+    Automated (3 RFs) :active, 2026-09-05, 2026-09-30
+    Blocked (1 RF) :2026-09-30, 2026-10-20
 ```
 
 ---
