@@ -20,7 +20,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 * **Blocked (Pending Implementation)**: Features not yet implemented in the app (testing blocked).
 
 ```mermaid
-pie title E2E Test Automation Progress
+pie
     "Automated & Documented" : 32
     "E2E Ready / Pending" : 10
     "Blocked (In Dev / Refactoring)" : 12
