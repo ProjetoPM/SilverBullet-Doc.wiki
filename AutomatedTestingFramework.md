@@ -17,14 +17,14 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
 * **Blocked (In Dev)**: Features currently in development or refactoring (testing blocked).
-* **Blocked (Pending Impl)**: Features not yet implemented in the app (testing blocked).
+* **Blocked (Pending Implementation)**: Features not yet implemented in the app (testing blocked).
 
 ```mermaid
 pie title E2E Test Automation Progress
     "Automated & Documented" : 32
     "E2E Ready / Pending" : 10
     "Blocked (In Dev / Refactoring)" : 12
-    "Blocked (Pending Impl)" : 18
+    "Blocked (Pending Implementation)" : 18
 ```
 
 ### 🗺️ Project Phase Coverage Roadmap
