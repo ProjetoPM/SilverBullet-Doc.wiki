@@ -4,7 +4,7 @@ This document outlines the behavior-driven development (BDD) test scenarios for 
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 01. Create Quality Report successfully
+### 01. Create Quality Report successfully (\<locale\>)
 Verifies the happy path for creating a new Quality Report, filling all mandatory fields, verifying the success toast, and then cleaning up the created data.
 * **Scenario Code:** `@QualityReportsScenery01`
 * **Gherkin Syntax:**
@@ -39,7 +39,7 @@ Verifies the happy path for creating a new Quality Report, filling all mandatory
 
 ---
 
-### 02. Verify Mandatory Fields
+### 02. Verify Mandatory Fields (\<locale\>)
 Ensures the system properly prevents submission and highlights required fields when attempting to save an empty Quality Report.
 * **Scenario Code:** `@QualityReportsScenery02`
 * **Gherkin Syntax:**
@@ -77,7 +77,7 @@ Checks if the 'Reset' button functions correctly by clearing all input data from
 
 ---
 
-### 04. Edit Quality Report successfully
+### 04. Edit Quality Report successfully (\<locale\>)
 Tests the update flow by modifying an existing Quality Report within the persistent `ProjectForTests` project and verifying the success message.
 * **Scenario Code:** `@QualityReportsScenery04`
 * **Gherkin Syntax:**
@@ -124,13 +124,12 @@ Confirms that Stakeholders can only view the Quality Report in read-only mode an
 
 ---
 
-### 06. Verify Evaluation and Feedbacks by Professor
+### 06. Verify Evaluation and Feedbacks by Professor (\<locale\>)
 Validates that a user with the Professor role can access a report in read-only mode and submit evaluation feedback successfully.
 * **Scenario Code:** `@QualityReportsScenery06`
 * **Gherkin Syntax:**
 ```gherkin
-  @QualityReportsScenery06 @KnownBug
-  # Toasts for evaluation feedback are not set up yet
+  @QualityReportsScenery06
   Scenario Outline: Verify Evaluation and Feedbacks by Professor (<locale>)
     When the user logs out
     And the user puts credentials for user "testestakeholder" with password "testestakeholder"
