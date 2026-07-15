@@ -136,14 +136,14 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | ✅ RF37 — Procurement Assumptions | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
 | ✅ RF38 — Procurement Specifications | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
 | RF39 — Stakeholder Engagement | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
-| RF40 — Issue Log | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
-| RF41 — Work Performance Report | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
-| RF42 — Project Report | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
-| RF43 — Quality Verification | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
-| RF44 — Quality Report | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
-| RF45 — Team Appointment Charter | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
+| ✅ RF40 — Issue Log | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
+| ✅ RF41 — Work Performance Report | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
+| ✅ RF42 — Project Report | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
+| ✅ RF43 — Quality Verification | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
+| ✅ RF44 — Quality Report | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
+| ✅ RF45 — Team Appointment Charter | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
 | RF46 — Change Log | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
-| RF47 — Project Closure Term | [RF47 - Project Closure Term Tests](RF47‐ProjectClosureTermTests) |
+| ✅ RF47 — Project Closure Term | [RF47 - Project Closure Term Tests](RF47‐ProjectClosureTermTests) |
 | RF48 — Stakeholder Remuneration | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
 | RF49 — Stakeholder Groups | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
 | RF50 — Team Evaluation | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
@@ -168,4 +168,4 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 | RF69 — Stakeholder Costs | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | RF70 — Feedback | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 | ✅ RF71 — Procurement Closure | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
-| RF72 - Relatório Final | [RF72 - Final Report](RF72-FinalReportTests) |
+| ✅ RF72 - Relatório Final | [RF72 - Final Report](RF72-FinalReportTests) |
