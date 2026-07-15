@@ -23,114 +23,26 @@ pie title E2E Test Automation Progress
 
 ### 🗺️ Project Phase Coverage Roadmap
 
-Below is the status of E2E test coverage mapped by project phase:
+Below is the status of E2E test coverage mapped as a pipeline across the standard project phases:
 
 ```mermaid
-flowchart TD
+flowchart LR
     %% Styling classes
-    classDef done fill:#d4edda,stroke:#28a745,color:#155724,stroke-width:1.5px;
-    classDef indev fill:#fff3cd,stroke:#ffc107,color:#856404,stroke-width:1.5px;
+    classDef done fill:#d4edda,stroke:#28a745,color:#155724,stroke-width:2px;
+    classDef inprogress fill:#fff3cd,stroke:#ffc107,color:#856404,stroke-width:2px;
     classDef pending fill:#f8d7da,stroke:#dc3545,color:#721c24,stroke-width:1px;
 
-    subgraph P1 ["Iniciação (100% - 8/8)"]
-        direction LR
-        RF01["RF01: Auth"]:::done
-        RF02["RF02: Workspaces"]:::done
-        RF03["RF03: Projects"]:::done
-        RF11["RF11: Charter"]:::done
-        RF12["RF12: Business Case"]:::done
-        RF13["RF13: Benefits"]:::done
-        RF14["RF14: Assumptions"]:::done
-        RF15["RF15: Stakeholders"]:::done
-    end
+    P1["Iniciação<br>(100% - 8/8 RFs)<br>✅ Completo"]:::done
+    P2["Planejamento<br>(60% - 12/20 RFs)<br>🚧 Em Progresso"]:::inprogress
+    P3["Execução<br>(30% - 4/13 RFs)<br>🚧 Em Progresso"]:::inprogress
+    P4["Monitoramento<br>(22% - 5/22 RFs)<br>🚧 Em Progresso"]:::inprogress
+    P5["Encerramento<br>(75% - 3/4 RFs)<br>🚧 Em Progresso"]:::inprogress
+    P6["Geral / Plataforma<br>(0% - 0/5 RFs)<br>⏳ Pendente"]:::pending
 
-    subgraph P2 ["Planejamento (75% - 15/20)"]
-        direction LR
-        RF16["RF16: PM Plan"]:::done
-        RF17["RF17: Req Plan"]:::done
-        RF18["RF18: Req Doc"]:::done
-        RF19["RF19: Activities"]:::pending
-        RF20["RF20: Phys Res"]:::pending
-        RF21["RF21: Act Costs"]:::pending
-        RF22["RF22: Res Costs"]:::pending
-        RF23["RF23: WBS"]:::done
-        RF27["RF27: Scope"]:::done
-        RF28["RF28: Cost Plan"]:::pending
-        RF29["RF29: Quality Plan"]:::done
-        RF30["RF30: Resource Plan"]:::done
-        RF31["RF31: Comm Plan"]:::done
-        RF32["RF32: Risk Plan"]:::done
-        RF36["RF36: Proc Plan"]:::done
-        RF37["RF37: Proc Assumptions"]:::done
-        RF38["RF38: Proc Specs"]:::done
-        RF39["RF39: Stakeholder Eng"]:::pending
-        RF54["RF54: Net Diagram"]:::pending
-        RF63["RF63: Plan Acquisition"]:::pending
-    end
-
-    subgraph P3 ["Execução (30% - 4/13)"]
-        direction LR
-        RF24["RF24: Kanban Mgr"]:::pending
-        RF25["RF25: Kanban Dev"]:::pending
-        RF26["RF26: Gantt"]:::pending
-        RF33["RF33: Risk Register"]:::done
-        RF34["RF34: Risk Responses"]:::done
-        RF40["RF40: Issue Log"]:::done
-        RF45["RF45: Team Charter"]:::done
-        RF46["RF46: Change Log"]:::pending
-        RF48["RF48: Remuneration"]:::pending
-        RF49["RF49: Stakeholder Grps"]:::indev
-        RF50["RF50: Team Eval"]:::pending
-        RF67["RF67: Import Data"]:::pending
-        RF68["RF68: GitHub Int"]:::pending
-    end
-
-    subgraph P4 ["Monitoramento e Controle (22% - 5/22)"]
-        direction LR
-        RF04["RF04: Doc Access"]:::pending
-        RF05["RF05: Submit Report"]:::pending
-        RF06["RF06: Eval Student"]:::pending
-        RF07["RF07: History"]:::indev
-        RF08["RF08: Sync Edit"]:::indev
-        RF09["RF09: Toolbox"]:::pending
-        RF10["RF10: Hint Description"]:::indev
-        RF35["RF35: Risk Verify"]:::done
-        RF41["RF41: Perf Report"]:::done
-        RF42["RF42: Proj Report"]:::done
-        RF43["RF43: Quality Check"]:::done
-        RF44["RF44: Quality Report"]:::done
-        RF51["RF51: HR Breakdown"]:::indev
-        RF52["RF52: Phys Breakdown"]:::pending
-        RF53["RF53: Cost Dash"]:::pending
-        RF57["RF57: Hist Manager"]:::pending
-        RF58["RF58: Hist Professor"]:::pending
-        RF59["RF59: Feedback Mgr"]:::pending
-        RF60["RF60: Feedback Prof"]:::pending
-        RF65["RF65: Gen Dash"]:::pending
-        RF69["RF69: Stakeholder Costs"]:::indev
-        RF70["RF70: Feedback"]:::pending
-    end
-
-    subgraph P5 ["Encerramento (75% - 3/4)"]
-        direction LR
-        RF47["RF47: Closure Term"]:::done
-        RF55["RF55: Acceptance Term"]:::pending
-        RF71["RF71: Proc Closure"]:::done
-        RF72["RF72: Final Report"]:::done
-    end
-
-    subgraph P6 ["Plataforma / Geral (0% - 0/5)"]
-        direction LR
-        RF56["RF56: User Guide"]:::pending
-        RF61["RF61: Permissions"]:::pending
-        RF62["RF62: Landing Page"]:::pending
-        RF64["RF64: Free Trial"]:::pending
-        RF66["RF66: Export Info"]:::pending
-    end
+    P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
 
 ---
-
 
 ## 🛠️ Technology Stack
 
@@ -217,83 +129,104 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 ---
 
-* 🔙[Home](Home)
+* 🔙 [Home](Home)
 
 ## 📝 Documented Test Cases
 
-✅ = test page created and documented
+The test cases are grouped below according to their respective project phases.
 
-| RF | Test Page |
-| :--- | :--- |
-| ✅ RF01 — Authentication | [RF01 - Authentication Tests](RF01‐AuthenticationTests) |
-| ✅ RF02 — Manage Workspaces | [RF02 - Manage Workspaces Tests](RF02‐WorkspaceManagementTests) |
-| ✅ RF03 — Manage Projects | [RF03 - Manage Projects Tests](RF03‐ProjectManagementTests) |
-| RF04 — Access Documents | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
-| RF05 — Submit Report | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
-| RF06 — Evaluate Student | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
-| RF07 — View History | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
-| RF08 — Synchronous Editing | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
-| RF09 — Field Selection — ToolBox | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
-| RF10 — Field Description | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
-| ✅ RF11 — Project Charter | [RF11 - Project Charter Tests](RF11‐ProjectCharterTests) |
-| ✅ RF12 — Business Case | [RF12 - Business Case Tests](RF12‐BusinessCaseTests) |
-| ✅ RF13 — Project Benefits | [RF13 - Project Benefits Tests](RF13‐ProjectBenefitsTests) |
-| ✅ RF14 — Assumptions | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
-| ✅ RF15 — Stakeholder Register | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
-| ✅ RF16 — Project Management Plan | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
-| ✅ RF17 — Requirements Management Plan | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
-| ✅ RF18 — Requirements Documentation | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
-| RF19 — Activities | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
-| RF20 — Physical Resources | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
-| RF21 — Activity Costs | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
-| RF22 — Physical Resource Costs | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
-| ✅ RF23 — Work Breakdown Structure (WBS) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
-| RF24 — Kanban — Manager | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
-| RF25 — Kanban — Developer | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
-| RF26 — Gantt Chart | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
-| ✅ RF27 — Scope Statement | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
-| RF28 — Cost Management Plan | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
-| ✅ RF29 — Quality Management Plan | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
-| ✅ RF30 — Resource Management Plan | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
-| ✅ RF31 — Communications | [RF31 - Communications Tests](RF31‐CommunicationsTests) |
-| ✅ RF32 — Risk Management Plan | [RF32 - Risk Management Plan Tests](RF32‐RiskManagementPlanTests) |
-| ✅ RF33 — Risk Register | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
-| ✅ RF34 — Risk Responses | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
-| ✅ RF35 — Risk Verification | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
-| ✅ RF36 — Procurement Management Plan | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
-| ✅ RF37 — Procurement Assumptions | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
-| ✅ RF38 — Procurement Specifications | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
-| RF39 — Stakeholder Engagement | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
-| ✅ RF40 — Issue Log | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
-| ✅ RF41 — Work Performance Report | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
-| ✅ RF42 — Project Report | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
-| ✅ RF43 — Quality Verification | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
-| ✅ RF44 — Quality Report | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
-| ✅ RF45 — Team Appointment Charter | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
-| RF46 — Change Log | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
-| ✅ RF47 — Project Closure Term | [RF47 - Project Closure Term Tests](RF47‐ProjectClosureTermTests) |
-| RF48 — Stakeholder Remuneration | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
-| RF49 — Stakeholder Groups | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
-| RF50 — Team Evaluation | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
-| RF51 — Human Resource Breakdown Structure | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
-| RF52 — Physical Resource Breakdown Structure | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
-| RF53 — Cost Dashboard | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
-| RF54 — Project Schedule Network Diagram | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
-| RF55 — Delivery Acceptance Term | [RF55 - Delivery Acceptance Term Tests](RF55‐DeliveryAcceptanceTermTests) |
-| RF56 — User Guide | [RF56 - User Guide Tests](RF56‐UserGuideTests) |
-| RF57 — Change History — Manager | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
-| RF58 — Change History — Professor | [RF58 - Change History — Professor Tests](RF58‐ChangeHistoryProfessorTests) |
-| RF59 — Feedback Center — Manager | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
-| RF60 — Feedback Center — Professor | [RF60 - Feedback Center — Professor Tests](RF60‐FeedbackCenterProfessorTests) |
-| RF61 — Document Permission Editing | [RF61 - Document Permission Editing Tests](RF61‐DocumentPermissionEditingTests) |
-| RF62 — Landing Page | [RF62 - Landing Page Tests](RF62‐LandingPageTests) |
-| RF63 — Plan Acquisition | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
-| RF64 — Free Trial | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
-| RF65 — Project General Dashboard | [RF65 - Project General Dashboard Tests](RF65‐ProjectGeneralDashboardTests) |
-| RF66 — Export Information | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
-| RF67 — Import Activity Data | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
-| RF68 — GitHub Integration | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
-| RF69 — Stakeholder Costs | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
-| RF70 — Feedback | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
-| ✅ RF71 — Procurement Closure | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
-| ✅ RF72 - Relatório Final | [RF72 - Final Report](RF72-FinalReportTests) |
+### 1. Iniciação (Initiation Phase) — 8/8 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF01** | Authentication | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF01 - Authentication Tests](RF01‐AuthenticationTests) |
+| **RF02** | Manage Workspaces | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF02 - Manage Workspaces Tests](RF02‐WorkspaceManagementTests) |
+| **RF03** | Manage Projects | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF03 - Manage Projects Tests](RF03‐ProjectManagementTests) |
+| **RF11** | Project Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF11 - Project Charter Tests](RF11‐ProjectCharterTests) |
+| **RF12** | Business Case | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF12 - Business Case Tests](RF12‐BusinessCaseTests) |
+| **RF13** | Project Benefits | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF13 - Project Benefits Tests](RF13‐ProjectBenefitsTests) |
+| **RF14** | Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
+| **RF15** | Stakeholder Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
+
+### 2. Planejamento (Planning Phase) — 12/20 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF16** | Project Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
+| **RF17** | Requirements Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
+| **RF18** | Requirements Documentation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
+| **RF19** | Activities | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
+| **RF20** | Physical Resources | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
+| **RF21** | Activity Costs | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
+| **RF22** | Physical Resource Costs | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
+| **RF23** | Work Breakdown Structure (WBS) | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
+| **RF27** | Scope Statement | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
+| **RF28** | Cost Management Plan | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
+| **RF29** | Quality Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
+| **RF30** | Resource Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
+| **RF31** | Communications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF31 - Communications Tests](RF31‐CommunicationsTests) |
+| **RF32** | Risk Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF32 - Risk Management Plan Tests](RF32‐RiskManagementPlanTests) |
+| **RF36** | Procurement Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
+| **RF37** | Procurement Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
+| **RF38** | Procurement Specifications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
+| **RF39** | Stakeholder Engagement | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
+| **RF54** | Project Schedule Network Diagram | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
+| **RF63** | Plan Acquisition | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
+
+### 3. Execução (Execution Phase) — 4/13 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF24** | Kanban — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
+| **RF25** | Kanban — Developer | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
+| **RF26** | Gantt Chart | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
+| **RF33** | Risk Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
+| **RF34** | Risk Responses | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
+| **RF40** | Issue Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
+| **RF45** | Team Appointment Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
+| **RF46** | Change Log | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
+| **RF48** | Stakeholder Remuneration | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
+| **RF49** | Stakeholder Groups | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
+| **RF50** | Team Evaluation | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
+| **RF67** | Import Activity Data | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
+| **RF68** | GitHub Integration | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
+
+### 4. Monitoramento e Controle (Monitoring & Controlling Phase) — 5/22 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF04** | Access Documents | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
+| **RF05** | Submit Report | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
+| **RF06** | Evaluate Student | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
+| **RF07** | View History | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
+| **RF08** | Synchronous Editing | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
+| **RF09** | Field Selection — ToolBox | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
+| **RF10** | Field Description | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
+| **RF35** | Risk Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
+| **RF41** | Work Performance Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
+| **RF42** | Project Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
+| **RF43** | Quality Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
+| **RF44** | Quality Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
+| **RF51** | Human Resource Breakdown Structure | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
+| **RF52** | Physical Resource Breakdown Structure | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
+| **RF53** | Cost Dashboard | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
+| **RF57** | Change History — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
+| **RF58** | Change History — Professor | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF58 - Change History — Professor Tests](RF58‐ChangeHistoryProfessorTests) |
+| **RF59** | Feedback Center — Manager | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
+| **RF60** | Feedback Center — Professor | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF60 - Feedback Center — Professor Tests](RF60‐FeedbackCenterProfessorTests) |
+| **RF65** | Project General Dashboard | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF65 - Project General Dashboard Tests](RF65‐ProjectGeneralDashboardTests) |
+| **RF69** | Stakeholder Costs | ![In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
+| **RF70** | Feedback | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
+
+### 5. Encerramento (Closing Phase) — 3/4 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF47** | Project Closure Term | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF47 - Project Closure Term Tests](RF47‐ProjectClosureTermTests) |
+| **RF55** | Delivery Acceptance Term | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF55 - Delivery Acceptance Term Tests](RF55‐DeliveryAcceptanceTermTests) |
+| **RF71** | Procurement Closure | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
+| **RF72** | Final Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF72 - Final Report](RF72-FinalReportTests) |
+
+### 6. Geral / Plataforma (Platform Phase) — 0/5 Automated
+| RF | Requirement Name | Status | Test Page |
+| :--- | :--- | :--- | :--- |
+| **RF56** | User Guide | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF56 - User Guide Tests](RF56‐UserGuideTests) |
+| **RF61** | Document Permission Editing | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF61 - Document Permission Editing Tests](RF61‐DocumentPermissionEditingTests) |
+| **RF62** | Landing Page | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF62 - Landing Page Tests](RF62‐LandingPageTests) |
+| **RF64** | Free Trial | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
+| **RF66** | Export Information | ![Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
