@@ -27,6 +27,7 @@ pie title E2E Test Automation Progress
     "Blocked (Pending Implementation)" : 18
 ```
 
+<a name="roadmap"></a>
 ### 🗺️ Project Phase Coverage Roadmap
 
 Below is the status of E2E test coverage mapped as a pipeline across the standard project phases. **Click on any phase block to jump to its detailed requirements list:**
@@ -162,6 +163,8 @@ The test cases are grouped below according to their respective project phases.
 | **RF14** | Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
 | **RF15** | Stakeholder Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
 
+[🔝 Voltar ao Roadmap](#roadmap)
+
 ### Phase 2: Planejamento (Planning Phase)
 
 | RF | Requirement Name | Status | Test Page |
@@ -187,6 +190,8 @@ The test cases are grouped below according to their respective project phases.
 | **RF54** | Project Schedule Network Diagram | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
 | **RF63** | Plan Acquisition | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
 
+[🔝 Voltar ao Roadmap](#roadmap)
+
 ### Phase 3: Execução (Execution Phase)
 
 | RF | Requirement Name | Status | Test Page |
@@ -204,6 +209,8 @@ The test cases are grouped below according to their respective project phases.
 | **RF50** | Team Evaluation | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
 | **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
 | **RF68** | GitHub Integration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
+
+[🔝 Voltar ao Roadmap](#roadmap)
 
 ### Phase 4: Monitoramento e Controle (Monitoring and Controlling)
 
@@ -232,6 +239,8 @@ The test cases are grouped below according to their respective project phases.
 | **RF69** | Stakeholder Costs | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | **RF70** | Feedback | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 
+[🔝 Voltar ao Roadmap](#roadmap)
+
 ### Phase 5: Encerramento (Closing Phase)
 
 | RF | Requirement Name | Status | Test Page |
@@ -240,6 +249,8 @@ The test cases are grouped below according to their respective project phases.
 | **RF55** | Delivery Acceptance Term | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF55 - Delivery Acceptance Term Tests](RF55‐DeliveryAcceptanceTermTests) |
 | **RF71** | Procurement Closure | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
 | **RF72** | Final Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF72 - Final Report](RF72-FinalReportTests) |
+
+[🔝 Voltar ao Roadmap](#roadmap)
 
 ### Phase 6: Geral and Plataforma (Platform)
 
@@ -250,3 +261,5 @@ The test cases are grouped below according to their respective project phases.
 | **RF62** | Landing Page | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF62 - Landing Page Tests](RF62‐LandingPageTests) |
 | **RF64** | Free Trial | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
 | **RF66** | Export Information | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
+
+[🔝 Voltar ao Roadmap](#roadmap)
