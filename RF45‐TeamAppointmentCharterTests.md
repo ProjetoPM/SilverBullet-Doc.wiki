@@ -7,7 +7,7 @@ This document outlines the automated tests for the Team Appointment Charter func
 ### 01. Create Team Appointment Charter successfully (<locale>)
 Verifies that a Project Manager can successfully create a new Team Appointment Charter by filling in all mandatory fields. As this is a single document per project, it utilizes a timestamped project for testing to ensure a clean state.
 
-* **Scenario Code:** `@KnownBug`
+* **Scenario Code:** `@TeamAppointmentCharterScenery01`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery01 @KnownBug
@@ -39,7 +39,7 @@ Verifies that a Project Manager can successfully create a new Team Appointment C
 ### 02. Verify Mandatory Fields (<locale>)
 Validates that the system displays mandatory field alerts when the user tries to save an empty Team Appointment Charter.
 
-* **Scenario Code:** `Without Tag`
+* **Scenario Code:** `@TeamAppointmentCharterScenery02`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery02
@@ -64,7 +64,7 @@ Validates that the system displays mandatory field alerts when the user tries to
 ### 03. Verify Reset Button
 Ensures that clicking the "Reset" button clears all fields in the form and discards ongoing changes.
 
-* **Scenario Code:** `Without Tag`
+* **Scenario Code:** `@TeamAppointmentCharterScenery03`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery03
@@ -85,7 +85,7 @@ Ensures that clicking the "Reset" button clears all fields in the form and disca
 ### 04. Edit Team Appointment Charter successfully (<locale>)
 Checks if a Project Manager can modify an existing Team Appointment Charter on the persistent `ProjectForTests`.
 
-* **Scenario Code:** `@KnownBug`
+* **Scenario Code:** `@TeamAppointmentCharterScenery04`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery04 @KnownBug
@@ -110,7 +110,7 @@ Checks if a Project Manager can modify an existing Team Appointment Charter on t
 ### 05. Read-only View for Stakeholders
 Verifies that users with only viewing permissions (like Stakeholders) can see the document but cannot edit the fields or see the persistence buttons.
 
-* **Scenario Code:** `Without Tag`
+* **Scenario Code:** `@TeamAppointmentCharterScenery05`
 * **Gherkin Syntax:**
 ```gherkin
   @TeamAppointmentCharterScenery05
