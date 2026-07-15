@@ -87,7 +87,7 @@ gantt
     Blocked (13 RFs) :2026-06-20, 2026-07-15
 
     section Closing
-    Automated (3 RFs) :active, 2026-07-15, 2026-07-25
+    Automated (3 RFs) :active, 2026-07-14, 2026-07-25
     Blocked (1 RF) :2026-07-25, 2026-07-31
 ```
 
