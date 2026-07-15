@@ -39,22 +39,22 @@ flowchart LR
     classDef inprogress fill:#fff3cd,stroke:#ffc107,color:#856404,stroke-width:2px;
     classDef pending fill:#f8d7da,stroke:#dc3545,color:#721c24,stroke-width:1px;
 
-    P1["Iniciação<br>(100% - 8/8 RFs)<br>✅ Completo"]:::done
-    P2["Planejamento<br>(60% - 12/20 RFs)<br>🚧 Em Progresso"]:::inprogress
-    P3["Execução<br>(30% - 4/13 RFs)<br>🚧 Em Progresso"]:::inprogress
-    P4["Monitoramento<br>(22% - 5/22 RFs)<br>🚧 Em Progresso"]:::inprogress
-    P5["Encerramento<br>(75% - 3/4 RFs)<br>🚧 Em Progresso"]:::inprogress
-    P6["Geral / Plataforma<br>(0% - 0/5 RFs)<br>⏳ Pendente"]:::pending
+    P1["Initiation<br>(100% - 8/8 RFs)<br>✅ Completed"]:::done
+    P2["Planning<br>(60% - 12/20 RFs)<br>🚧 In Progress"]:::inprogress
+    P3["Execution<br>(30% - 4/13 RFs)<br>🚧 In Progress"]:::inprogress
+    P4["Monitoring<br>(22% - 5/22 RFs)<br>🚧 In Progress"]:::inprogress
+    P5["Closing<br>(75% - 3/4 RFs)<br>🚧 In Progress"]:::inprogress
+    P6["Platform / General<br>(0% - 0/5 RFs)<br>⏳ Pending"]:::pending
 
     P1 --> P2 --> P3 --> P4 --> P5 --> P6
 
     %% Click interactions (Anchors breaking out of GitHub iframe)
-    click P1 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-1-iniciação-initiation-phase" "Ir para Iniciação" _parent
-    click P2 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-2-planejamento-planning-phase" "Ir para Planejamento" _parent
-    click P3 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-3-execução-execution-phase" "Ir para Execução" _parent
-    click P4 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-4-monitoramento-e-controle-monitoring-and-controlling" "Ir para Monitoramento" _parent
-    click P5 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-5-encerramento-closing-phase" "Ir para Encerramento" _parent
-    click P6 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-6-geral-and-plataforma-platform" "Ir para Geral" _parent
+    click P1 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-1-initiation" "Go to Initiation" _parent
+    click P2 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-2-planning" "Go to Planning" _parent
+    click P3 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-3-execution" "Go to Execution" _parent
+    click P4 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-4-monitoring-and-controlling" "Go to Monitoring" _parent
+    click P5 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-5-closing" "Go to Closing" _parent
+    click P6 href "https://github.com/ProjetoPM/SilverBullet-Doc/wiki/AutomatedTestingFramework#phase-6-platform-and-general" "Go to Platform / General" _parent
 ```
 
 ---
@@ -150,7 +150,7 @@ To run a specific subset of tests, configure the `@CucumberOptions` tags in `run
 
 The test cases are grouped below according to their respective project phases.
 
-### Phase 1: Iniciação (Initiation Phase)
+### Phase 1: Initiation
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -163,9 +163,9 @@ The test cases are grouped below according to their respective project phases.
 | **RF14** | Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF14 - Assumptions Tests](RF14‐AssumptionsTests) |
 | **RF15** | Stakeholder Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF15 - Stakeholder Register Tests](RF15‐StakeholderRegisterTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
 
-### Phase 2: Planejamento (Planning Phase)
+### Phase 2: Planning
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -190,9 +190,9 @@ The test cases are grouped below according to their respective project phases.
 | **RF54** | Project Schedule Network Diagram | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
 | **RF63** | Plan Acquisition | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
 
-### Phase 3: Execução (Execution Phase)
+### Phase 3: Execution
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -210,9 +210,9 @@ The test cases are grouped below according to their respective project phases.
 | **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
 | **RF68** | GitHub Integration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
 
-### Phase 4: Monitoramento e Controle (Monitoring and Controlling)
+### Phase 4: Monitoring and Controlling
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -239,9 +239,9 @@ The test cases are grouped below according to their respective project phases.
 | **RF69** | Stakeholder Costs | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | **RF70** | Feedback | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
 
-### Phase 5: Encerramento (Closing Phase)
+### Phase 5: Closing
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -250,9 +250,9 @@ The test cases are grouped below according to their respective project phases.
 | **RF71** | Procurement Closure | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF71 - Procurement Closure](RF71‐ProcurementClosureTests) |
 | **RF72** | Final Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF72 - Final Report](RF72-FinalReportTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
 
-### Phase 6: Geral and Plataforma (Platform)
+### Phase 6: Platform and General
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
@@ -262,4 +262,4 @@ The test cases are grouped below according to their respective project phases.
 | **RF64** | Free Trial | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF64 - Free Trial Tests](RF64‐FreeTrialTests) |
 | **RF66** | Export Information | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF66 - Export Information Tests](RF66‐ExportInformationTests) |
 
-[🔝 Voltar ao Roadmap](#roadmap)
+[🔝 Return to Roadmap](#roadmap)
