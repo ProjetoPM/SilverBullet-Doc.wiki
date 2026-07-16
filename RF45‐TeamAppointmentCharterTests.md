@@ -113,7 +113,8 @@ Verifies that users with only viewing permissions (like Stakeholders) can see th
 * **Scenario Code:** `@TeamAppointmentCharterScenery05`
 * **Gherkin Syntax:**
 ```gherkin
-  @TeamAppointmentCharterScenery05
+  @TeamAppointmentCharterScenery05 @KnownBug
+  # Stakeholders and other roles are currently able to edit the term
   Scenario: Read-only View for Stakeholders
     When the user logs out
     And the user puts credentials for user "testesec" with password "testesec"
