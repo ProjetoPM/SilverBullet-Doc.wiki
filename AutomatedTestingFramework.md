@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **72 RFs** | **33 RFs** | **9 RFs** | **12 RFs** | **18 RFs** | **45.8%** |
+| **73 RFs** | **34 RFs** | **9 RFs** | **12 RFs** | **18 RFs** | **46.6%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -21,7 +21,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 
 ```mermaid
 pie title E2E Test Automation Progress
-    "Automated & Documented" : 33
+    "Automated & Documented" : 34
     "E2E Ready / Pending" : 9
     "Blocked (In Dev / Refactoring)" : 12
     "Blocked (Pending Implementation)" : 18
@@ -40,7 +40,7 @@ flowchart LR
     classDef pending fill:#f8d7da,stroke:#dc3545,color:#721c24,stroke-width:1px;
 
     P1["Initiation<br>(100% - 8/8 RFs)<br>✅ Completed"]:::done
-    P2["Planning<br>(60% - 12/20 RFs)<br>🚧 In Progress"]:::inprogress
+    P2["Planning<br>(62% - 13/21 RFs)<br>🚧 In Progress"]:::inprogress
     P3["Execution<br>(30% - 4/13 RFs)<br>🚧 In Progress"]:::inprogress
     P4["Monitoring<br>(27% - 6/22 RFs)<br>🚧 In Progress"]:::inprogress
     P5["Closing<br>(75% - 3/4 RFs)<br>🚧 In Progress"]:::inprogress
@@ -72,7 +72,7 @@ gantt
     Automated (8) :active, 2026-01-01, 2026-02-05
 
     section Planning
-    Automated (12) :active, 2026-02-05, 2026-03-15
+    Automated (13) :active, 2026-02-05, 2026-03-15
     Ready (1) :crit, 2026-03-15, 2026-04-05
     Blocked (7) :2026-04-05, 2026-05-05
 
@@ -223,6 +223,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF39** | Stakeholder Engagement | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
 | **RF54** | Project Schedule Network Diagram | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
 | **RF63** | Plan Acquisition | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
+| **RF73** | Schedule Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF73 - Schedule Management Plan Tests](RF73‐ScheduleManagementPlanTests) |
 
 [🔝 Return to Roadmap](#roadmap)
 
@@ -237,9 +238,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF34** | Risk Responses | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
 | **RF40** | Issue Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
 | **RF45** | Team Appointment Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
-
 | **RF46** | Change Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
->>>>>>> d3b3f1afdeebf54f085b6228bdd5a4e6eb1c214c
 | **RF48** | Stakeholder Remuneration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
 | **RF49** | Stakeholder Groups | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
 | **RF50** | Team Evaluation | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
