@@ -34,6 +34,7 @@ Scenario Outline: Create Final Report successfully (<locale>)
     | locale     | search_term     | text  | save_toast                              |
     | Portuguese | relatório final | Teste | Relatório final criado com sucesso      |
     | English    | final report    | Test  | Final report created successfully       |
+
 ```
 ---
 
