@@ -60,8 +60,8 @@ maintain stakeholder engagement
 
     Examples:
       | locale     | search_term  | name  | managers | members | save_toast |
-      | Portuguese | engajamento | Teste | 1        | 1       | xxxxxxxx   |
-      | English    | engagement  | Test  | 1        | 1       | xxxxxxxx   |
+      | Portuguese | engajamento | Teste | 1        | 1       | Avaliação da parte interessada criada com sucesso   |
+      | English    | engagement  | Test  | 1        | 1       | Stakeholder assessment successfully created  |
 
 ```
 ---
