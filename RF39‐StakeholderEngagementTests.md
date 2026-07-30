@@ -123,7 +123,7 @@ maintain stakeholder engagement
 
 
 ## 🔗 Related Resources
-* [Final Report](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC39)
+* [Stakeholder Engagement](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC39)
 * [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
