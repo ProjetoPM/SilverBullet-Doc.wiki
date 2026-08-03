@@ -107,7 +107,7 @@ Scenario: View as a read-only Sponsor
   And the user clicks on "ProcurementStatement.btnPremisseCard"
   And the user clicks on "ProcurementStatement.btnAcquisitionSpecifications"
   And the user logs out
-  And the user logs in as "testesec" with password "testesec"
+  And the user logs in as "teststakeholder" with password "teststakeholder"
   And the user clicks on "ProcurementAssumptions.btnWorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProcurementStatement.btnProjectForTestsSponsor"
@@ -134,7 +134,7 @@ Scenario Outline: Submit Feedback on Acquisition Specification as a Professor (<
   And the user clicks on "ProcurementStatement.btnPremisseCard"
   And the user clicks on "ProcurementStatement.btnAcquisitionSpecifications"
   And the user logs out
-  And the user logs in as "testestakeholder" with password "testestakeholder"
+  And the user logs in as "testprofessor" with password "testprofessor"
   And the user switches the application language to "<locale>"
   And the user clicks on "ProcurementAssumptions.btnWorkspaceForTests"
   And the user waits for 2 seconds
