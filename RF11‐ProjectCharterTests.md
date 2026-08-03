@@ -20,7 +20,7 @@ Validates that the project charter form saves correctly when all mandatory field
     And the user navigates to the Project Charter phase of the last created project
     And the user confirms the toolbox if present
     And the user types "The project aims to reduce operational costs by 20%." on rich editor "ProjectCharterPage.txtPurpose"
-    And the user selects tag option "Testestakeholder" on field "ProjectCharterPage.txtSponsor"
+    And the user selects tag option "Testprofessor" on field "ProjectCharterPage.txtSponsor"
     And the user selects tag option "Teste" on field "ProjectCharterPage.txtProjectManager"
     And the user types "Increase efficiency by 15% within 6 months." on rich editor "ProjectCharterPage.txtMeasurableObjectives"
     And the user types "The system must support 1000 simultaneous users." on rich editor "ProjectCharterPage.txtHighLevelRequirements"
@@ -99,23 +99,23 @@ Validates that modifying fields and pressing Reset discards the unsaved changes 
     And the user confirms the toolbox if present
     And the user clicks on "ProjectCharterPage.btnRemoveSponsor"
     And the user clicks on "ProjectCharterPage.btnReset"
-    Then the system verifies that the text "Testestakeholder" is visible
+    Then the system verifies that the text "Testprofessor" is visible
     And the user closes the browser
   ```
 
 ---
 
 ### 5. Read-Only State for Restricted Users
-Verifies that users with restricted permission levels (like "testesec") see a disabled save button and read-only UI components.
+Verifies that users with restricted permission levels (like "teststakeholder") see a disabled save button and read-only UI components.
 
 * **Scenario Code:** `@ProjectCharterScenery05`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario: View Project Charter as a read-only stakeholder
     When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
+    And the user puts credentials for user "teststakeholder" with password "teststakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user clicks on "ProjectCharterPage.btnProjectCharter"
@@ -135,7 +135,7 @@ Verifies the global feedback functionality by simulating a Professor account vie
   ```gherkin
   Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user puts credentials for user "testprofessor" with password "testprofessor"
     And the user clicks on "LoginPage.btnLogin"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
