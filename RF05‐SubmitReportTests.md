@@ -213,7 +213,7 @@ Scenario Outline: Cannot delete the only process block - Notice modal appears (<
 
 ### 8. No permission to submit report as non-PM role - BR01
 
-Logs in as a Stakeholder (testesec) and attempts to submit a Weekly Report for
+Logs in as a Stakeholder (teststakeholder) and attempts to submit a Weekly Report for
 ProjectForTests. Verifies that the system returns the expected permission error on Save.
 Marked `@KnownBug` because BR01 enforcement should block access at navigation level,
 not only on the Save action. Tests the error message in both languages.
@@ -228,9 +228,9 @@ not only on the Save action. Tests the error message in both languages.
 # The permission error only appears on Save - access should be blocked at navigation level.
 Scenario Outline: No permission to submit report as non-PM role - BR01 (<locale>)
   When the user logs out
-  And the user puts credentials for user "testesec" with password "testesec"
+  And the user puts credentials for user "teststakeholder" with password "teststakeholder"
   And the user clicks on "LoginPage.btnLogin"
-  And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+  And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
   And the user switches the application language to "<locale>"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -294,7 +294,7 @@ appears empty for the Professor even though the PM has already submitted reports
 # Evaluation/feedback is handled separately in UC06 (RF06).
 Scenario: Professor Read-only access - list should display all submitted reports
   When the user logs out
-  And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+  And the user puts credentials for user "testprofessor" with password "testprofessor"
   And the user clicks on "LoginPage.btnLogin"
   And the user switches the application language to "English"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
