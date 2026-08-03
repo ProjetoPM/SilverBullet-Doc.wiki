@@ -125,7 +125,7 @@ Scenario: View as a read-only Sponsor (Add and Delete buttons disabled)
   And the user clicks on "ProcurementAssumptions.btnSave"
   And the user waits for 2 seconds
   And the user logs out
-  And the user logs in as "testesec" with password "testesec"
+  And the user logs in as "teststakeholder" with password "teststakeholder"
   And the user clicks on "ProcurementAssumptions.btnWorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProcurementAssumptions.btnProjectForTestsSponsor"
@@ -159,7 +159,7 @@ Scenario: Attempt to send feedback without input fails
   And the user clicks on "ProcurementAssumptions.btnSave"
   And the user waits for 2 seconds
   And the user logs out
-  And the user logs in as "testestakeholder" with password "testestakeholder"
+  And the user logs in as "testprofessor" with password "testprofessor"
   And the user clicks on "ProcurementAssumptions.btnWorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProcurementAssumptions.btnProjectForTestsStakeholder"
@@ -180,9 +180,3 @@ Scenario: Attempt to send feedback without input fails
 * [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
-
-
-
-
-
-
