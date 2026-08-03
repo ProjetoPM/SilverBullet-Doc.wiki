@@ -1,16 +1,16 @@
-# RF42 - Quality CheckList
+# RF43 - Quality Verification
 
 Validates the automation of the Quality Checklist module, verifying creation, editing, deletion, read-only permissions for Sponsors, professor feedback, validation of mandatory fields, and reset functionality.
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 1. Create a new Quality Checklist sucessfully
+### 1. Create a new Quality Checklist successfully
 Verifies the complete flow of creating a new Quality Checklist. Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery01`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery01
+  @QualityChecklistScenery01
   Scenario Outline: Create a new Quality Checklist successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -31,14 +31,16 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
       | Portuguese | Qualidade   | teste | Verificação de qualidade criada com sucesso |
       | English    | Quality     | test  | Quality check created successfully          |
 ```
+
 ---
 
-### 2. Edit a Quality Checklist already created. Both Portuguese and English locales are tested.
+### 2. Edit a Quality Checklist successfully
+Verifies editing an existing Quality Checklist. Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery02`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery02
+  @QualityChecklistScenery02
   Scenario Outline: Edit a Quality Checklist successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -51,18 +53,20 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user closes the browser
 
     Examples:
-      | locale     | search_term | text                        | toast                                               |
-      | Portuguese | Qualidade   | Comentário adicional editado| Verificação de qualidade atualizada com sucesso     |
-      | English    | Quality     | Edited additional comment   | Quality check updated successfully                  |
+      | locale     | search_term | text                         | toast                                           |
+      | Portuguese | Qualidade   | Comentário adicional editado | Verificação de qualidade atualizada com sucesso |
+      | English    | Quality     | Edited additional comment    | Quality check updated successfully              |
 ```
+
 ---
 
-### 3. Deletar a Quality Checklist sucessfully. Both Portuguese and English locales are tested.
+### 3. Delete a Quality Checklist successfully
+Verifies deleting a Quality Checklist. Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery03`
 * **Gherkin Syntax:**
 ```gherkin
- @QualityChecklistScenery03 @KnowBug
+  @QualityChecklistScenery03
   Scenario Outline: Delete a Quality Checklist successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -73,22 +77,21 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     Then the system verifies that the text "<delete_toast>" is visible
     And the user closes the browser
 
-    # Known Bug: Toast displays raw i18n key 'quality verification.deleted'
-    # instead of translated message in both Portuguese and English
-
     Examples:
-      | locale     | search_term | delete_toast                                      |
-      | Portuguese | Qualidade   | Verificação de qualidade deletada com sucesso     |
-      | English    | Quality     | Quality check successfully deleted                |
+      | locale     | search_term | delete_toast                                  |
+      | Portuguese | Qualidade   | Verificação de qualidade deletada com sucesso |
+      | English    | Quality     | Quality check successfully deleted            |
 ```
+
 ---
 
-### 4. View as a read-only Sponsor a Quality Checklist.
+### 4. View as a read-only Sponsor
+Verifies that a user logged in as Sponsor (teststakeholder) sees disabled save buttons and read-only views.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery04`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery04
+  @QualityChecklistScenery04
   Scenario: View as a read-only Sponsor
     Given the user switches the application language to "Portuguese"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -106,14 +109,16 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     Then the system verifies that the element "QualityChecklist.btnSave" is disabled
     And the user closes the browser
 ```
+
 ---
 
-### 5. Submit Feedback on Quality Checklist as a Professor. Both Portuguese and English locales are tested.
+### 5. Submit Feedback on Quality Checklist as a Professor
+Verifies submitting feedback as a Professor (testprofessor). Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery05`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery05
+  @QualityChecklistScenery05
   Scenario Outline: Submit Feedback on Quality Checklist as a Professor (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -135,18 +140,20 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user closes the browser
 
     Examples:
-      | locale     | search_term | comment                                    | toast                          |
-      | Portuguese | Qualidade   | Verificação bem estruturada, aprovado      | Feedback atualizado com sucesso |
-      | English    | Quality     | Well-structured verification, approved     | Feedback updated successfully  |
+      | locale     | search_term | comment                                | toast                           |
+      | Portuguese | Qualidade   | Verificação bem estruturada, aprovado  | Feedback atualizado com sucesso |
+      | English    | Quality     | Well-structured verification, approved | Feedback updated successfully   |
 ```
+
 ---
 
-### 6. Attempt to save Quality Checklist without Product/Process or Activities (BR02). Both Portuguese and English locales are tested.
+### 6. Attempt to save Quality Checklist without Product/Process or Activities (BR02)
+Verifies Business Rule BR02 validation when creating a Quality Checklist. Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery06`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery06
+  @QualityChecklistScenery06
   Scenario Outline: Attempt to save Quality Checklist without Product/Process or Activities (BR02) (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -163,18 +170,20 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user closes the browser
 
     Examples:
-      | locale     | search_term | text                | text                             | toast                                        |
-      | Portuguese | Qualidade   | teste               | Verificação focada em segurança  | Verificação de qualidade criada com sucesso  |
-      | English    | Quality     | teste               | Verification focused on security | Quality check created successfully           |
+      | locale     | search_term | text  | text                             | toast                                       |
+      | Portuguese | Qualidade   | teste | Verificação focada em segurança  | Verificação de qualidade criada com sucesso |
+      | English    | Quality     | teste | Verification focused on security | Quality check created successfully          |
 ```
+
 ---
 
-### 7. Add an item to the nested "Checked Items" list. Both Portuguese and English locales are tested.
+### 7. Add an item to the nested "Checked Items" list
+Verifies adding items to the checked items list within a Quality Checklist. Both Portuguese and English locales are tested.
 
-* **Scenario Code:** `@ProjectReportScenery01`
+* **Scenario Code:** `@QualityChecklistScenery07`
 * **Gherkin Syntax:**
 ```gherkin
-@QualityChecklistScenery07
+  @QualityChecklistScenery07
   Scenario Outline: Add an item to the nested "Checked Items" list (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -189,19 +198,15 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user closes the browser
 
     Examples:
-      | locale     | search_term | item_name                    | item_observations   |
-      | Portuguese | Qualidade   | teste                        | teste               |
-      | English    | Quality     | teste                        | test                |
+      | locale     | search_term | item_name | item_observations |
+      | Portuguese | Qualidade   | teste     | teste             |
+      | English    | Quality     | teste     | test              |
 ```
+
 ---
 
 ## 🔗 Related Resources
-* [Quality Checklist](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC43)
-* [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
+* [UC43 - Quality Verification](UC43)
+* [Return to Functional Requirements](FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
-* [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
-
-
-
-
-
+* [Home](Home)
