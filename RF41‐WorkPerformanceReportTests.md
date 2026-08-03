@@ -91,9 +91,9 @@ Ensures a stakeholder with read-only permissions observes the same read-only loc
   Scenario: View Report as a read-only stakeholder
     # Known Bug: The Save button should be disabled in view-only mode, but it is enabled (and returns 404 if clicked).
     When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
+    And the user puts credentials for user "teststakeholder" with password "teststakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Work Performance Report phase
@@ -113,7 +113,7 @@ Logs in as a Professor, views an existing Work Performance Report, opens the eva
   @WorkPerformanceReportScenery05
   Scenario Outline: Submit Feedback on Report as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user puts credentials for user "testprofessor" with password "testprofessor"
     And the user clicks on "LoginPage.btnLogin"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
