@@ -110,7 +110,7 @@ The testing framework is built using the following technologies:
 The test suite follows a structured architecture to separate test specifications, step definitions, browser management, and UI element repositories:
 
 ```text
-java-and-cucumber/
+tests/
 ├── files/
 │   └── repository.yaml         # Selector Repository (YAML mapping page elements to selectors)
 ├── src/
