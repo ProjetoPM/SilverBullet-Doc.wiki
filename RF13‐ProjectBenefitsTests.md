@@ -105,16 +105,16 @@ Verifies the Reset button restores the previously saved values of the form witho
 ---
 
 ### 6. Read-Only State for Restricted Users
-Verifies that users with restricted permission levels (like "testesec") see a disabled save button and read-only text editors.
+Verifies that users with restricted permission levels (like "teststakeholder") see a disabled save button and read-only text editors.
 
 * **Scenario Code:** `@ProjectBenefitsScenery06`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario: View Project Benefits as a read-only stakeholder
     When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
+    And the user puts credentials for user "teststakeholder" with password "teststakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Project Benefits phase
@@ -134,7 +134,7 @@ Verifies the UC70 global feedback functionality by simulating a Professor accoun
   ```gherkin
   Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user puts credentials for user "testprofessor" with password "testprofessor"
     And the user clicks on "LoginPage.btnLogin"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
