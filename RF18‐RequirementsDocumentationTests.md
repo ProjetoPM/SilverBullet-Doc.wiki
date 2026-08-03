@@ -101,16 +101,16 @@ Validates the CRUD lifecycle of an Acceptance Criterion within the internal tab.
 ---
 
 ### 4. Read-Only State for Restricted Users
-Verifies that users with restricted permission levels (like "testesec") see a disabled save button and read-only rich editor instances when viewing a requirement.
+Verifies that users with restricted permission levels (like "teststakeholder") see a disabled save button and read-only rich editor instances when viewing a requirement.
 
 * **Scenario Code:** `@ReqDocScenery04`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario: View Requirements Documentation as a read-only stakeholder
     When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
+    And the user puts credentials for user "teststakeholder" with password "teststakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Requirements Documentation phase
@@ -130,7 +130,7 @@ Verifies the feedback functionality by simulating a Professor account viewing a 
   ```gherkin
   Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user puts credentials for user "testprofessor" with password "testprofessor"
     And the user clicks on "LoginPage.btnLogin"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
