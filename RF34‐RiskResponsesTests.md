@@ -70,9 +70,9 @@ Ensures that a user with stakeholder permissions is restricted to a read-only vi
   @RiskResponsesScenery03
   Scenario: View Risk Responses as a read-only stakeholder
     When the user logs out
-    And the user puts credentials for user "testesec" with password "testesec"
+    And the user puts credentials for user "teststakeholder" with password "teststakeholder"
     And the user clicks on "LoginPage.btnLogin"
-    And the system verifies if the user matches "Testesec" on "ProjectPage.lblUsername"
+    And the system verifies if the user matches "Teststakeholder" on "ProjectPage.lblUsername"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     And the user navigates to the Risk Responses phase
@@ -93,7 +93,7 @@ Validates that users with the Professor profile can successfully give a star rat
   @RiskResponsesScenery04
   Scenario Outline: Submit Feedback on Risk Responses as a Professor successfully (<locale>)
     When the user logs out
-    And the user puts credentials for user "testestakeholder" with password "testestakeholder"
+    And the user puts credentials for user "testprofessor" with password "testprofessor"
     And the user clicks on "LoginPage.btnLogin"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
