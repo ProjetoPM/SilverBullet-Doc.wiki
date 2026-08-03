@@ -67,7 +67,7 @@ Checks the happy-path invitation flow to a newly created workspace using an emai
     When the user creates a timestamped workspace "InviteTest"
     And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
     And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
+    And the user puts "teststakeholder@teststakeholder.com" on "WorkspacePage.txtInviteEmail"
     And the user clicks on "WorkspacePage.btnAddEmailToList"
     And the user clicks on "WorkspacePage.btnSendInvite"
     Then the system verifies that the text "<message>" is visible
@@ -137,13 +137,11 @@ Ensures that inviting an unregistered email places the invitation in a pending s
 
 ---
 
-### 4. Remove a Member from the Workspace
-Validates the removal of a member from a workspace.
+### 4. Remove a Member from Workspace
 
-> [!WARNING]
-> **Known Bug (`@KnownBug`):** The system currently does not implement member removal for workspaces. This test will fail until the feature is added.
+Deletes an existing workspace member.
 
-* **Scenario Code:** `@WorkspaceScenery04 @KnownBug`
+* **Scenario Code:** `@WorkspaceScenery04`
 * **Gherkin Syntax:**
   ```gherkin
   Scenario Outline: Remove a member from the Workspace (<locale>)
@@ -151,21 +149,22 @@ Validates the removal of a member from a workspace.
     When the user creates a timestamped workspace "RemoveMemberWorkspace"
     And the user clicks on "WorkspacePage.btnMemberManagement" replacing with the last created workspace
     And the user clicks on "WorkspacePage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "WorkspacePage.txtInviteEmail"
+    And the user puts "teststakeholder@teststakeholder.com" on "WorkspacePage.txtInviteEmail"
     And the user clicks on "WorkspacePage.btnAddEmailToList"
     And the user clicks on "WorkspacePage.btnSendInvite"
     Then the system verifies that the text "<invite_toast>" is visible
-    When the user clicks on "WorkspacePage.btnMemberActions" replacing with "testesec"
+    When the user clicks on "WorkspacePage.btnMemberActions" replacing with "teststakeholder"
     And the user clicks on "WorkspacePage.btnRemoveMember"
     And the user clicks on "WorkspacePage.btnConfirmRemoveMember"
-    Then the system verifies that the text "testesec" is not visible
+    Then the system verifies that the text "<remove_toast>" is visible
+    And the system verifies that the text "teststakeholder" is not visible
     And the user deletes the last created workspace
     And the user closes the browser
 
     Examples:
-      | locale     | invite_toast                      |
-      | Portuguese | Convite(s) enviado(s) com sucesso |
-      | English    | Invite(s) sent successfully       |
+      | locale     | invite_toast                      | remove_toast                 |
+      | Portuguese | Convite(s) enviado(s) com sucesso | Usuário removido com sucesso |
+      | English    | Invitation(s) sent successfully   | User removed successfully    |
   ```
 
 ---
