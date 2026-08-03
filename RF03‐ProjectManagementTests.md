@@ -43,14 +43,14 @@ Ensures that dismissing the confirmation modal does not alter the data.
     When the user creates a timestamped workspace "CancelRemoveMemberProj" and project "CancelRemoveMemberProj"
     And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
     And the user clicks on "ProjectPage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user puts "teststakeholder@teststakeholder.com" on "ProjectPage.txtInviteEmail"
     And the user clicks on "ProjectPage.btnAddEmailToList"
     And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<invite_toast>" is visible
-    When the user clicks on "ProjectPage.btnMemberActions" replacing with "testesec"
+    When the user clicks on "ProjectPage.btnMemberActions" replacing with "teststakeholder"
     And the user clicks on "ProjectPage.btnRemoveMemberOption"
     And the user clicks on "ProjectPage.btnCancelRemoveMember"
-    Then the system verifies that the text "testesec" is visible
+    Then the system verifies that the text "teststakeholder" is visible
     And the user deletes the last created workspace and project
     And the user closes the browser
 
@@ -94,7 +94,7 @@ Checks the happy-path invitation flow to a newly created project using an email 
     When the user creates a timestamped workspace "InviteProject" and project "InviteProject"
     And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
     And the user clicks on "ProjectPage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user puts "teststakeholder@teststakeholder.com" on "ProjectPage.txtInviteEmail"
     And the user clicks on "ProjectPage.btnAddEmailToList"
     And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<message>" is visible
@@ -175,14 +175,14 @@ Validates the removal of a member from a project.
     When the user creates a timestamped workspace "RemoveMemberProject" and project "RemoveMemberProject"
     And the user clicks on "ProjectPage.btnMemberManagement" replacing with the last created project
     And the user clicks on "ProjectPage.btnAddMember"
-    And the user puts "testesec@testesec.com" on "ProjectPage.txtInviteEmail"
+    And the user puts "teststakeholder@teststakeholder.com" on "ProjectPage.txtInviteEmail"
     And the user clicks on "ProjectPage.btnAddEmailToList"
     And the user clicks on "ProjectPage.btnSendInvite"
     Then the system verifies that the text "<invite_toast>" is visible
-    When the user clicks on "ProjectPage.btnMemberActions" replacing with "testesec"
+    When the user clicks on "ProjectPage.btnMemberActions" replacing with "teststakeholder"
     And the user clicks on "ProjectPage.btnRemoveMemberOption"
     And the user clicks on "ProjectPage.btnConfirmRemoveMember"
-    Then the system verifies that the text "testesec" is not visible
+    Then the system verifies that the text "teststakeholder" is not visible
     And the user deletes the last created workspace and project
     And the user closes the browser
 
