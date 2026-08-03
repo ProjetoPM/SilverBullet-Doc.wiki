@@ -107,7 +107,7 @@ Scenario: View as a read-only Sponsor (Save button should be disabled)
   And the user clicks on "ChangeLog.ChangesCard"
   And the user logs out
   And the user waits for 2 seconds
-  And the user logs in as "testesec" with password "testesec"
+  And the user logs in as "teststakeholder" with password "teststakeholder"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -133,7 +133,7 @@ Scenario Outline: Submit Feedback on Change Log as a Professor (<locale>)
   And the user clicks on "ChangeLog.ChangesCard"
   And the user logs out
   And the user waits for 2 seconds
-  And the user logs in as "testestakeholder" with password "testestakeholder"
+  And the user logs in as "testprofessor" with password "testprofessor"
   And the user switches the application language to "<locale>"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user waits for 2 seconds
@@ -168,7 +168,7 @@ Scenario: View as a read-only Sponsor (Save button should be disabled)
   And the user clicks on "ChangeLog.ChangesCard"
   And the user logs out
   And the user waits for 2 seconds
-  And the user logs in as "testestakeholder" with password "testestakeholder"
+  And the user logs in as "testprofessor" with password "testprofessor"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
