@@ -104,7 +104,7 @@ Scenario: View as a read-only Sponsor
   And the user puts "relatório" on "ProjectReport.txtReport"
   And the user clicks on "ProjectReport.btnProjectReport"
   And the user logs out
-  And the user logs in as "testesec" with password "testesec"
+  And the user logs in as "teststakeholder" with password "teststakeholder"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user waits for 2 seconds
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -131,7 +131,7 @@ Scenario Outline: Submit Feedback on Project Report as a Professor (<locale>)
   And the user puts "<search_term>" on "ProjectReport.txtReport"
   And the user clicks on "ProjectReport.btnProjectReport"
   And the user logs out
-  And the user logs in as "testestakeholder" with password "testestakeholder"
+  And the user logs in as "testprofessor" with password "testprofessor"
   And the user switches the application language to "<locale>"
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user waits for 2 seconds
@@ -213,7 +213,7 @@ Scenario Outline: Reset clears unsaved data (<locale>)
     And the user puts "relatório" on "ProjectReport.txtReport"
     And the user clicks on "ProjectReport.btnProjectReport"
     And the user logs out
-    And the user logs in as "testestakeholder" with password "testestakeholder"
+    And the user logs in as "testprofessor" with password "testprofessor"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user waits for 2 seconds
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
