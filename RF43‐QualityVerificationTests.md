@@ -95,7 +95,7 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user puts "Qualidade" on "QualityChecklist.txtQuality"
     And the user clicks on "QualityChecklist.btnQualityCheck"
     And the user logs out
-    And the user logs in as "testesec" with password "testesec"
+    And the user logs in as "teststakeholder" with password "teststakeholder"
     And the user switches the application language to "Portuguese"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user waits for 2 seconds
@@ -120,7 +120,7 @@ Verifies the complete flow of creating a new Quality Checklist. Both Portuguese 
     And the user puts "<search_term>" on "QualityChecklist.txtQuality"
     And the user clicks on "QualityChecklist.btnQualityCheck"
     And the user logs out
-    And the user logs in as "testestakeholder" with password "testestakeholder"
+    And the user logs in as "testprofessor" with password "testprofessor"
     And the user switches the application language to "<locale>"
     And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
     And the user waits for 2 seconds
