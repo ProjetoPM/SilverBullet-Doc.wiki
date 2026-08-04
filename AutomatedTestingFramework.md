@@ -253,7 +253,7 @@ The test cases are grouped below according to their respective project phases.
 | :--- | :--- | :--- | :--- |
 | **RF04** | Access Documents | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
 | **RF05** | Submit Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF05 - Submit Report Tests](RF05‐WeeklyReportTests) |
-| **RF06** | Evaluate Student | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
+| **RF06** | Evaluate Student | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square)  | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
 | **RF07** | View History | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
 | **RF08** | Synchronous Editing | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
 | **RF09** | Field Selection — ToolBox | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
