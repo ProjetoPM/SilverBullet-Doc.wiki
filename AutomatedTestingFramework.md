@@ -241,7 +241,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF46** | Change Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
 | **RF48** | Stakeholder Remuneration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
 | **RF49** | Stakeholder Groups | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
-| **RF50** | Team Evaluation | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
+| **RF50** | Team Evaluation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
 | **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
 | **RF68** | GitHub Integration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
 
