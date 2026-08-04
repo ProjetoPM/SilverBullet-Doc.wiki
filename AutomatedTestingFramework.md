@@ -220,7 +220,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF36** | Procurement Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF36 - Procurement Management Plan Tests](RF36‐ProcurementManagementPlanTests) |
 | **RF37** | Procurement Assumptions | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF37 - Procurement Assumptions Tests](RF37‐ProcurementAssumptionsTests) |
 | **RF38** | Procurement Specifications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF38 - Procurement Specifications Tests](RF38‐ProcurementSpecificationsTests) |
-| **RF39** | Stakeholder Engagement | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
+| **RF39** | Stakeholder Engagement |![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square)  | [RF39 - Stakeholder Engagement Tests](RF39‐StakeholderEngagementTests) |
 | **RF54** | Project Schedule Network Diagram | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF54 - Project Schedule Network Diagram Tests](RF54‐ProjectScheduleNetworkDiagramTests) |
 | **RF63** | Plan Acquisition | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF63 - Plan Acquisition Tests](RF63‐PlanAcquisitionTests) |
 | **RF73** | Schedule Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF73 - Schedule Management Plan Tests](RF73‐ScheduleManagementPlanTests) |
