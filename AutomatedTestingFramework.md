@@ -212,7 +212,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF22** | Physical Resource Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
 | **RF23** | Work Breakdown Structure (WBS) | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
 | **RF27** | Scope Statement | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF27 - Scope Statement Tests](RF27‐ScopeStatementTests) |
-| **RF28** | Cost Management Plan | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
+| **RF28** | Cost Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF28 - Cost Management Plan Tests](RF28‐CostManagementPlanTests) |
 | **RF29** | Quality Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF29 - Quality Management Plan Tests](RF29‐QualityManagementPlanTests) |
 | **RF30** | Resource Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF30 - Resource Management Plan Tests](RF30‐ResourceManagementPlanTests) |
 | **RF31** | Communications | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF31 - Communications Tests](RF31‐CommunicationsTests) |
