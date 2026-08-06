@@ -85,7 +85,7 @@ Scenario: Drill down into a Knowledge Area card to filter area phases
 
 ### 5. Toggle card descriptions on and off
 
-Validates the top-right description toggle control, ensuring card summary text can be hidden or restored on phase cards without causing layout breaks.
+Validates the top-right description toggle control, ensuring card description text (e.g., "Document that formalizes") is visible by default, becomes hidden when toggled off, and is restored when toggled back on.
 
 * **Scenario Code:** `@AccessDocumentsScenery05`
 * **Gherkin Syntax:**
@@ -93,9 +93,11 @@ Validates the top-right description toggle control, ensuring card summary text c
 @AccessDocumentsScenery05
 Scenario: Toggle card descriptions on and off
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  Then the system verifies that the text "Document that formalizes" is visible
   When the user clicks on "ProjectNavigationModalPage.btnToggleCardDescriptions"
-  And the user clicks on "ProjectNavigationModalPage.btnToggleCardDescriptions"
-  Then the system verifies that the text "Project Charter" is visible
+  Then the system verifies that the text "Document that formalizes" is not visible
+  When the user clicks on "ProjectNavigationModalPage.btnToggleCardDescriptions"
+  Then the system verifies that the text "Document that formalizes" is visible
   And the user closes the browser
 ```
 
