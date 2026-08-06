@@ -174,6 +174,8 @@ Scenario: Move activity card via drag-and-drop between columns (BR08)
   Then the system verifies that card "TestActivity" is in column "To do"
   When the user drags card "TestActivity" to column "In progress"
   Then the system verifies that card "TestActivity" is in column "In progress"
+  When the user drags card "TestActivity" to column "Done"
+  Then the system verifies that card "TestActivity" is in column "Done"
   And the user closes the browser
 ```
 
