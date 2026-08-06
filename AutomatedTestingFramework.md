@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **73 RFs** | **34 RFs** | **9 RFs** | **12 RFs** | **18 RFs** | **46.6%** |
+| **73 RFs** | **37 RFs** | **6 RFs** | **12 RFs** | **18 RFs** | **50.7%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -21,8 +21,8 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 
 ```mermaid
 pie title E2E Test Automation Progress
-    "Automated & Documented" : 34
-    "E2E Ready / Pending" : 9
+    "Automated & Documented" : 37
+    "E2E Ready / Pending" : 6
     "Blocked (In Dev / Refactoring)" : 12
     "Blocked (Pending Implementation)" : 18
 ```
@@ -41,8 +41,8 @@ flowchart LR
 
     P1["Initiation<br>(100% - 8/8 RFs)<br>✅ Completed"]:::done
     P2["Planning<br>(62% - 13/21 RFs)<br>🚧 In Progress"]:::inprogress
-    P3["Execution<br>(30% - 4/13 RFs)<br>🚧 In Progress"]:::inprogress
-    P4["Monitoring<br>(27% - 6/22 RFs)<br>🚧 In Progress"]:::inprogress
+    P3["Execution<br>(46% - 6/13 RFs)<br>🚧 In Progress"]:::inprogress
+    P4["Monitoring<br>(32% - 7/22 RFs)<br>🚧 In Progress"]:::inprogress
     P5["Closing<br>(75% - 3/4 RFs)<br>🚧 In Progress"]:::inprogress
     P6["Platform / General<br>(0% - 0/5 RFs)<br>⏳ Pending"]:::pending
 
@@ -77,13 +77,13 @@ gantt
     Blocked (7) :2026-04-05, 2026-05-05
 
     section Execution
-    Automated (4) :active, 2026-05-05, 2026-06-10
-    Ready (5) :crit, 2026-06-10, 2026-07-01
+    Automated (6) :active, 2026-05-05, 2026-06-10
+    Ready (3) :crit, 2026-06-10, 2026-07-01
     Blocked (4) :2026-07-01, 2026-07-25
 
     section Monitoring
-    Automated (6) :active, 2026-07-25, 2026-09-01
-    Ready (3) :crit, 2026-09-01, 2026-09-22
+    Automated (7) :active, 2026-07-25, 2026-09-01
+    Ready (2) :crit, 2026-09-01, 2026-09-22
     Blocked (13) :2026-09-22, 2026-10-20
 
     section Closing
@@ -231,8 +231,8 @@ The test cases are grouped below according to their respective project phases.
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
-| **RF24** | Kanban — Manager | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
-| **RF25** | Kanban — Developer | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
+| **RF24** | Kanban — Manager | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
+| **RF25** | Kanban — Developer | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
 | **RF26** | Gantt Chart | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
 | **RF33** | Risk Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
 | **RF34** | Risk Responses | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
@@ -251,7 +251,7 @@ The test cases are grouped below according to their respective project phases.
 
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
-| **RF04** | Access Documents | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
+| **RF04** | Access Documents | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
 | **RF05** | Submit Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF05 - Submit Report Tests](RF05‐WeeklyReportTests) |
 | **RF06** | Evaluate Student | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square)  | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
 | **RF07** | View History | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
