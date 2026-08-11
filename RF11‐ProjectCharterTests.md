@@ -1,51 +1,56 @@
 # RF11 - Project Charter Tests
 
-This page documents the automated test scenarios implemented for **RF11 — Project Charter**.
+This page documents the automated test scenarios implemented for **RF11 — Project Charter**, covering creation, editing, mandatory field validation, reset behavior, read-only access, and professor feedback submission.
 
 ---
 
 ## 📋 Scenarios and Gherkin Specifications
 
 ### 1. Create and Delete a Project Charter for a New Project
-Validates that the project charter form saves correctly when all mandatory fields are provided. It uses timestamped strings to ensure the update triggers a success toast in both locales.
+
+Validates that the Project Charter form saves correctly when all mandatory fields are provided. All typed text values are declared as locale-specific Examples columns, making the test data self-documenting in both Portuguese and English.
 
 * **Scenario Code:** `@ProjectCharterScenery01`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery01
   Scenario Outline: Create and delete a Project Charter for a new project (<locale>)
     Given the user switches the application language to "<locale>"
     And the user creates a timestamped project "CharterTest"
     And the user opens the last created project
     And the user registers the default stakeholders
+    And the user opens the last created project
     And the user navigates to the Project Charter phase of the last created project
     And the user confirms the toolbox if present
-    And the user types "The project aims to reduce operational costs by 20%." on rich editor "ProjectCharterPage.txtPurpose"
-    And the user selects tag option "Testprofessor" on field "ProjectCharterPage.txtSponsor"
-    And the user selects tag option "Teste" on field "ProjectCharterPage.txtProjectManager"
-    And the user types "Increase efficiency by 15% within 6 months." on rich editor "ProjectCharterPage.txtMeasurableObjectives"
-    And the user types "The system must support 1000 simultaneous users." on rich editor "ProjectCharterPage.txtHighLevelRequirements"
-    And the user types "Risk of budget overrun due to exchange rate fluctuation." on rich editor "ProjectCharterPage.txtOverallRisk"
-    And the user types "Milestone 1 - Prototype ready on 06/30. Milestone 2 - Go-live on 09/30." on rich editor "ProjectCharterPage.txtRoadmap"
-    And the user types "The project includes software development but excludes hardware procurement." on rich editor "ProjectCharterPage.txtHighLevelDescription"
+    And the user types "<purpose_text>" on rich editor "ProjectCharterPage.txtPurpose"
+    And the user selects tag option "<sponsor_name>" on field "ProjectCharterPage.txtSponsor"
+    And the user selects tag option "<manager_name>" on field "ProjectCharterPage.txtProjectManager"
+    And the user types "<objectives_text>" on rich editor "ProjectCharterPage.txtMeasurableObjectives"
+    And the user types "<requirements_text>" on rich editor "ProjectCharterPage.txtHighLevelRequirements"
+    And the user types "<risk_text>" on rich editor "ProjectCharterPage.txtOverallRisk"
+    And the user types "<roadmap_text>" on rich editor "ProjectCharterPage.txtRoadmap"
+    And the user types "<description_text>" on rich editor "ProjectCharterPage.txtHighLevelDescription"
     And the user clicks on "ProjectCharterPage.btnSave"
     Then the system verifies that the text "<success_toast>" is visible
     And the user deletes the last created project
     And the user closes the browser
 
     Examples:
-      | locale     | success_toast      |
-      | Portuguese | criado com sucesso |
-      | English    | created successfully |
-  ```
+      | locale     | purpose_text                                          | sponsor_name    | manager_name | objectives_text                             | requirements_text                                  | risk_text                                                | roadmap_text                                                             | description_text                                                               | success_toast                        |
+      | Portuguese | O projeto visa reduzir os custos operacionais em 20%. | Teststakeholder | Teste        | Aumentar a eficiência em 15% em 6 meses.    | O sistema deve suportar 1000 usuários simultâneos. | Risco de estouro de orçamento por variação cambial.      | Marco 1 - Protótipo pronto em 30/06. Marco 2 - Go-live em 30/09.        | O projeto inclui desenvolvimento de software, excluindo aquisição de hardware. | Termo de abertura criado com sucesso |
+      | English    | The project aims to reduce operational costs by 20%.  | Teststakeholder | Teste        | Increase efficiency by 15% within 6 months. | The system must support 1000 simultaneous users.   | Risk of budget overrun due to exchange rate fluctuation. | Milestone 1 - Prototype ready on 06/30. Milestone 2 - Go-live on 09/30. | The project includes software development but excludes hardware procurement.   | Project charter created successfully |
+```
 
 ---
 
 ### 2. Edit an Existing Project Charter
-Validates that modifying an already saved Project Charter saves changes correctly.
+
+Validates that modifying an already saved Project Charter and saving changes correctly triggers the update toast in both locales. Uses timestamped text to guarantee a unique change is detected.
 
 * **Scenario Code:** `@ProjectCharterScenery02`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery02
   Scenario Outline: Edit an existing Project Charter and save changes (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -57,19 +62,21 @@ Validates that modifying an already saved Project Charter saves changes correctl
     And the user closes the browser
 
     Examples:
-      | locale     | update_toast                              |
-      | Portuguese | Termo de abertura atualizado com sucesso  |
-      | English    | updated successfully                      |
-  ```
+      | locale     | update_toast                             |
+      | Portuguese | Termo de abertura atualizado com sucesso |
+      | English    | Project charter updated successfully     |
+```
 
 ---
 
 ### 3. Fail to Save Project Charter with Empty Mandatory Field
-Ensures that clearing mandatory fields prevents submission and displays the expected validation errors.
+
+Ensures that clearing a mandatory RichEditor field prevents submission and displays the expected validation error in both locales.
 
 * **Scenario Code:** `@ProjectCharterScenery03`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery03
   Scenario Outline: Fail to save Project Charter with a mandatory RichEditor field empty (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -80,37 +87,41 @@ Ensures that clearing mandatory fields prevents submission and displays the expe
     And the user closes the browser
 
     Examples:
-      | locale     | validation_error                                 |
-      | Portuguese | Este campo deve conter pelo menos 1 caracter(es) |
-      | English    | This field must contain at least 1 character(s)  |
-  ```
+      | locale     | validation_error |
+      | Portuguese | Obrigatório      |
+      | English    | Required         |
+```
 
 ---
 
-### 4. Reset Project Charter Form
-Validates that modifying fields and pressing Reset discards the unsaved changes and restores the last persisted values.
+### 4. Reset Project Charter Discards Unsaved Changes
+
+Validates that modifying fields and pressing Reset discards the unsaved changes and restores the last persisted values without displaying a confirmation modal.
 
 * **Scenario Code:** `@ProjectCharterScenery04`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery04
   Scenario: Reset Project Charter discards unsaved changes
     Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user clicks on "ProjectCharterPage.btnProjectCharter"
     And the user confirms the toolbox if present
     And the user clicks on "ProjectCharterPage.btnRemoveSponsor"
     And the user clicks on "ProjectCharterPage.btnReset"
-    Then the system verifies that the text "Testprofessor" is visible
+    Then the system verifies that the text "Teststakeholder" is visible
     And the user closes the browser
-  ```
+```
 
 ---
 
-### 5. Read-Only State for Restricted Users
-Verifies that users with restricted permission levels (like "teststakeholder") see a disabled save button and read-only UI components.
+### 5. Read-Only State for Stakeholder
+
+Verifies that users with the Stakeholder role see a disabled Save button and read-only rich editor components, preventing any modifications to the document.
 
 * **Scenario Code:** `@ProjectCharterScenery05`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery05
   Scenario: View Project Charter as a read-only stakeholder
     When the user logs out
     And the user puts credentials for user "teststakeholder" with password "teststakeholder"
@@ -123,16 +134,18 @@ Verifies that users with restricted permission levels (like "teststakeholder") s
     Then the system verifies that the element "ProjectCharterPage.btnSave" is disabled
     And the system verifies that the rich editor "ProjectCharterPage.txtPurpose" is read-only
     And the user closes the browser
-  ```
+```
 
 ---
 
 ### 6. Submit Feedback as a Professor
-Verifies the global feedback functionality by simulating a Professor account viewing a record, filling out a rich text comment, interacting with the 5-star evaluation component, and submitting the feedback successfully.
+
+Verifies the global feedback functionality by simulating a Professor account viewing the Project Charter, filling out a timestamped rich text comment, interacting with the 5-star evaluation, and submitting feedback successfully.
 
 * **Scenario Code:** `@ProjectCharterScenery06`
 * **Gherkin Syntax:**
-  ```gherkin
+```gherkin
+  @ProjectCharterScenery06
   Scenario Outline: Submit Feedback as a Professor successfully (<locale>)
     When the user logs out
     And the user puts credentials for user "testprofessor" with password "testprofessor"
@@ -149,10 +162,10 @@ Verifies the global feedback functionality by simulating a Professor account vie
     And the user closes the browser
 
     Examples:
-      | locale     | feedback_toast                |
-      | Portuguese | sucesso                       |
-      | English    | Feedback updated successfully |
-  ```
+      | locale     | feedback_toast                  |
+      | Portuguese | Feedback atualizado com sucesso |
+      | English    | Feedback updated successfully   |
+```
 
 ---
 
