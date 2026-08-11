@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **73 RFs** | **37 RFs** | **6 RFs** | **12 RFs** | **18 RFs** | **50.7%** |
+| **73 RFs** | **38 RFs** | **5 RFs** | **12 RFs** | **18 RFs** | **52.1%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -21,8 +21,8 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 
 ```mermaid
 pie title E2E Test Automation Progress
-    "Automated & Documented" : 37
-    "E2E Ready / Pending" : 6
+    "Automated & Documented" : 38
+    "E2E Ready / Pending" : 5
     "Blocked (In Dev / Refactoring)" : 12
     "Blocked (Pending Implementation)" : 18
 ```
@@ -256,7 +256,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF06** | Evaluate Student | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square)  | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
 | **RF07** | View History | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
 | **RF08** | Synchronous Editing | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |
-| **RF09** | Field Selection — ToolBox | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
+| **RF09** | Field Selection — ToolBox | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF09 - Field Selection — ToolBox Tests](RF09‐FieldSelectionToolBoxTests) |
 | **RF10** | Field Description | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF10 - Field Description Tests](RF10‐FieldDescriptionTests) |
 | **RF35** | Risk Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF35 - Risk Verification Tests](RF35‐RiskVerificationTests) |
 | **RF41** | Work Performance Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF41 - Work Performance Report Tests](RF41‐WorkPerformanceReportTests) |
