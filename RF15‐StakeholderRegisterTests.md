@@ -13,7 +13,7 @@ Verifies the creation of a new stakeholder with default Internal type and Author
 * **Scenario Code:** `@StakeholderScenery01`
 * **Gherkin Syntax:**
 ```gherkin
-  @StakeholderScenery01 @KnownBug
+  @StakeholderScenery01
   Scenario Outline: Register a stakeholder with default Type and Role (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -48,7 +48,7 @@ Tests registering an external stakeholder by selecting "Externo" from the type d
 * **Scenario Code:** `@StakeholderScenery02`
 * **Gherkin Syntax:**
 ```gherkin
-  @StakeholderScenery02 @KnownBug
+  @StakeholderScenery02
   Scenario Outline: Register a stakeholder with Type = External (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -85,7 +85,7 @@ Verifies stakeholder creation when selecting a non-default role (Project Manager
 * **Scenario Code:** `@StakeholderScenery03`
 * **Gherkin Syntax:**
 ```gherkin
-  @StakeholderScenery03 @KnownBug
+  @StakeholderScenery03
   Scenario Outline: Register a stakeholder with a non-default Role (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
