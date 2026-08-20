@@ -126,9 +126,6 @@ Validates adding multiple records consecutively using the "Keep Modal Open" chec
 ### 6. Validation Rules
 Verifies that submitting an empty form generates validation warnings.
 
-> [!WARNING]
-> **Known Bug (`@KnownBug`):** Empty records momentarily appear in the list after triggering a validation error on the modal, instead of failing cleanly without state changes.
-
 * **Scenario Code:** `@AssumptionsScenery06`
 * **Gherkin Syntax:**
   ```gherkin

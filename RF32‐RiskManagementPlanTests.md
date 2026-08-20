@@ -37,14 +37,13 @@ Verifies the complete cycle of saving the primary Risk Management Plan data in a
 ---
 
 ### 1b. Edit Risk Management Plan successfully
-Validates that an existing Risk Management Plan can be updated. Marked as Known Bug due to duplication error thrown by the backend.
+Validates that an existing Risk Management Plan can be updated.
 
 * **Scenario Code:** `@RiskManagementPlanScenery01b`
 * **Gherkin Syntax:**
 ```gherkin
-  @RiskManagementPlanScenery01b @KnownBug
+  @RiskManagementPlanScenery01b
   Scenario Outline: Edit Risk Management Plan successfully (<locale>)
-    # Known Bug: Cannot edit the plan. When clicking save, the backend returns "risks_management_plan.duplicated".
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
     When the user navigates to the Risk Management Plan phase

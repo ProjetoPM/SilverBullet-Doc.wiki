@@ -85,9 +85,6 @@ Checks the happy-path invitation flow to a newly created workspace using an emai
 ### 3b. Fail to Invite Yourself to the Workspace
 Checks if the system correctly rejects self-invitation attempts.
 
-> [!WARNING]
-> **Known Bug (`@KnownBug`):** The system currently does not enforce the business rule preventing a user from inviting themselves. This test explicitly checks for the "You cannot add yourself" rule and will fail until backend validation is added.
-
 * **Scenario Code:** `@WorkspaceScenery03b`
 * **Gherkin Syntax:**
   ```gherkin

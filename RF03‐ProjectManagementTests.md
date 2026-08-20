@@ -112,9 +112,6 @@ Checks the happy-path invitation flow to a newly created project using an email 
 ### 3b. Fail to Invite Yourself to the Project
 Checks if the system correctly rejects self-invitation attempts.
 
-> [!WARNING]
-> **Known Bug (`@KnownBug`):** The system currently does not enforce the business rule preventing a user from inviting themselves. This test explicitly checks for the "You cannot add yourself" rule and will fail until backend validation is added.
-
 * **Scenario Code:** `@ProjectScenery03b`
 * **Gherkin Syntax:**
   ```gherkin

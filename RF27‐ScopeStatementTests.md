@@ -118,12 +118,12 @@ Tests the capability to modify the primary Scope Statement data using the persis
 ---
 
 ### 2. Manage Delivery successfully
-Validates the process of adding a new delivery and its criteria to an existing project (ProjectForTests), and immediately deleting it to maintain test environment cleanliness. Marked as a known bug due to generic toast notifications and a React state synchronization bug in the Criteria input field that ignores the last character typed.
+Validates the process of adding a new delivery and its criteria to an existing project (ProjectForTests), and immediately deleting it to maintain test environment cleanliness.
 
 * **Scenario Code:** `@ScopeStatementScenery02`
 * **Gherkin Syntax:**
 ```gherkin
-  @ScopeStatementScenery02 @KnownBug
+  @ScopeStatementScenery02
   Scenario Outline: Manage Delivery successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -140,7 +140,6 @@ Validates the process of adding a new delivery and its criteria to an existing p
     Then the system verifies that the text "<delete_toast>" is visible
     And the user closes the browser
 
-    # Known Bug: Toasts are standard generic ones instead of custom messages
     Examples:
       | locale     | create_toast                  | delete_toast     |
       | Portuguese | Entrega criada com sucesso    | Entrega deletada |
@@ -150,12 +149,12 @@ Validates the process of adding a new delivery and its criteria to an existing p
 ---
 
 ### 3. Edit Delivery successfully
-Tests the capability to modify an existing delivery's attributes using the first available delivery in the persistent test project. Marked as a known bug due to generic toast notifications and the aforementioned React state sync bug on inputs.
+Tests the capability to modify an existing delivery's attributes using the first available delivery in the persistent test project.
 
 * **Scenario Code:** `@ScopeStatementScenery03`
 * **Gherkin Syntax:**
 ```gherkin
-  @ScopeStatementScenery03 @KnownBug
+  @ScopeStatementScenery03
   Scenario Outline: Edit Delivery successfully (<locale>)
     Given the user switches the application language to "<locale>"
     And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
@@ -167,7 +166,6 @@ Tests the capability to modify an existing delivery's attributes using the first
     Then the system verifies that the text "<update_toast>" is visible
     And the user closes the browser
 
-    # Known Bug: Toasts are standard generic ones instead of custom messages
     Examples:
       | locale     | update_toast       |
       | Portuguese | Entrega atualizada |
