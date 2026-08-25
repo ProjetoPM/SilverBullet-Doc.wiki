@@ -206,7 +206,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF16** | Project Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF16 - Project Management Plan Tests](RF16‐ProjectManagementPlanTests) |
 | **RF17** | Requirements Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
 | **RF18** | Requirements Documentation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
-| **RF19** | Activities | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
+| **RF19** | Activities | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
 | **RF20** | Physical Resources | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
 | **RF21** | Activity Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
 | **RF22** | Physical Resource Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
