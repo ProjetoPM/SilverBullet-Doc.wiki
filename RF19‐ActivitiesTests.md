@@ -82,7 +82,7 @@ Scenario: Developer cannot move Activity to Backlog or Completed
   And the system verifies that the element "Activities.optStatusCompleted" is disabled
   And the user closes the browser
 
-  # Known Bug: manual verification required — confirm whether Backlog/Completed
+  
   # options are actually blocked for Developer role or only visually present
 ```
 ---
