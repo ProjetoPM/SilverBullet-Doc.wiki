@@ -330,7 +330,7 @@ Feature: Gantt Chart
 ---
 
 ## 🔗 Related Resources
-* [Activities](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC26)
+* [Gantt Chart](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC26)
 * [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
 * [Testing Framework Overview](AutomatedTestingFramework)
 * [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
