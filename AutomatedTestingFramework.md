@@ -239,7 +239,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF40** | Issue Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
 | **RF45** | Team Appointment Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
 | **RF46** | Change Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
-| **RF48** | Stakeholder Remuneration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
+| **RF48** | Stakeholder Remuneration | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
 | **RF49** | Stakeholder Groups | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
 | **RF50** | Team Evaluation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
 | **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
@@ -271,7 +271,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF59** | Feedback Center — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
 | **RF60** | Feedback Center — Professor | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF60 - Feedback Center — Professor Tests](RF60‐FeedbackCenterProfessorTests) |
 | **RF65** | Project General Dashboard | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF65 - Project General Dashboard Tests](RF65‐ProjectGeneralDashboardTests) |
-| **RF69** | Stakeholder Costs | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
+| **RF69** | Stakeholder Costs | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF69 - Stakeholder Costs Tests](RF69‐StakeholderCostsTests) |
 | **RF70** | Feedback | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF70 - Feedback Tests](RF70‐FeedbackTests) |
 
 [🔝 Return to Roadmap](#roadmap)
