@@ -233,7 +233,7 @@ The test cases are grouped below according to their respective project phases.
 | :--- | :--- | :--- | :--- |
 | **RF24** | Kanban — Manager | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF24 - Kanban — Manager Tests](RF24‐KanbanManagerTests) |
 | **RF25** | Kanban — Developer | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF25 - Kanban — Developer Tests](RF25‐KanbanDeveloperTests) |
-| **RF26** | Gantt Chart | ![E2E Pending](https://img.shields.io/badge/E2E-Pending-lightgrey?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
+| **RF26** | Gantt Chart | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF26 - Gantt Chart Tests](RF26‐GanttChartTests) |
 | **RF33** | Risk Register | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF33 - Risk Register Tests](RF33‐RiskRegisterTests) |
 | **RF34** | Risk Responses | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF34 - Risk Responses Tests](RF34‐RiskResponsesTests) |
 | **RF40** | Issue Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF40 - Issue Log Tests](RF40‐IssueLogTests) |
