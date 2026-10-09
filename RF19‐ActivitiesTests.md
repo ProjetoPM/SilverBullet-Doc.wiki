@@ -1,353 +1,311 @@
 # RF19 - Activities
 
-Validates the automation of the Activities module, verifying EAP hierarchy navigation, inline editing, activity creation, dependencies, progress checklist, deletion, toolbox field management, feedback, and read-only permissions.
+Validates the automation of the Activities module, verifying activity creation through the full form, Work Management (hours and finances per stakeholder), stakeholder cost line removal, form editing, inline editing, and required field validation.
 
 ## 📋 Scenarios and Gherkin Specifications
 
-### 1. List and navigate the EAP hierarchy
-Verifies that the Activities module renders the nested EAP (WBS) list, and that a Work Package can be expanded to reveal its child Activities.
+### 1. Create an Activity successfully
+Verifies the complete flow of creating a new Activity via the full form, covering name, Work Package, description, phase, milestone, a single responsible stakeholder, status, estimated start/end dates, and estimated duration in hours.
 
 * **Scenario Code:** `@ActivitiesScenery01`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery01
-Scenario: List and navigate the EAP hierarchy
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+Scenario Outline: Create an Activity successfully (<locale>)
+  Given the user switches the application language to "<locale>"
+  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  Then the system verifies that the element "Activities.btnExpandWorkPackage" is visible
-  And the user clicks on "Activities.btnExpandWorkPackage"
-  Then the system verifies that the text "<child_activity_name>" is visible
+  And the user clicks on "Activities.btnNewActivities"
+  And the user puts "Automated Test Activity" on "Activities.txtName"
+  And the user clicks on "Activities.btnOpenPack"
+  And the user clicks on "Activities.btnSelectPack"
+  And the user types "Activity created by automated test" on rich editor "Activities.txtDescription"
+  And the user clicks on "Activities.btnOpenPhase"
+  And the user clicks on "Activities.btnSelectPhase"
+  And the user clicks on "Activities.btnOpenMilestone"
+  And the user clicks on "Activities.btnSelectMilestone"
+  And the user presses the key "Escape"
+  And the user clicks on "Activities.btnOpenStakeholder"
+  And the user clicks on "Activities.btnSelectStakeholder"
+  And the user presses the key "Escape"
+  And the user clicks on "Activities.btnOpenStatus"
+  And the user clicks on "Activities.btnSelectStatus"
+  And the user presses the key "Escape"
+  And the user clicks on "Activities.btnCalendar"
+  And the user clicks on "Activities.btnDayStart"
+  And the user clicks on "Activities.btnCalendarr"
+  And the user clicks on "Activities.btnDayFinal"
+  And the user clicks on "Activities.btnOpenTimeWork"
+  And the user puts "10" on "Activities.txtEstimatedTime"
+  And the user clicks on "Activities.btnSave"
+  Then the system verifies that the text "<save_toast>" is visible
   And the user closes the browser
+
+  Examples:
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
-### 2. Inline edit — Work Package name
-Validates that the Work Package name can be edited directly in the nested list view.
+### 2. Create an Activity filling the Work Management section
+Validates the Work Management section (Flow 3.4) during activity creation: hourly rate, overtime percentage, estimated hours, realized hours, and realized overtime hours of the assigned stakeholder. The created Activity is deleted at the end as cleanup.
 
 * **Scenario Code:** `@ActivitiesScenery02`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery02
-Scenario: Inline edit Work Package name
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+Scenario Outline: Create an Activity filling the Work Management section (<locale>)
+  Given the user switches the application language to "<locale>"
+  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.txtWorkPackageNameInline"
-  And the user puts "Pacote Editado" on "Activities.txtWorkPackageNameInline"
-  Then the system verifies that the text "Pacote Editado" is visible
+  And the user clicks on "Activities.btnNewActivities"
+  And the user puts "Automated Work Management Activity" on "Activities.txtName"
+  And the user clicks on "Activities.btnOpenPack"
+  And the user clicks on "Activities.btnPack"
+  And the user types "Activity with work management" on rich editor "Activities.txtDescription"
+  And the user clicks on "Activities.btnOpenPhase"
+  And the user clicks on "Activities.btnSelectPhase"
+  And the user clicks on "Activities.btnOpenMilestone"
+  And the user clicks on "Activities.btnSelectMilestone"
+  And the user clicks on "Activities.btnOpenStakeholder"
+  And the user clicks on "Activities.btnSelectStakeholder"
+  And the user clicks on "Activities.btnOpenStatus"
+  And the user clicks on "Activities.btnSelectStatus"
+  And the user clicks on "Activities.btnCalendar"
+  And the user clicks on "Activities.btnDayStart"
+  And the user clicks on "Activities.btnCalendarr"
+  And the user clicks on "Activities.btnDayFinal"
+  And the user clicks on "Activities.btnOpenTimeWork"
+  And the user puts "50" on "Activities.txtTime"
+  And the user puts "30" on "Activities.txtExtraTime"
+  And the user puts "20" on "Activities.txtEstimatedTime"
+  And the user puts "15" on "Activities.txtRealizedTime"
+  And the user puts "5" on "Activities.txtOvertime"
+  And the user clicks on "Activities.btnSave"
+  Then the system verifies that the text "<save_toast>" is visible
+  And the user clicks on "Activities.btnDelete"
+  And the user clicks on "Activities.btnConfirmDelete"
   And the user closes the browser
+
+  Examples:
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
-### 3. Inline edit — Activity fields
-Validates that an Activity's name, status, estimated dates, and Management/Development toggle can be edited directly in the list without opening the full form.
+### 3. Remove a stakeholder cost line from the Work Management section
+Validates that the cost line of an assigned stakeholder can be removed from the Work Management section, making its hour inputs no longer available.
 
 * **Scenario Code:** `@ActivitiesScenery03`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery03
-Scenario: Inline edit Activity fields
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+Scenario Outline: Remove a stakeholder cost line from the Work Management section (<locale>)
+  Given the user switches the application language to "<locale>"
+  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnExpandWorkPackage"
-  And the user clicks on "Activities.txtActivityNameInline"
-  And the user puts "Atividade Editada" on "Activities.txtActivityNameInline"
-  And the user clicks on "Activities.sellStatusInline"
-  And the user selects "<status>" on dropdown "Activities.sellStatusInline"
-  And the user clicks on "Activities.btnToggleManagementDevInline"
-  Then the system verifies that the text "Atividade Editada" is visible
+  And the user clicks on "Activities.btnNewActivities"
+  And the user clicks on "Activities.btnOpenStakeholder"
+  And the user clicks on "Activities.btnSelectStakeholder"
+  And the user clicks on "Activities.btnOpenTimeWork"
+  And the user clicks on "Activities.btnCost"
+  And the user clicks on "Activities.btnDeleteCost"
+  Then the system verifies that the element "Activities.txtEstimatedTime" is not visible
   And the user closes the browser
+
+  Examples:
+    | locale     |
+    | Portuguese |
+    | English    |
 ```
 ---
 
-### 4. Developer cannot move Activity to Backlog or Completed
-Ensures that a Developer user can only move an Activity between To Do, In Progress, and In Review, and cannot transition to/from Backlog or Completed.
+### 4. Edit an Activity successfully through the form
+Validates that an existing Activity can be edited through the full form and saved, with a confirmation toast displayed after the update.
 
 * **Scenario Code:** `@ActivitiesScenery04`
 * **Gherkin Syntax:**
 ```gherkin
-@ActivitiesScenery04 @KnownBug
-Scenario: Developer cannot move Activity to Backlog or Completed
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user logs out
-  And the user waits for 2 seconds
-  And the user logs in as "deividbeise@gmail.com" with password "533114Deivid"
-  And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
-  And the user waits for 2 seconds
+@ActivitiesScenery04
+Scenario Outline: Edit an Activity successfully through the form (<locale>)
+  Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnExpandWorkPackage"
-  And the user clicks on "Activities.sellStatusInline"
-  Then the system verifies that the element "Activities.optStatusBacklog" is disabled
-  And the system verifies that the element "Activities.optStatusCompleted" is disabled
+  And the user clicks on "Activities.btnEdit"
+  And the user puts "Updated Activity Name" on "Activities.txtName"
+  And the user clicks on "Activities.btnSave"
+  Then the system verifies that the text "<update_toast>" is visible
   And the user closes the browser
 
-  
-  # options are actually blocked for Developer role or only visually present
+  Examples:
+    | locale     | update_toast                     |
+    | Portuguese | Atividade atualizada com sucesso |
+    | English    | Activity updated successfully    |
 ```
 ---
 
-### 5. Create a new Activity successfully
-Verifies the complete flow of creating a new Activity via the full form, covering identification fields, a single responsible stakeholder, estimated dates, and estimated duration in hours. Known Bug added as BR12 (Work Package auto-consolidation) is not implemented, so the parent Work Package does not reflect this new Activity's dates/status automatically.
+### 5. Edit the Activity name inline on the table
+Validates that the Activity name can be edited directly in the table view (inline edition), without opening the full form.
 
 * **Scenario Code:** `@ActivitiesScenery05`
 * **Gherkin Syntax:**
 ```gherkin
-@ActivitiesScenery05 @KnownBug
-Scenario Outline: Create a new Activity successfully (<locale>)
+@ActivitiesScenery05
+Scenario Outline: Edit the Activity name inline on the table (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnNewActivity"
-  And the user puts "<name>" on "Activities.txtName"
-  And the user selects "<work_package>" on dropdown "Activities.sellWorkPackage"
-  And the user types "<description>" on rich editor "Activities.txtDescription"
-  And the user selects "<phase>" on dropdown "Activities.sellPhase"
-  And the user selects "<status>" on dropdown "Activities.sellStatus"
-  And the user selects tag option "<responsible>" on field "Activities.sellResponsible"
-  And the user types "<estimated_start>" into date segment "Activities.dtEstimatedStart"
-  And the user types "<estimated_end>" into date segment "Activities.dtEstimatedEnd"
-  And the user puts "<estimated_hours>" on "Activities.txtEstimatedDurationHours"
-  And the user clicks on "Activities.btnSave"
-  Then the system verifies that the text "<save_toast>" is visible
+  And the user clicks on "Activities.btnNameLine"
+  And the user puts "Inline Updated Name" on "Activities.btnNameLine"
+  And the user presses the key "Enter"
+  Then the system verifies that the text "<update_toast>" is visible
   And the user closes the browser
 
-  # Known Bug: BR12 (bottom-up Work Package status/date recalculation) is not
-  # implemented — the parent Work Package does not reflect this new Activity's
-  # dates/status automatically.
   Examples:
-    | locale     | name              | work_package | description | phase        | status  | responsible | estimated_start | estimated_end | estimated_hours | save_toast                      |
-    | Portuguese | Atividade Teste   | Pacote 1     | Teste       | Planejamento | A Fazer | Teste       | 10012026        | 20012026       | 8                | Atividade criada com sucesso    |
-    | English    | Test Activity     | Package 1    | Test        | Planning     | To Do   | Teste       | 10012026        | 20012026       | 8                | Activity created successfully   |
+    | locale     | update_toast                     |
+    | Portuguese | Atividade atualizada com sucesso |
+    | English    | Activity updated successfully    |
 ```
 ---
 
-### 6. Validate EAP ID is auto-generated on creation
-Confirms that, upon selecting a parent Work Package, the EAP ID field is automatically populated without manual input.
+### 6. Try to create an Activity with all fields empty
+Ensures that the system blocks the creation of an Activity when the form is submitted with all fields empty, and that no success toast is displayed.
 
 * **Scenario Code:** `@ActivitiesScenery06`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery06
-Scenario Outline: Validate EAP ID is auto-generated (<locale>)
+Scenario Outline: Try to create an Activity with all fields empty (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnNewActivity"
-  And the user selects "<work_package>" on dropdown "Activities.sellWorkPackage"
-  Then the system verifies that the element "Activities.txtEapId" is not empty
+  And the user clicks on "Activities.btnNewActivities"
+  And the user clicks on "Activities.btnSave"
+  And the user waits for 2 seconds
+  Then the system verifies that the text "<save_toast>" is not visible
   And the user closes the browser
 
   Examples:
-    | locale     | work_package |
-    | Portuguese | Pacote 1     |
-    | English    | Package 1    |
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
-### 7. Create and invert an Activity Dependency
-Validates the creation of a dependency link between two activities, including the {Invert} action described in BR10.
+### 7. Try to create an Activity without the name
+Ensures that the system blocks the creation of an Activity when the required Name field is left empty, even if all other required fields are filled.
 
 * **Scenario Code:** `@ActivitiesScenery07`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery07
-Scenario Outline: Create and invert an Activity Dependency (<locale>)
+Scenario Outline: Try to create an Activity without the name (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnEdit"
-  And the user clicks on "Activities.btnNewDependency"
-  And the user selects tag option "<target_activity>" on field "Activities.sellDependencyTargetActivity"
-  And the user selects "<dependency_type>" on dropdown "Activities.sellDependencyType"
-  And the user puts "<lead_lag>" on "Activities.txtDependencyLeadLag"
-  And the user clicks on "Activities.btnInvertDependency"
-  And the user clicks on "Activities.btnCloseDependency"
+  And the user clicks on "Activities.btnNewActivities"
+  And the user clicks on "Activities.btnOpenPack"
+  And the user clicks on "Activities.btnPack"
+  And the user types "Activity without name" on rich editor "Activities.txtDescription"
+  And the user clicks on "Activities.btnOpenPhase"
+  And the user clicks on "Activities.btnSelectPhase"
+  And the user clicks on "Activities.btnOpenMilestone"
+  And the user clicks on "Activities.btnSelectMilestone"
+  And the user clicks on "Activities.btnOpenStakeholder"
+  And the user clicks on "Activities.btnSelectStakeholder"
+  And the user clicks on "Activities.btnOpenStatus"
+  And the user clicks on "Activities.btnSelectStatus"
+  And the user clicks on "Activities.btnCalendar"
+  And the user clicks on "Activities.btnDayStart"
+  And the user clicks on "Activities.btnCalendarr"
+  And the user clicks on "Activities.btnDayFinal"
   And the user clicks on "Activities.btnSave"
-  Then the system verifies that the text "<save_toast>" is visible
+  And the user waits for 2 seconds
+  Then the system verifies that the text "<save_toast>" is not visible
   And the user closes the browser
 
   Examples:
-    | locale     | target_activity | dependency_type | lead_lag | save_toast                        |
-    | Portuguese | Atividade Teste | FS               | 1        | Atividade atualizada com sucesso  |
-    | English    | Test Activity   | FS               | 1        | Activity updated successfully     |
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
-### 8. Register Activity Progress checklist
-Validates that the Activity Progress modal restricts the RichEditor to a checklist format, and that checklist items can be created and saved with the activity.
+### 8. Try to create an Activity without a Work Package
+Validates BR04: an Activity cannot exist independently at the root level, so the system must block its creation when no parent Work Package is selected.
 
 * **Scenario Code:** `@ActivitiesScenery08`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery08
-Scenario Outline: Register Activity Progress checklist (<locale>)
+Scenario Outline: Try to create an Activity without a Work Package (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnEdit"
-  And the user clicks on "Activities.btnActivityProgress"
-  And the user types "<checklist_item>" on rich editor "Activities.txtProgressChecklist"
-  And the user clicks on "Activities.btnCloseProgress"
+  And the user clicks on "Activities.btnNewActivities"
+  And the user puts "Activity without work package" on "Activities.txtName"
+  And the user types "Activity without work package" on rich editor "Activities.txtDescription"
+  And the user clicks on "Activities.btnOpenPhase"
+  And the user clicks on "Activities.btnSelectPhase"
+  And the user clicks on "Activities.btnOpenMilestone"
+  And the user clicks on "Activities.btnSelectMilestone"
+  And the user clicks on "Activities.btnOpenStakeholder"
+  And the user clicks on "Activities.btnSelectStakeholder"
+  And the user clicks on "Activities.btnOpenStatus"
+  And the user clicks on "Activities.btnSelectStatus"
   And the user clicks on "Activities.btnSave"
-  Then the system verifies that the text "<save_toast>" is visible
+  And the user waits for 2 seconds
+  Then the system verifies that the text "<save_toast>" is not visible
   And the user closes the browser
 
   Examples:
-    | locale     | checklist_item | save_toast                        |
-    | Portuguese | Tarefa 1        | Atividade atualizada com sucesso  |
-    | English    | Task 1          | Activity updated successfully     |
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
-### 9. Delete an Activity successfully
-Validates the deletion flow of an Activity/Work Package, confirming that child activities are also removed when a Work Package with children is deleted.
+### 9. Try to create an Activity with a whitespace-only name
+Ensures that the system treats whitespace-only text in the Name and Description fields as empty, blocking the creation of the Activity.
 
-* **Scenario Code:** `@ActivitiesScenery09`
+* **Scenario Code:** `@[Activities](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC19)Scenery09`
 * **Gherkin Syntax:**
 ```gherkin
 @ActivitiesScenery09
-Scenario Outline: Delete an Activity successfully (<locale>)
+Scenario Outline: Try to create an Activity with a whitespace-only name (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
+  And the user puts "Atividade" on "Activities.txtCardActivities"
   And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnDelete"
-  And the user clicks on "Activities.btnConfirmDelete"
-  Then the system verifies that the text "<delete_toast>" is visible
-  And the user closes the browser
-
-  Examples:
-    | locale     | delete_toast                   |
-    | Portuguese | Atividade excluída com sucesso |
-    | English    | Activity deleted successfully  |
-```
----
-
-### 10. Manage optional fields via Toolbox
-Validates that optional fields can be shown/hidden in the Activity form via the Toolbox.
-
-* **Scenario Code:** `@ActivitiesScenery10`
-* **Gherkin Syntax:**
-```gherkin
-@ActivitiesScenery10
-Scenario: Manage optional fields via Toolbox
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnNewActivity"
-  And the user clicks on "Activities.btnToolbox"
-  And the user clicks on "Activities.chkOptionalFieldTags"
-  And the user clicks on "Activities.btnCloseToolbox"
-  Then the system verifies that the element "Activities.sellTags" is visible
-  And the user closes the browser
-```
----
-
-### 11. Submit Feedback on an Activity as a Professor
-Validates that the Stakeholder profile can successfully submit feedback on a specific Activity record, with a confirmation toast displayed after sending.
-
-* **Scenario Code:** `@ActivitiesScenery11`
-* **Gherkin Syntax:**
-```gherkin
-@ActivitiesScenery11
-Scenario Outline: Submit Feedback on an Activity as a Professor (<locale>)
-  Given the user switches the application language to "<locale>"
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user logs out
-  And the user waits for 2 seconds
-  And the user logs in as "testestakeholder" with password "testestakeholder"
-  And the user switches the application language to "<locale>"
-  And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
-  And the user waits for 2 seconds
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnEdit"
-  And the user clicks on "Activities.btnFeedback"
-  And the user types timestamped text "Great activity! " on rich editor "Activities.txtComments"
-  And the user clicks on "Activities.btnSendFeedback"
-  Then the system verifies that the text "<feedback_toast>" is visible
-  And the user closes the browser
-
-  Examples:
-    | locale     | feedback_toast                  |
-    | Portuguese | Feedback atualizado com sucesso |
-    | English    | Feedback updated successfully   |
-```
----
-
-### 12. View as a read-only Sponsor
-Ensures that a Sponsor viewing an Activity they are not assigned to sees all fields, toggles, popups, and the Save action disabled.
-
-* **Scenario Code:** `@ActivitiesScenery12`
-* **Gherkin Syntax:**
-```gherkin
-@ActivitiesScenery12
-Scenario: View as a read-only Sponsor
-  Given the user switches the application language to "Portuguese"
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user logs out
-  And the user waits for 2 seconds
-  And the user logs in as "testesec" with password "testesec"
-  And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
-  And the user waits for 2 seconds
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnEdit"
-  Then the system verifies that the element "Activities.btnSave" is disabled
-  And the user closes the browser
-```
----
-
-### 13. Management Activities are invisible to Developer role
-Ensures that Activities marked as "Management" (as opposed to "Development") are completely hidden from actors with only the Developer profile.
-
-* **Scenario Code:** `@ActivitiesScenery13`
-* **Gherkin Syntax:**
-```gherkin
-@ActivitiesScenery13
-Scenario: Management Activities are invisible to Developer role
-  Given the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user logs out
-  And the user waits for 2 seconds
-  And the user logs in as "deividbeise@gmail.com" with password "533114Deivid"
-  And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
-  And the user waits for 2 seconds
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  Then the system verifies that the text "<management_activity_name>" is not visible
-  And the user closes the browser
-```
----
-
-### 14. Estimated End Date must be after Estimated Start Date
-Validates that the system blocks or flags an Estimated End Date earlier than the Estimated Start Date.
-
-* **Scenario Code:** `@ActivitiesScenery14`
-* **Gherkin Syntax:**
-```gherkin
-@ActivitiesScenery14
-Scenario Outline: Estimated End Date must be after Estimated Start Date (<locale>)
-  Given the user switches the application language to "<locale>"
-  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
-  And the user clicks on "Activities.btnCardActivities"
-  And the user clicks on "Activities.btnNewActivity"
-  And the user types "<estimated_start>" into date segment "Activities.dtEstimatedStart"
-  And the user types "<estimated_end>" into date segment "Activities.dtEstimatedEnd"
+  And the user clicks on "Activities.btnNewActivities"
+  And the user puts " " on "Activities.txtName"
+  And the user clicks on "Activities.btnOpenPack"
+  And the user clicks on "Activities.btnPack"
+  And the user types " " on rich editor "Activities.txtDescription"
   And the user clicks on "Activities.btnSave"
-  Then the system verifies that the text "<validation_msg>" is visible
+  And the user waits for 2 seconds
+  Then the system verifies that the text "<save_toast>" is not visible
   And the user closes the browser
 
   Examples:
-    | locale     | estimated_start | estimated_end | validation_msg                                                |
-    | Portuguese | 20012026        | 10012026       | Data de término deve ser igual ou posterior à data de início |
-    | English    | 20012026        | 10012026       | End date must be equal to or later than start date           |
+    | locale     | save_toast                    |
+    | Portuguese | Atividade criada com sucesso  |
+    | English    | Activity created successfully |
 ```
 ---
 
 ## 🔗 Related Resources
 * [Activities](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/UC19)
-* [Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
-* [Testing Framework Overview](AutomatedTestingFramework)
-* [Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
+* [[Return to Functional Requirements](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)](https://github.com/ProjetoPM/SilverBullet-Doc/wiki/FunctionRequirements)
+* [[Testing Framework Overview](https://claude.ai/chat/AutomatedTestingFramework)](AutomatedTestingFramework)
+* [[Home](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)](https://github.com/ProjetoPM/SilverBullet-Doc/wiki)
