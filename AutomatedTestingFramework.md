@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **73 RFs** | **38 RFs** | **5 RFs** | **12 RFs** | **18 RFs** | **52.1%** |
+| **73 RFs** | **39 RFs** | **5 RFs** | **12 RFs** | **17 RFs** | **53.4%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -21,10 +21,10 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 
 ```mermaid
 pie title E2E Test Automation Progress
-    "Automated & Documented" : 38
+    "Automated & Documented" : 39
     "E2E Ready / Pending" : 5
     "Blocked (In Dev / Refactoring)" : 12
-    "Blocked (Pending Implementation)" : 18
+    "Blocked (Pending Implementation)" : 17
 ```
 
 <a name="roadmap"></a>
@@ -42,7 +42,7 @@ flowchart LR
     P1["Initiation<br>(100% - 8/8 RFs)<br>✅ Completed"]:::done
     P2["Planning<br>(62% - 13/21 RFs)<br>🚧 In Progress"]:::inprogress
     P3["Execution<br>(46% - 6/13 RFs)<br>🚧 In Progress"]:::inprogress
-    P4["Monitoring<br>(32% - 7/22 RFs)<br>🚧 In Progress"]:::inprogress
+    P4["Monitoring<br>(36% - 8/22 RFs)<br>🚧 In Progress"]:::inprogress
     P5["Closing<br>(75% - 3/4 RFs)<br>🚧 In Progress"]:::inprogress
     P6["Platform / General<br>(0% - 0/5 RFs)<br>⏳ Pending"]:::pending
 
@@ -82,9 +82,9 @@ gantt
     Blocked (4) :2026-07-01, 2026-07-25
 
     section Monitoring
-    Automated (7) :active, 2026-07-25, 2026-09-01
+    Automated (8) :active, 2026-07-25, 2026-09-01
     Ready (2) :crit, 2026-09-01, 2026-09-22
-    Blocked (13) :2026-09-22, 2026-10-20
+    Blocked (12) :2026-09-22, 2026-10-20
 
     section Closing
     Automated (3) :active, 2026-10-20, 2026-11-25
@@ -265,7 +265,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF44** | Quality Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
 | **RF51** | Human Resource Breakdown Structure | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
 | **RF52** | Physical Resource Breakdown Structure | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
-| **RF53** | Cost Dashboard | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
+| **RF53** | Cost Dashboard | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
 | **RF57** | Change History — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
 | **RF58** | Change History — Professor | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF58 - Change History — Professor Tests](RF58‐ChangeHistoryProfessorTests) |
 | **RF59** | Feedback Center — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF59 - Feedback Center — Manager Tests](RF59‐FeedbackCenterManagerTests) |
