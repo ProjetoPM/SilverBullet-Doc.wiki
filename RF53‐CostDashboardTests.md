@@ -270,12 +270,12 @@ Scenario Outline: View the Cost Dashboard as a Professor (<locale>)
 ---
 
 ### 12. Submit Feedback on the Cost Dashboard as a Professor
-Verifies that a Professor can evaluate the project's financial management through the Feedback action (Flow 3.3, UC70). Tagged `@KnownBug` because the Feedback action is not available on the Cost Dashboard yet.
+Verifies that a Professor can evaluate the project's financial management through the Feedback action below the overview column (Flow 3.3, UC70); the other roles can only read the feedback.
 
 * **Scenario Code:** `@CostDashboardScenery12`
 * **Gherkin Syntax:**
 ```gherkin
-@CostDashboardScenery12 @KnownBug
+@CostDashboardScenery12
 Scenario Outline: Submit Feedback on the Cost Dashboard as a Professor (<locale>)
   When the user logs out
   And the user puts credentials for user "testprofessor" with password "testprofessor"
