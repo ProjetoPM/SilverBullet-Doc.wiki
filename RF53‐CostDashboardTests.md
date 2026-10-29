@@ -82,7 +82,7 @@ Scenario Outline: Calculate the variances and forecasts (<locale>)
 ---
 
 ### 4. Rate the performance indices on the five gauge levels
-Validates BR05: each performance index (SPI, CPI, TCPI) is displayed with its value and the matching rating level on its own gauge. The TCPI scale is inverted, since values above 1 mean the remaining work must be done more efficiently: Excellent ≤ 0.8, Good ≤ 1.0, Regular ≤ 1.1, Poor ≤ 1.2 and Bad above 1.2, so the seeded 1.17 is Poor.
+Validates BR05: each performance index (SPI, CPI, TCPI) is displayed with its value and the matching rating level on its own gauge. The TCPI scale is inverted, since values above 1 mean the remaining work must be done more efficiently: Excellent < 0.8, Good from 0.8 to 1.0, Regular ≤ 1.1, Poor ≤ 1.2 and Bad above 1.2, so the seeded 1.17 is Poor.
 
 * **Scenario Code:** `@CostDashboardScenery04`
 * **Gherkin Syntax:**
