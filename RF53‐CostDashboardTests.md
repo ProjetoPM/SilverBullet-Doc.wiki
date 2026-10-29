@@ -82,7 +82,7 @@ Scenario Outline: Calculate the variances and forecasts (<locale>)
 ---
 
 ### 4. Rate the performance indices on the five gauge levels
-Validates BR05: each performance index (SPI, CPI, TCPI) is displayed with its value and the matching rating level on the gauge.
+Validates BR05: each performance index (SPI, CPI, TCPI) is displayed with its value and the matching rating level on its own gauge. The TCPI scale is inverted, since values above 1 mean the remaining work must be done more efficiently: Excellent ≤ 0.8, Good ≤ 1.0, Regular ≤ 1.1, Poor ≤ 1.2 and Bad above 1.2, so the seeded 1.17 is Poor.
 
 * **Scenario Code:** `@CostDashboardScenery04`
 * **Gherkin Syntax:**
@@ -93,17 +93,17 @@ Scenario Outline: Rate the performance indices on the five gauge levels (<locale
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "CostDashboardForTests"
   When the user navigates to the Cost Dashboard phase
   Then the system verifies that the text "<spi_value>" is visible
-  And the system verifies that the text "<spi_level>" is visible
+  And the system verifies if the user matches "<spi_level>" on "CostDashboardPage.lblSpiLevel"
   And the system verifies that the text "<cpi_value>" is visible
-  And the system verifies that the text "<cpi_level>" is visible
+  And the system verifies if the user matches "<cpi_level>" on "CostDashboardPage.lblCpiLevel"
   And the system verifies that the text "<tcpi_value>" is visible
-  And the system verifies that the text "<tcpi_level>" is visible
+  And the system verifies if the user matches "<tcpi_level>" on "CostDashboardPage.lblTcpiLevel"
   And the user closes the browser
 
   Examples:
     | locale     | spi_value | spi_level | cpi_value | cpi_level | tcpi_value | tcpi_level |
-    | Portuguese | 0,40      | Péssimo   | 0,80      | Ruim      | 1,17       | Bom        |
-    | English    | 0.40      | Bad       | 0.80      | Poor      | 1.17       | Good       |
+    | Portuguese | 0,40      | Péssimo   | 0,80      | Ruim      | 1,17       | Ruim       |
+    | English    | 0.40      | Bad       | 0.80      | Poor      | 1.17       | Poor       |
 ```
 ---
 
