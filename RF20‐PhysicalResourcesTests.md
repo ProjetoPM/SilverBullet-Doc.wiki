@@ -291,6 +291,30 @@ Scenario: View a resource as a Professor without editing it
 ```
 ---
 
+### 11. View a resource as a Developer without editing it
+Verifies the Permissions Matrix: a Developer reaches the Resources tab (the only Procurement tab available to the role) and opens a resource in read-only mode, without the **{Save}** action and the payment grid actions.
+
+* **Scenario Code:** `@PhysicalResourcesScenery11`
+* **Gherkin Syntax:**
+```gherkin
+@PhysicalResourcesScenery11
+Scenario: View a resource as a Developer without editing it
+  When the user logs out
+  And the user puts credentials for user "testdeveloper" with password "testdeveloper"
+  And the user clicks on "LoginPage.btnLogin"
+  And the system verifies if the user matches "Testdeveloper" on "ProjectPage.lblUsername"
+  And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
+  And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ResourcesForTests"
+  And the user navigates to the Physical Resources phase
+  And the user clicks on "PhysicalResourcesPage.btnExpandAll"
+  And the user clicks on "PhysicalResourcesPage.btnEditByName" replacing with "Café"
+  Then the system verifies that the element "PhysicalResourcesPage.btnSave" is disabled
+  And the system verifies that the text "Pagar Tudo" is not visible
+  And the system verifies that the text "Pay All" is not visible
+  And the user closes the browser
+```
+---
+
 ## 🔗 Related Resources
 * [UC20 - Physical Resources](UC20)
 * [Return to Functional Requirements](FunctionRequirements)
