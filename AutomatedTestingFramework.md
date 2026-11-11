@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **73 RFs** | **39 RFs** | **5 RFs** | **12 RFs** | **17 RFs** | **53.4%** |
+| **73 RFs** | **39 RFs** | **5 RFs** | **13 RFs** | **16 RFs** | **53.4%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -23,8 +23,8 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 pie title E2E Test Automation Progress
     "Automated & Documented" : 39
     "E2E Ready / Pending" : 5
-    "Blocked (In Dev / Refactoring)" : 12
-    "Blocked (Pending Implementation)" : 17
+    "Blocked (In Dev / Refactoring)" : 13
+    "Blocked (Pending Implementation)" : 16
 ```
 
 <a name="roadmap"></a>
@@ -207,7 +207,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF17** | Requirements Management Plan | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF17 - Requirements Management Plan Tests](RF17‐RequirementsManagementPlanTests) |
 | **RF18** | Requirements Documentation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF18 - Requirements Documentation Tests](RF18‐RequirementsDocumentationTests) |
 | **RF19** | Activities | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF19 - Activities Tests](RF19‐ActivitiesTests) |
-| **RF20** | Physical Resources | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
+| **RF20** | Physical Resources | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF20 - Physical Resources Tests](RF20‐PhysicalResourcesTests) |
 | **RF21** | Activity Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF21 - Activity Costs Tests](RF21‐ActivityCostsTests) |
 | **RF22** | Physical Resource Costs | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF22 - Physical Resource Costs Tests](RF22‐PhysicalResourceCostsTests) |
 | **RF23** | Work Breakdown Structure (WBS) | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF23 - Work Breakdown Structure (WBS) Tests](RF23‐WorkBreakdownStructureTests) |
