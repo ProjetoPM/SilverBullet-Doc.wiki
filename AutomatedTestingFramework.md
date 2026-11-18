@@ -12,7 +12,7 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 ### 📈 General Progress
 | 📋 Total Requirements | ✅ E2E Automated | ⏳ E2E Ready / Pending | 🚧 Blocked (In Dev) | 💤 Blocked (Pending Impl) | 📊 Coverage Rate |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **73 RFs** | **39 RFs** | **5 RFs** | **13 RFs** | **16 RFs** | **53.4%** |
+| **73 RFs** | **50 RFs** | **1 RF** | **4 RFs** | **18 RFs** | **68.5%** |
 
 * **E2E Automated**: Features implemented and E2E tests automated.
 * **E2E Ready / Pending**: Features implemented in the app, but E2E tests are still pending (our direct backlog).
@@ -21,10 +21,10 @@ This dashboard provides a real-time visual overview of the E2E test coverage acr
 
 ```mermaid
 pie title E2E Test Automation Progress
-    "Automated & Documented" : 39
-    "E2E Ready / Pending" : 5
-    "Blocked (In Dev / Refactoring)" : 13
-    "Blocked (Pending Implementation)" : 16
+    "Automated & Documented" : 50
+    "E2E Ready / Pending" : 1
+    "Blocked (In Dev / Refactoring)" : 4
+    "Blocked (Pending Implementation)" : 18
 ```
 
 <a name="roadmap"></a>
@@ -40,9 +40,9 @@ flowchart LR
     classDef pending fill:#f8d7da,stroke:#dc3545,color:#721c24,stroke-width:1px;
 
     P1["Initiation<br>(100% - 8/8 RFs)<br>✅ Completed"]:::done
-    P2["Planning<br>(62% - 13/21 RFs)<br>🚧 In Progress"]:::inprogress
-    P3["Execution<br>(46% - 6/13 RFs)<br>🚧 In Progress"]:::inprogress
-    P4["Monitoring<br>(36% - 8/22 RFs)<br>🚧 In Progress"]:::inprogress
+    P2["Planning<br>(76% - 16/21 RFs)<br>🚧 In Progress"]:::inprogress
+    P3["Execution<br>(85% - 11/13 RFs)<br>🚧 In Progress"]:::inprogress
+    P4["Monitoring<br>(55% - 12/22 RFs)<br>🚧 In Progress"]:::inprogress
     P5["Closing<br>(75% - 3/4 RFs)<br>🚧 In Progress"]:::inprogress
     P6["Platform / General<br>(0% - 0/5 RFs)<br>⏳ Pending"]:::pending
 
@@ -72,19 +72,17 @@ gantt
     Automated (8) :active, 2026-01-01, 2026-02-05
 
     section Planning
-    Automated (13) :active, 2026-02-05, 2026-03-15
-    Ready (1) :crit, 2026-03-15, 2026-04-05
-    Blocked (7) :2026-04-05, 2026-05-05
+    Automated (16) :active, 2026-02-05, 2026-03-15
+    Blocked (5) :2026-03-15, 2026-05-05
 
     section Execution
-    Automated (6) :active, 2026-05-05, 2026-06-10
-    Ready (3) :crit, 2026-06-10, 2026-07-01
-    Blocked (4) :2026-07-01, 2026-07-25
+    Automated (11) :active, 2026-05-05, 2026-06-10
+    Blocked (2) :2026-06-10, 2026-07-25
 
     section Monitoring
-    Automated (8) :active, 2026-07-25, 2026-09-01
-    Ready (2) :crit, 2026-09-01, 2026-09-22
-    Blocked (12) :2026-09-22, 2026-10-20
+    Automated (12) :active, 2026-07-25, 2026-09-01
+    Ready (1) :crit, 2026-09-01, 2026-09-22
+    Blocked (9) :2026-09-22, 2026-10-20
 
     section Closing
     Automated (3) :active, 2026-10-20, 2026-11-25
