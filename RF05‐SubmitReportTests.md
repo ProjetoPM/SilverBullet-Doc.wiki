@@ -211,22 +211,21 @@ Scenario Outline: Cannot delete the only process block - Notice modal appears (<
 
 ---
 
-### 8. No permission to submit report as non-PM role - BR01
+### 8. Non-PM role cannot create a Weekly Report — BR01
 
-Logs in as a Stakeholder (teststakeholder) and attempts to submit a Weekly Report for
-ProjectForTests. Verifies that the system returns the expected permission error on Save.
-Marked `@KnownBug` because BR01 enforcement should block access at navigation level,
-not only on the Save action. Tests the error message in both languages.
+Logs in as a Stakeholder (teststakeholder) and opens the Weekly Report list of
+ProjectForTests. Per BR01, only the Project Manager can submit reports, so the
+"New Weekly Report" button is disabled for other roles and a tooltip explains why.
+Verifies the disabled button and the tooltip message in both languages.
 
 * **Scenario Code:** @WeeklyReportScenery08
 * **Gherkin Syntax:**
 
 ```gherkin
-@WeeklyReportScenery08 @KnownBug
-# Known Bug: Non-PM users can access and fill the creation form.
+@WeeklyReportScenery08
 # BR01: Only the Project Manager role can submit reports.
-# The permission error only appears on Save - access should be blocked at navigation level.
-Scenario Outline: No permission to submit report as non-PM role - BR01 (<locale>)
+# Other roles see the New button disabled, with a tooltip explaining why.
+Scenario Outline: Non-PM role cannot create a Weekly Report — BR01 (<locale>)
   When the user logs out
   And the user puts credentials for user "teststakeholder" with password "teststakeholder"
   And the user clicks on "LoginPage.btnLogin"
@@ -235,18 +234,14 @@ Scenario Outline: No permission to submit report as non-PM role - BR01 (<locale>
   And the user clicks on "WorkspacePage.btnOpenWorkspace" replacing with "WorkspaceForTests"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
   When the user navigates to the Weekly Report phase
-  And the user clicks on "WeeklyReportPage.btnNewWeeklyReport"
-  And the user selects the first option on tag field "WeeklyReportPage.txtWeeklyEvaluation"
-  And the user selects tag option "Initiating" on field "WeeklyReportPage.txtProcessGroup"
-  And the user selects the first option on tag field "WeeklyReportPage.txtProcessName"
-  And the user types "Test process description." on rich editor "WeeklyReportPage.txtProcessDescription"
-  And the user clicks on "WeeklyReportPage.btnSave"
-  Then the system verifies that the text "<permission_error>" is visible
+  Then the system verifies that the element "WeeklyReportPage.btnNewWeeklyReportBlocked" is disabled
+  When the user hovers over "WeeklyReportPage.btnNewWeeklyReportBlocked"
+  Then the system verifies that the text "<role_tooltip>" is visible
 
   Examples:
-    | locale     | permission_error                            |
-    | English    | You do not have permission on this project  |
-    | Portuguese | Você não tem permissão neste projeto        |
+    | locale     | role_tooltip                                                 |
+    | English    | Only the project manager can submit weekly reports.          |
+    | Portuguese | Apenas o Gerente de Projeto pode enviar relatórios semanais. |
 ```
 
 ---
