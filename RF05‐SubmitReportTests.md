@@ -65,7 +65,7 @@ Scenario Outline: Verify Mandatory Fields (<locale>)
   Examples:
     | locale     | mandatory_error |
     | English    | Required        |
-    | Portuguese | Obrigatorio     |
+    | Portuguese | Obrigatório     |
 ```
 
 ---
@@ -145,7 +145,7 @@ Scenario Outline: Delete Weekly Report successfully (<locale>)
   Examples:
     | locale     | delete_toast                        |
     | English    | Report deleted successfully         |
-    | Portuguese | Relatório excluido com sucesso.     |
+    | Portuguese | Relatório excluído com sucesso.     |
 ```
 
 ---
@@ -195,7 +195,7 @@ blocking the deletion. Tests the modal message in both languages.
 
 ```gherkin
 @WeeklyReportScenery07
-Scenario Outline: Cannot delete the only process block - Notice modal appears (<locale>)
+Scenario Outline: Cannot delete the only process block — Notice modal appears (<locale>)
   Given the user switches the application language to "<locale>"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
   When the user navigates to the Weekly Report phase
@@ -258,7 +258,7 @@ be explicitly opened to reveal its options.
 
 ```gherkin
 @WeeklyReportScenery09
-Scenario: BR03 - Name dropdown filters based on selected Group
+Scenario: BR03 — Name dropdown filters based on selected Group
   Given the user switches the application language to "English"
   And the user clicks on "ProjectPage.btnOpenProjectByName" replacing with "ProjectForTests"
   When the user navigates to the Weekly Report phase
@@ -283,11 +283,11 @@ appears empty for the Professor even though the PM has already submitted reports
 
 ```gherkin
 @WeeklyReportScenery10 @KnownBug
-# Known Bug: Per UC05 section 7, the Professor has Read-only access to all submitted Weekly Reports.
-# Currently the list appears empty when the Professor navigates to the phase -
+# Known Bug: Per UC05 §7, the Professor has Read-only access to all submitted Weekly Reports.
+# Currently the list appears empty when the Professor navigates to the phase —
 # no records are visible even though the PM has already submitted reports.
 # Evaluation/feedback is handled separately in UC06 (RF06).
-Scenario: Professor Read-only access - list should display all submitted reports
+Scenario: Professor Read-only access — list should display all submitted reports
   When the user logs out
   And the user puts credentials for user "testprofessor" with password "testprofessor"
   And the user clicks on "LoginPage.btnLogin"
