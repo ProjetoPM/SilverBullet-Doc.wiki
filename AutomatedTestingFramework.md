@@ -240,7 +240,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF45** | Team Appointment Charter | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF45 - Team Appointment Charter Tests](RF45‐TeamAppointmentCharterTests) |
 | **RF46** | Change Log | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF46 - Change Log Tests](RF46‐ChangeLogTests) |
 | **RF48** | Stakeholder Remuneration | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF48 - Stakeholder Remuneration Tests](RF48‐StakeholderRemunerationTests) |
-| **RF49** | Stakeholder Groups | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
+| **RF49** | Stakeholder Groups | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF49 - Stakeholder Groups Tests](RF49‐StakeholderGroupsTests) |
 | **RF50** | Team Evaluation | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF50 - Team Evaluation Tests](RF50‐TeamEvaluationTests) |
 | **RF67** | Import Activity Data | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF67 - Import Activity Data Tests](RF67‐ImportActivityDataTests) |
 | **RF68** | GitHub Integration | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF68 - GitHub Integration Tests](RF68‐GitHubIntegrationTests) |
@@ -263,7 +263,7 @@ The test cases are grouped below according to their respective project phases.
 | **RF42** | Project Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF42 - Project Report Tests](RF42‐ProjectReportTests) |
 | **RF43** | Quality Verification | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF43 - Quality Verification Tests](RF43‐QualityVerificationTests) |
 | **RF44** | Quality Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF44 - Quality Report Tests](RF44‐QualityReportTests) |
-| **RF51** | Human Resource Breakdown Structure | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
+| **RF51** | Human Resource Breakdown Structure | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF51 - Human Resource Breakdown Structure Tests](RF51‐HumanResourceBreakdownStructureTests) |
 | **RF52** | Physical Resource Breakdown Structure | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF52 - Physical Resource Breakdown Structure Tests](RF52‐PhysicalResourceBreakdownStructureTests) |
 | **RF53** | Cost Dashboard | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF53 - Cost Dashboard Tests](RF53‐CostDashboardTests) |
 | **RF57** | Change History — Manager | ![Feature Pending](https://img.shields.io/badge/Feature-Pending-red?style=flat-square) | [RF57 - Change History — Manager Tests](RF57‐ChangeHistoryManagerTests) |
