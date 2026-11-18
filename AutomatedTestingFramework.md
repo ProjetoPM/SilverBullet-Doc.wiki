@@ -252,7 +252,7 @@ The test cases are grouped below according to their respective project phases.
 | RF | Requirement Name | Status | Test Page |
 | :--- | :--- | :--- | :--- |
 | **RF04** | Access Documents | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF04 - Access Documents Tests](RF04‐AccessDocumentsTests) |
-| **RF05** | Submit Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF05 - Submit Report Tests](RF05‐WeeklyReportTests) |
+| **RF05** | Submit Report | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square) | [RF05 - Submit Report Tests](RF05‐SubmitReportTests) |
 | **RF06** | Evaluate Student | ![Automated](https://img.shields.io/badge/E2E-Automated-success?style=flat-square)  | [RF06 - Evaluate Student Tests](RF06‐EvaluateStudentTests) |
 | **RF07** | View History | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF07 - View History Tests](RF07‐ViewHistoryTests) |
 | **RF08** | Synchronous Editing | ![Feature In Dev](https://img.shields.io/badge/Feature-In_Dev-yellow?style=flat-square) | [RF08 - Synchronous Editing Tests](RF08‐SynchronousEditingTests) |

@@ -1,4 +1,4 @@
-# RF05 - Weekly Report Tests
+# RF05 - Submit Report Tests
 
 Automated E2E test suite for the **Weekly Report** module, covering the full CRUD lifecycle,
 business rule validations (BR01-BR03), permission enforcement, and edge cases identified
